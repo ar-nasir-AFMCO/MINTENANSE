@@ -1341,7 +1341,7 @@ select.role{padding:7px 9px;border:1px solid var(--line);border-radius:9px;backg
 <script>
 (function(){
   'use strict';
-  var BUILD = "20261125214500";
+  var BUILD = "20261201180000";
   var SB_URL = 'https://coueubvyaokyycqpmirs.supabase.co';
   var SB_KEY = 'sb_publishable_OmxwJmaYvjGhC5S-VcjwHQ_atz1gleF';
   var SKEY = 'wfsb_session';
@@ -1402,13 +1402,21 @@ select.role{padding:7px 9px;border:1px solid var(--line);border-radius:9px;backg
     if (Date.now() < sess.expires_at - 90000) return Promise.resolve(sess.access_token);
     if (!refreshing) refreshing = auth('token?grant_type=refresh_token', { refresh_token: sess.refresh_token })
       .then(function(j){ keep(j); refreshing = null; return sess.access_token; })
-      .catch(function(e){ refreshing = null; signOut('انتهت الجلسة. سجّل الدخول مرة أخرى.'); throw e; });
+      .catch(function(e){ refreshing = null; /* v168: انقطاع الشبكة أو تعثّر الخادم ليس انتهاء جلسة — لا نُخرج المستخدم إلا إذا رفض الخادم الرمز فعلاً */ if (/invalid|expired|not found|already used|revoked|session|HTTP 40[013]/i.test(String(e && e.message))) signOut('انتهت الجلسة. سجّل الدخول مرة أخرى.'); throw e; });
     return refreshing;
   }
-  function api(method, path, body, headers){
+  /* v168: انقطاع الشبكة أو تعثّر الخادم — تُعاد محاولة القراءة مرتين، وتظهر رسالة مفهومة بدل Failed to fetch */
+function netFetch(method, url, opts, n){
+  n = n || 0;
+  return fetch(url, opts).catch(function(e){
+    if (method === 'GET' && n < 2) return new Promise(function(ok){ setTimeout(ok, n ? 4000 : 1500); }).then(function(){ return netFetch(method, url, opts, n + 1); });
+    throw new Error('تعذّر الاتصال بالخادم — تحقّق من الإنترنت ثم أعد المحاولة');
+  });
+}
+function api(method, path, body, headers){
     return token().then(function(t){
       var h = { apikey:SB_KEY, Authorization:'Bearer ' + t, 'Content-Type':'application/json' }; if (headers) for (var k in headers) h[k] = headers[k];
-      return fetch(SB_URL + '/rest/v1/' + path, { method:method, headers:h, body: body == null ? undefined : JSON.stringify(body) });
+      return netFetch(method, SB_URL + '/rest/v1/' + path, { method:method, headers:h, body: body == null ? undefined : JSON.stringify(body) });
     }).then(function(r){ return r.text().then(function(t){ var j = t ? JSON.parse(t) : null; if (!r.ok) throw new Error((j && j.message) || ('HTTP ' + r.status)); return j; }); });
   }
   function rpc(fn, a){ return api('POST', 'rpc/' + fn, a || {}); }
@@ -3966,7 +3974,8 @@ select.role{padding:7px 9px;border:1px solid var(--line);border-radius:9px;backg
     $('ibClose').onclick = close; $('ibScrim').onclick = close; $('ibNew').onclick = compose; $('ibSt').onchange = list;
     if ($('ibQ')) $('ibQ').oninput = list;   /* بحث المراسلات بالإقامة/اللوحة/الاسم */
     document.querySelectorAll('#inbox .itabs button').forEach(function(b){ b.onclick = function(){ tab = b.getAttribute('data-t'); document.querySelectorAll('#inbox .itabs button').forEach(function(x){ x.classList.toggle('on', x === b); }); list(); }; });
-    document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible' && me) load(); });
+    var ibVisAt = 0; /* v168: لا يُعاد تحميل الصندوق عند كل رجوع للتبويب — مرة كل دقيقتين على الأكثر */
+  document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible' && me && Date.now() - ibVisAt > 120000) { ibVisAt = Date.now(); load(); } });
     return { load: load, open: open, detail: detail, items: function(){ return items; } };
   })();
   window.afmcInbox = ib;
