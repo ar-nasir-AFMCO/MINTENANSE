@@ -8294,11 +8294,19 @@ body.wx-card-open #wx4Pill{ display:none !important; }
   }
 
   /* ---------- REST ---------- */
+  /* v168: انقطاع الشبكة أو تعثّر الخادم — تُعاد محاولة القراءة مرتين، وتظهر رسالة مفهومة بدل Failed to fetch */
+  function netFetch(method, url, opts, n){
+    n = n || 0;
+    return fetch(url, opts).catch(function(e){
+      if (method === 'GET' && n < 2) return new Promise(function(ok){ setTimeout(ok, n ? 4000 : 1500); }).then(function(){ return netFetch(method, url, opts, n + 1); });
+      throw new Error('تعذّر الاتصال بالخادم — تحقّق من الإنترنت ثم أعد المحاولة');
+    });
+  }
   function api(method, path, body, extraHeaders){
     return token().then(function(t){
       var h = { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + t, 'Content-Type': 'application/json' };
       if (extraHeaders) for (var k in extraHeaders) h[k] = extraHeaders[k];
-      return fetch(SB_URL + '/rest/v1/' + path, { method: method, headers: h, body: body == null ? undefined : JSON.stringify(body) });
+      return netFetch(method, SB_URL + '/rest/v1/' + path, { method: method, headers: h, body: body == null ? undefined : JSON.stringify(body) });
     }).then(function(r){
       if (r.status === 401) { logout(true); throw new Error('401'); }
       return r.text().then(function(t){ var j = t ? JSON.parse(t) : null;
@@ -8448,9 +8456,20 @@ body.wx-card-open #wx4Pill{ display:none !important; }
   }
 
   /* وثيق: بناء «مركبات الموظف» من سجلات الأسطول (قراءة فقط) */
+  var pfStamp = null, pfNext = null, pfAt = 0;
+  /* v168: فحص خفيف قبل سحب الأسطول — لا يُعاد تحميل المركبات إلا إذا تغيّر فيها شيء أو مرّت 30 دقيقة.
+     والقراءة من vehicles_lite (بلا صور الأضرار والحوادث): 1 ميجا بدل 23 في كل مزامنة. */
+  function pfChanged(){
+    return api('GET', 'vehicles?select=updated_at&order=updated_at.desc&limit=1').then(function(r){
+      var st = (r && r[0] && r[0].updated_at) || '-';
+      if (st === pfStamp && Date.now() - pfAt < 30 * 60 * 1000) return false;
+      pfNext = st; return true;
+    });
+  }
   function pullFleetForWatheeq(){
     if (APP !== 'watheeq') return Promise.resolve(0);
-    return selectAll('vehicles?select=plate_no,data&deleted_at=is.null&order=plate_no.asc').then(function(rows){
+    return pfChanged().then(function(ch){ return ch ? selectAll('vehicles_lite?select=plate_no,data&deleted_at=is.null&order=plate_no.asc') : null; }).then(function(rows){
+      if (!rows) return 0; pfStamp = pfNext; pfAt = Date.now();
       var map = {};
       rows.forEach(function(r){
         var v = r.data || {};
