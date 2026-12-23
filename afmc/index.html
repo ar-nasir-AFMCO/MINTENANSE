@@ -5136,7 +5136,7 @@ function showHist(cap){
               return t?C[i]:probe(i+1); }).catch(function(){ return probe(i+1); }); })
           .catch(function(){ return probe(i+1); });
       };
-      probe(0).then(function(path){
+      Promise.resolve(rt?'/admin/users/token/refresh':null).then(function(path){
         if(path||!rt) return path;
         return fetch(B+'captains?page%5Bnumber%5D=1&page%5Bsize%5D=1',
             {headers:{'authorization':'Bearer '+rt,'accept-language':'en'}})
