@@ -1499,7 +1499,7 @@ function api(method, path, body, headers){
       var h = location.hash;
       if (h === '#admin' && can('admin')) show('vAdm'); else if (h === '#review' && can('review')) show('vRev'); else if (h === '#reports') show('vRep');
       else if (h === '#finance' && can('finance')) show('vFin'); else if (h === '#lab' && can('admin')) show('vLab');   /* v53 */
-      else if (h === '#ninja-link' && can('admin')) { var njp = njLinkGrab(); show('vLab'); njTabTo('link'); njLinkSend(njp); }   /* v61 */
+      else if (h === '#ninja-link' && can('admin')) { var njp = njLinkGrab(); show('vLab'); njLinkSend(njp); }   /* v61 */
       else { var last = null; try { last = localStorage.getItem('afmc_portal_sys'); } catch(e){}
              if (last === 'ninja' || last === 'keemart' || last === 'attauth') openSys('couriers', last); else if (last && SYSTEMS.some(function(s){ return s.id === last && allowed(s); })) openSys(last); else show('vSys'); }
       badges(); live.start(); versionWatch(); ib.load(); loadProjects();
