@@ -175,7 +175,7 @@
     <label>إلى <input type="date" id="dTo" value="2026-10-18"></label>
     <label>المدينة <select id="fCity"><option value="">كل المدن</option></select></label>
     <label>الفرع <select id="fBranch"><option value="">كل الفروع</option></select></label>
-    <label class="grow">بحث <input id="fQ" placeholder="ابحث بالاسم أو المعرّف" style="width:100%"></label>
+    <label class="grow">بحث <input id="fQ" placeholder="ابحث بالاسم أو المعرّف أو الإقامة" style="width:100%"></label>
     <button class="btn" id="go">تحديث</button>
     <button class="btn ghost" id="clr">إلغاء التصفية</button>
   </div>
@@ -562,7 +562,7 @@ function brView(){ return BR.filter(function(b){
   if(F.state&&BR_STATE[F.state]&&!BR_STATE[F.state](b)) return false; return true; }); }
 function capView(st){ return CAPS.filter(function(c){
   if(!base(c)) return false;
-  if(F.q){ var q=F.q.toLowerCase(); if(c.name.toLowerCase().indexOf(q)<0&&String(c.cid).indexOf(q)<0) return false; }
+  if(F.q){ var q=F.q.toLowerCase(); if(c.name.toLowerCase().indexOf(q)<0&&String(c.cid).indexOf(q)<0&&String((window.KM_LINKS||{})[String(c.cid)]||'').indexOf(q)<0) return false; }
   var s = st===undefined ? F.state : st;
   if(s&&CAP_STATE[s]&&!CAP_STATE[s](c)) return false; return true; }); }
 
@@ -639,7 +639,7 @@ function vMetrics(){
       if(F.city&&city(d.store)!==F.city) return false;
       if(F.branch&&d.store!==F.branch) return false;
       if(F.q){ var cc=CAPS.filter(function(x){return String(x.cid)===String(d.cid);})[0];
-        var q=F.q.toLowerCase(); if(!(cc&&(cc.name.toLowerCase().indexOf(q)>=0||String(cc.cid).indexOf(q)>=0))) return false; }
+        var q=F.q.toLowerCase(); if(!(cc&&(cc.name.toLowerCase().indexOf(q)>=0||String(cc.cid).indexOf(q)>=0||String((window.KM_LINKS||{})[String(cc.cid)]||'').indexOf(q)>=0))) return false; }
       return true;
     }
     var ser={}, shiftDay={}, byDay={};
