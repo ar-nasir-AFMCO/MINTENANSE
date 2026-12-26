@@ -1341,7 +1341,7 @@ select.role{padding:7px 9px;border:1px solid var(--line);border-radius:9px;backg
 <script>
 (function(){
   'use strict';
-  var BUILD = "20261201180000";
+  var BUILD = "20261226160000";
   var SB_URL = 'https://coueubvyaokyycqpmirs.supabase.co';
   var SB_KEY = 'sb_publishable_OmxwJmaYvjGhC5S-VcjwHQ_atz1gleF';
   var SKEY = 'wfsb_session';
@@ -4123,17 +4123,21 @@ var M=[
 var TH={off:60,roam:45,delay:90,avgHrs:9,avgOrd:22,dlv:70};
 
 /* ── الفلاتر ── */
-var F={from:null,to:null,city:'',branch:'',min:3};
+var F={from:null,to:null,city:'',branch:'',min:3,q:''};
+/* بحث عام: اسم الكابتن · معرّفه · إقامة الموظف المربوط */
+function njQMatch(c){var q=String(F.q||'').trim().toLowerCase();if(!q)return true;
+  if(String(c.id).indexOf(q)>=0||String(c.name||'').toLowerCase().indexOf(q)>=0)return true;
+  try{return (LINKS||[]).some(function(l){return String(l.cap)===String(c.id)&&String(l.iq||'').indexOf(q)>=0;});}catch(e){return false;}}
 function dIdx(){var r=[];DAYS.forEach(function(d,i){if(d>=F.from&&d<=F.to)r.push(i);});return r;}
 function days(){return DAYS.filter(function(d){return d>=F.from&&d<=F.to;});}
 function daily(){var ix=dIdx();return DAILY.filter(function(_,i){return ix.indexOf(i)>=0;});}
 function capsAll(){return CAPS.filter(function(c){
-  return (!F.city||c.city===F.city)&&(!F.branch||c.branch===F.branch);});}
+  return (!F.city||c.city===F.city)&&(!F.branch||c.branch===F.branch)&&njQMatch(c);});}
 /* الترتيب والمتوسطات تستبعد من داوم أقل من الحدّ — يوم واحد ما يصلح يتصدّر الترتيب.
    لكن الحدّ لا يتجاوز عدد الأيام المحدّدة، وإلا اختيار يوم واحد يستبعد الجميع. */
 function effMin(){return Math.max(1,Math.min(F.min,days().length));}
-function caps(){return capsAll().filter(function(c){return c.days>=effMin();});}
-function capsFew(){return capsAll().filter(function(c){return c.days<effMin();});}
+function caps(){return capsAll().filter(function(c){return !!String(F.q||'').trim()||c.days>=effMin();});}
+function capsFew(){return String(F.q||'').trim()?[]:capsAll().filter(function(c){return c.days<effMin();});}
 function ser(c){var ix=dIdx();return c.ser.filter(function(_,i){return ix.indexOf(i)>=0;});}
 function avg(a,k){var v=a.map(function(x){return +x[k];}).filter(function(x){return !isNaN(x);});
   return v.length?v.reduce(function(s,x){return s+x;},0)/v.length:null;}
@@ -4159,6 +4163,7 @@ function renderFilters(){
      return '<option value="'+b.code+'"'+(F.branch===b.code?' selected':'')+'>'+b.code+'</option>';}).join('')+'</select>'
    +'<label>بحد أدنى <select id="fmin">'+[1,2,3,4,5].map(function(n){
      return '<option value="'+n+'"'+(F.min===n?' selected':'')+'>'+n+' أيام</option>';}).join('')+'</select></label>'
+   +'<input type="search" id="fq" placeholder="بحث: اسم · معرّف · إقامة" value="'+esc(F.q||'')+'" style="min-width:190px" aria-label="بحث">'
    +'<span class="fsum">'+caps().length+' كابتن'
    +(capsFew().length?' <span style="color:var(--warn)">(+'+capsFew().length+' مستبعَد)</span>':'')
    +' · '+days().length+' يوم</span>';
@@ -4166,6 +4171,7 @@ function renderFilters(){
   $('f2').onchange=function(){F.to=$('f2').value;reloadRange();};
   $('fbr').onchange=function(){F.branch=$('fbr').value;redraw();};
   $('fmin').onchange=function(){F.min=+$('fmin').value;redraw();};
+  $('fq').oninput=function(){F.q=this.value;clearTimeout(window.__njq);window.__njq=setTimeout(function(){redraw();var e=$('fq');if(e){e.focus();try{e.setSelectionRange(e.value.length,e.value.length);}catch(_){}}},300);};
   $('njfbar').querySelectorAll('[data-city]').forEach(function(b){
     b.onclick=function(){F.city=b.dataset.city;F.branch='';redraw();};});
 }
