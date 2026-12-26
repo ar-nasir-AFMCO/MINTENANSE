@@ -12337,5 +12337,56 @@ body.wx-card-open #wx4Pill{ display:none !important; }
 })();
 </script>
 
+<script>
+/* ═════ كل تصدير Excel من وثيق يحمل ورقتي: التلفيات والحوادث بتواريخها + تلفيات العهد ═════ */
+(function(){
+  'use strict';
+  var INC = 'التلفيات والحوادث', CUS = 'تلفيات العهد';
+  var ST = { wait:'بانتظار التكلفة', due:'مستحق للخصم', hold:'معلّق', settled:'مخصوم', waived:'مُعفى' };
+  function N(v){ v = Number(v); return isFinite(v) ? v : 0; }
+  function emps(){ try { return (state && state.employees) || []; } catch(e){ return []; } }
+  function who(e){ return { 'الإقامة': e.iqama || '', 'الاسم': e.name_ar || e.name_en || '', 'المشروع': e.project || '' }; }
+  function byDate(k){ return function(a, b){ return String(a[k]) < String(b[k]) ? -1 : String(a[k]) > String(b[k]) ? 1 : 0; }; }
+  function incRows(){
+    var R = [];
+    emps().forEach(function(e){ (e.incidents || []).forEach(function(x){
+      if (!x) return; var r = who(e);
+      r['التاريخ'] = x.date || ''; r['الشهر'] = String(x.date || '').slice(0, 7);
+      r['النوع'] = x.kind === 'accident' ? 'حادث' : x.kind === 'damage' ? 'تلفية' : (x.kind || '');
+      r['اللوحة'] = x.plate || ''; r['التكلفة'] = N(x.cost); r['النسبة %'] = x.pct == null ? '' : N(x.pct);
+      r['المبلغ المستحق'] = N(x.amount); r['الحالة'] = ST[x.st] || x.st || '';
+      r['شهر الخصم'] = x.settled_period || ''; r['الوصف'] = String(x.desc || '').replace(/\s+/g, ' ').slice(0, 200);
+      R.push(r);
+    }); });
+    return R.sort(byDate('التاريخ'));
+  }
+  function cusRows(){
+    var R = [];
+    emps().forEach(function(e){ (e.custody || []).forEach(function(c){
+      if (!c || c.status !== 'deducted') return; var r = who(e);
+      r['تاريخ الخصم'] = c.deducted_at || ''; r['الشهر'] = String(c.deducted_at || '').slice(0, 7);
+      r['تاريخ الاستلام'] = c.date_out || ''; r['الصنف'] = c.item || ''; r['سبب الخصم'] = c.note || ''; r['القيمة'] = N(c.value);
+      R.push(r);
+    }); });
+    return R.sort(byDate('تاريخ الخصم'));
+  }
+  function add(wb, name, rows, empty){
+    if ((wb.SheetNames || []).indexOf(name) >= 0) return;
+    var ws = XLSX.utils.json_to_sheet(rows.length ? rows : [{ 'ملاحظة': empty }]);
+    ws['!cols'] = Object.keys(rows[0] || { a: 1 }).map(function(){ return { wch: 16 }; });
+    XLSX.utils.book_append_sheet(wb, ws, name);
+  }
+  function patch(){
+    if (!window.XLSX || !XLSX.writeFile || XLSX.writeFile.__afmcInc) return;
+    var orig = XLSX.writeFile;
+    var w = function(wb){
+      try { if (wb && wb.SheetNames) { add(wb, INC, incRows(), 'لا توجد تلفيات أو حوادث مسجّلة'); add(wb, CUS, cusRows(), 'لا توجد خصومات عهد'); } } catch(e){}
+      return orig.apply(XLSX, arguments);
+    };
+    w.__afmcInc = true; XLSX.writeFile = w;
+  }
+  patch(); setInterval(patch, 3000);
+})();
+</script>
 </body>
 </html>
