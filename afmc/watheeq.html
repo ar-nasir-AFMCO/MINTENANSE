@@ -3761,7 +3761,7 @@ boot();
     if(!wfIsAdmin()){ wfToast('لوحة السلف للموظف الإداري فقط'); return; }
     var rows=[]; (state.employees||[]).forEach(function(e){
       var f=e.finance; if(!f) return;
-      (f.advances||[]).forEach(function(a,ai){ rows.push({e:e,a:a,ai:ai}); });
+      (f.advances||[]).forEach(function(a,ai){ var _m=String(a.date||a.approved_at||'').slice(0,7), _c=new Date(Date.now()+3*36e5).toISOString().slice(0,7); if((a.status||'new')!=='new' && _m && _m<_c) return; /* v170: قفل شهري */ rows.push({e:e,a:a,ai:ai}); });
     });
     var counts={new:0,approved:0,disbursed:0,settled:0};
     rows.forEach(function(r){ var st=r.a.status||'new'; if(counts[st]!=null) counts[st]++; });
@@ -3808,7 +3808,7 @@ boot();
         (state.employees||[]).forEach(function(e){
           var f=e.finance; if(!f) return;
           (f.advances||[]).forEach(function(a){
-            var st=a.status||'new'; if(st!=='new' && st!=='approved') return;
+            var st=a.status||'new'; if(st!=='new' && st!=='approved') return; var _m=String(a.date||a.approved_at||'').slice(0,7), _c=new Date(Date.now()+3*36e5).toISOString().slice(0,7); if(st!=='new' && _m && _m<_c) return; /* v170: قفل شهري */
             all.push({'الاسم':e.name_ar||e.name_en||'','الإقامة':e.iqama||'','المشروع':e.project||'','المبلغ':a.amount||0,'الحالة':wfAdvStatusAr(st),'النوع':'يدوية','ملاحظة':a.note||'','تاريخ الطلب':a.date||''});
           });
           if(f.advance) all.push({'الاسم':e.name_ar||e.name_en||'','الإقامة':e.iqama||'','المشروع':e.project||'','المبلغ':f.advance,'الحالة':'جديدة','النوع':'مستوردة','ملاحظة':'','تاريخ الطلب':''});
@@ -11763,9 +11763,14 @@ body.wx-card-open #wx4Pill{ display:none !important; }
   };
 
   /* ---------- الحصر ---------- */
+  /* v170: قفل شهري — سلف الأشهر السابقة (غير «الجديدة») لا تظهر في الحصر إلا باختيار شهرها */
+  var ADVM = '';
+  function advMon(a){ return String((a && (a.date || a.approved_at)) || '').slice(0, 7); }
+  function advCur(){ return A.today().slice(0, 7); }
+  function advInView(a){ var m = advMon(a); if (ADVM) return m === ADVM; return a.status === 'new' || !m || m >= advCur(); }
   function rowsAll(){
     var out = [];
-    (state.employees || []).forEach(function(e){ advs(e).forEach(function(a){ if (a && (waiting(a) || window.wxAdvDue(a))) out.push({ e: e, a: a }); }); });
+    (state.employees || []).forEach(function(e){ advs(e).forEach(function(a){ if (a && (waiting(a) || window.wxAdvDue(a)) && advInView(a)) out.push({ e: e, a: a }); }); });
     return out;
   }
   function voids(){
@@ -11811,8 +11816,9 @@ body.wx-card-open #wx4Pill{ display:none !important; }
     var m = document.getElementById('wx14Modal'); if (!m) return;
     m.innerHTML = '<div class="wf-head"><div class="nm">💸 حصر السلف</div><div class="x" id="wx14X">✕</div></div>'
       + '<div class="wf-body">' + listHTML() + '</div>'
-      + '<div class="wf-foot"><button class="btn ghost" onclick="wxAdvExport()">⬇️ تصدير الحصر</button><button class="btn" id="wx14Ok">تم</button></div>';
+      + '<div class="wf-foot"><label style="display:flex;gap:6px;align-items:center;font-size:13px">الشهر <input type="month" id="wx14Mon" value="' + (ADVM || advCur()) + '" max="' + advCur() + '"></label><span style="font-size:12px;color:#6b7674;flex:1">' + (ADVM ? 'عرض شهر مقفل — التصدير لهذا الشهر' : 'سلف الأشهر السابقة مقفلة — اختر شهرها لعرضها أو تصديرها') + '</span><button class="btn ghost" onclick="wxAdvExport()">⬇️ تصدير الحصر</button><button class="btn" id="wx14Ok">تم</button></div>';
     m.querySelector('#wx14X').onclick = close; m.querySelector('#wx14Ok').onclick = close;
+    var mo = m.querySelector('#wx14Mon'); if (mo) mo.onchange = function(){ var v = String(mo.value || ''); ADVM = (!v || v >= advCur()) ? '' : v; paint(); };
   }
   function isOpen(){ var s = document.getElementById('wx14Scrim'); return !!s && s.classList.contains('on'); }
   /* v163: administrative deductions (amount or days) inside the advances tab. Any staff raises; only the manager decides. */
