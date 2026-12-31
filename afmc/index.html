@@ -878,7 +878,7 @@ select.role{padding:7px 9px;border:1px solid var(--line);border-radius:9px;backg
             </div>
             <span class="at-grow"></span>
             <label class="pulld">سحب يوم <input type="date" id="sDay"></label>
-            <button class="btn sm" id="sPull">🔄 سحب الآن</button>
+            <button class="btn sm" id="sPull">سحب الآن</button>
             <button class="btn ghost sm" id="sHow">الإضافة</button>
             <button class="btn ghost sm" id="sReload">تحديث</button>
           </div>
@@ -945,7 +945,7 @@ select.role{padding:7px 9px;border:1px solid var(--line);border-radius:9px;backg
             </div>
             <span class="at-grow"></span>
             <label class="pulld">سحب يوم <input type="date" id="kDay"></label>
-            <button class="btn sm" id="kPull">🔄 سحب الآن</button>
+            <button class="btn sm" id="kPull">سحب الآن</button>
             <button class="btn ghost sm" id="kHow">الزر</button>
             <button class="btn ghost sm" id="kReload">تحديث</button>
           </div>
@@ -1303,7 +1303,7 @@ select.role{padding:7px 9px;border:1px solid var(--line);border-radius:9px;backg
         جلسات المستخدم القائمة تنتهي فوراً، ويُجبر على تغييرها أوّل دخول.
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn" id="pwGen">🔑 ولّد كلمة مؤقّتة</button>
+        <button class="btn" id="pwGen">ولّد كلمة مؤقّتة</button>
       </div>
       <div class="note hide" id="pwErr" style="margin-top:12px"></div>
     </div>
@@ -1364,7 +1364,7 @@ select.role{padding:7px 9px;border:1px solid var(--line);border-radius:9px;backg
 <script>
 (function(){
   'use strict';
-  var BUILD = "20261231180000";
+  var BUILD = "20261231183000";
   var SB_URL = 'https://coueubvyaokyycqpmirs.supabase.co';
   var SB_KEY = 'sb_publishable_OmxwJmaYvjGhC5S-VcjwHQ_atz1gleF';
   var SKEY = 'wfsb_session';
@@ -3927,7 +3927,7 @@ function api(method, path, body, headers){
         + (x.close_note ? '<div class="msg ' + (x.status === 'rejected' ? 'bad' : 'ok') + '">' + esc(x.close_note) + '</div>' : '')
         + '<div class="acts">';
       if (x.kind === 'vehicle_request' && isOpen(x) && (me.systems || []).indexOf('fleet') >= 0 && me.perms && (me.perms.assign || me.perms.manage))
-        h += '<button class="btn sm" id="ibAssign">🚗 إسناد مركبة</button>';
+        h += '<button class="btn sm" id="ibAssign">إسناد مركبة</button>';
       if (x.kind === 'account_request' && isOpen(x) && can('admin')) h += '<button class="btn sm" id="ibAcct">فتح طلبات الحسابات</button>';
       if (canAct && x.status !== 'in_progress' && isOpen(x)) h += '<button class="btn ghost sm" data-s="in_progress">قيد التنفيذ</button>';
       if (canAct && isOpen(x)) h += '<button class="btn ghost sm" data-s="done">منجز</button><button class="btn ghost sm" data-s="rejected">رفض</button>';
@@ -5339,6 +5339,6 @@ function go(t){TAB=t; NJROOT.querySelector('.filters').style.display=(t==='lnk'?
 };
 
 </script>
-<script src="motion.js?v=20261231180000" defer></script>
+<script src="motion.js?v=20261231183000" defer></script>
 </body>
 </html>

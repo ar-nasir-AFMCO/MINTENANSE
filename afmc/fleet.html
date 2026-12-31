@@ -1170,16 +1170,16 @@ tbody tr:hover{background:var(--s1)}
   <div class="tb-more">
     <button class="btn" onclick="tbMoreToggle()" title="المزيد من الإجراءات" id="tbMoreBtn">⋯</button>
     <div class="tb-more-menu" id="tbMoreMenu">
-      <button class="btn btn-orange" id="mtMenuBtn" onclick="openMaintCenter();tbMoreClose()">🛠️ طلبات الصيانة <span id="mtMenuCnt" style="display:none;background:var(--red);color:#fff;border-radius:999px;font-size:10px;padding:0 6px;margin-inline-start:4px">0</span></button>
+      <button class="btn btn-orange" id="mtMenuBtn" onclick="openMaintCenter();tbMoreClose()">طلبات الصيانة <span id="mtMenuCnt" style="display:none;background:var(--red);color:#fff;border-radius:999px;font-size:10px;padding:0 6px;margin-inline-start:4px">0</span></button>
       <div style="height:1px;background:var(--b1);margin:3px 0"></div>
-      <button class="btn btn-blue" onclick="openDataManager();tbMoreClose()">🗂️ إدارة البيانات والحفظ</button>
-      <button class="btn btn-cyan" onclick="importFromFile();tbMoreClose()">📂 فتح ملف</button>
-      <button class="btn btn-orange" onclick="openExportModal();tbMoreClose()">📊 تصدير Excel</button>
+      <button class="btn btn-blue" onclick="openDataManager();tbMoreClose()">إدارة البيانات والحفظ</button>
+      <button class="btn btn-cyan" onclick="importFromFile();tbMoreClose()">فتح ملف</button>
+      <button class="btn btn-orange" onclick="openExportModal();tbMoreClose()">تصدير Excel</button>
       <div style="height:1px;background:var(--b1);margin:3px 0"></div>
-      <button class="btn btn-amber" onclick="filterSupervisors();tbMoreClose()">🛠 المشرفين والصيانة</button>
-      <button class="btn btn-purple" onclick="openWAConfig();tbMoreClose()">📱 إعدادات WhatsApp</button>
-      <button class="btn btn-cyan" onclick="openOfficeManager();tbMoreClose()">🏢 مكاتب الإيجار</button>
-      <button class="btn" onclick="openListsManager();tbMoreClose()">⚙️ القوائم والإعدادات</button>
+      <button class="btn btn-amber" onclick="filterSupervisors();tbMoreClose()">المشرفين والصيانة</button>
+      <button class="btn btn-purple" onclick="openWAConfig();tbMoreClose()">إعدادات WhatsApp</button>
+      <button class="btn btn-cyan" onclick="openOfficeManager();tbMoreClose()">مكاتب الإيجار</button>
+      <button class="btn" onclick="openListsManager();tbMoreClose()">القوائم والإعدادات</button>
     </div>
   </div>
 
@@ -1193,14 +1193,14 @@ tbody tr:hover{background:var(--s1)}
 
   <!-- SIDEBAR -->
   <div class="sidebar">
-    <div class="sidebar-header"><span class="sidebar-title">🔧 الفلاتر والإحصائيات</span><button class="sb-toggle" onclick="toggleSidebar()" title="إخفاء" style="display:flex;padding:4px 6px;font-size:12px">✕</button></div>
+    <div class="sidebar-header"><span class="sidebar-title">الفلاتر والإحصائيات</span><button class="sb-toggle" onclick="toggleSidebar()" title="إخفاء" style="display:flex;padding:4px 6px;font-size:12px">✕</button></div>
     <div class="sidebar-scroll">
       <div class="fg">
         <div class="fl">نوع المركبة</div>
         <div class="fchips" id="sheetChips">
           <button class="fchip on" data-v="" onclick="setFC(this,'sheet')">الكل</button>
-          <button class="fchip" data-v="CAR" onclick="setFC(this,'sheet')">🚗 سيارات</button>
-          <button class="fchip" data-v="MOTORCYCLE" onclick="setFC(this,'sheet')">🏍 دبابات</button>
+          <button class="fchip" data-v="CAR" onclick="setFC(this,'sheet')">سيارات</button>
+          <button class="fchip" data-v="MOTORCYCLE" onclick="setFC(this,'sheet')">دبابات</button>
         </div>
       </div>
       <div class="fg">
@@ -1234,8 +1234,8 @@ tbody tr:hover{background:var(--s1)}
         <div class="fl">الوقود</div>
         <div class="fchips" id="fuelChips">
           <button class="fchip on" data-v="" onclick="setFC(this,'fuel')">الكل</button>
-          <button class="fchip" data-v="PETROL" onclick="setFC(this,'fuel')">⛽ بترول</button>
-          <button class="fchip" data-v="DESIL" onclick="setFC(this,'fuel')">🛢 ديزل</button>
+          <button class="fchip" data-v="PETROL" onclick="setFC(this,'fuel')">بترول</button>
+          <button class="fchip" data-v="DESIL" onclick="setFC(this,'fuel')">ديزل</button>
         </div>
       </div>
       <div class="sep"></div>
@@ -1268,7 +1268,7 @@ tbody tr:hover{background:var(--s1)}
       </div>
       <div id="date-match-info" style="font-size:10px;color:var(--t3);padding:4px 0;display:none"></div>
       <div class="sep"></div>
-      <button class="btn" style="width:100%;justify-content:center" onclick="resetFilters()">🔄 إعادة تعيين</button>
+      <button class="btn" style="width:100%;justify-content:center" onclick="resetFilters()">إعادة تعيين</button>
       <div class="sep"></div>
       <div class="fl" style="margin-bottom:8px">📊 إحصائيات سريعة</div>
       <div class="stat-mini-grid">
@@ -1364,13 +1364,13 @@ tbody tr:hover{background:var(--s1)}
     <button class="panel-close" onclick="closePanel()">✕</button>
   </div>
   <div class="panel-tabs" id="panelTabs" style="flex-wrap:wrap">
-    <button class="ptab on" onclick="setPTab(0,this)">🏠 نظرة عامة</button>
-    <button class="ptab" onclick="setPTab(1,this)">👤 السائق</button>
-    <button class="ptab" onclick="setPTab(2,this)">⚙️ الحالة</button>
-    <button class="ptab" onclick="setPTab(3,this)" id="ptab-dmg">🔨 التلفيات</button>
-    <button class="ptab" onclick="setPTab(4,this)" id="ptab-acc">💥 الحوادث</button>
-    <button class="ptab" onclick="setPTab(5,this)" id="ptab-fx">🧰 بعد الإسناد</button>
-    <button class="ptab" onclick="setPTab(6,this)">📋 السجل</button>
+    <button class="ptab on" onclick="setPTab(0,this)">نظرة عامة</button>
+    <button class="ptab" onclick="setPTab(1,this)">السائق</button>
+    <button class="ptab" onclick="setPTab(2,this)">الحالة</button>
+    <button class="ptab" onclick="setPTab(3,this)" id="ptab-dmg">التلفيات</button>
+    <button class="ptab" onclick="setPTab(4,this)" id="ptab-acc">الحوادث</button>
+    <button class="ptab" onclick="setPTab(5,this)" id="ptab-fx">بعد الإسناد</button>
+    <button class="ptab" onclick="setPTab(6,this)">السجل</button>
   </div>
   <div class="panel-body" id="panelBody">
     <div class="pb on" id="pb-0"></div>
@@ -1402,7 +1402,7 @@ tbody tr:hover{background:var(--s1)}
 <!-- WHATSAPP CONFIG MODAL -->
 <div class="email-cfg-modal" id="waCfgModal" style="display:none" onclick="if(event.target===this)closeWAConfig()">
   <div class="email-cfg-box" style="width:500px">
-    <div class="email-cfg-title">📱 إعدادات WhatsApp</div>
+    <div class="email-cfg-title">إعدادات WhatsApp</div>
     <div style="font-size:11px;color:var(--t3);margin-bottom:14px;line-height:1.7">
       عند تخصيص سائق جديد تُنسخ رسالته تلقائياً ويمكن فتح المجموعة مباشرة.
     </div>
@@ -1422,7 +1422,7 @@ tbody tr:hover{background:var(--s1)}
     </div>
     <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
       <button class="btn" onclick="closeWAConfig()">إلغاء</button>
-      <button class="btn btn-blue" onclick="saveWAConfig()">💾 حفظ</button>
+      <button class="btn btn-blue" onclick="saveWAConfig()">حفظ</button>
     </div>
   </div>
 </div>
@@ -1922,7 +1922,7 @@ function renderPanelHeader(v){
     <span class="tag">${v.project.trim()||'بدون مشروع'}</span>
     <span class="tag">📍 ${v.area}</span>
     <span class="sbadge ${sb?.cls||''}" style="font-size:10px;display:inline-flex"><span class="dot"></span>${sb?.label||v.vehicle_status}</span>
-    <button class="fos-share" title="مشاركة بيانات المركبة" onclick="event.stopPropagation();fosShareVehicle('${v.plate}')">📤 مشاركة المركبة</button>
+    <button class="fos-share" title="مشاركة بيانات المركبة" onclick="event.stopPropagation();fosShareVehicle('${v.plate}')">مشاركة المركبة</button>
   `;
 }
 
@@ -1971,14 +1971,14 @@ function buildOverview(v){
   const lastAct=v.history.filter(h=>h.status==='Active').length;
 
   return `
-    <div class="psect-title">📊 إحصائيات المركبة</div>
+    <div class="psect-title">إحصائيات المركبة</div>
     <div class="pstats">
       <div class="pstat"><div class="pstat-n" style="color:var(--purple-l)">${drivers}</div><div class="pstat-l">إجمالي السائقين</div></div>
       <div class="pstat"><div class="pstat-n" style="color:var(--amber-l)">${totalDays}</div><div class="pstat-l">أيام التشغيل</div></div>
       <div class="pstat"><div class="pstat-n" style="color:var(--green-l)">${activeDays}</div><div class="pstat-l">أيام نشطة</div></div>
       <div class="pstat"><div class="pstat-n" style="color:var(--cyan-l)">${lastAct}</div><div class="pstat-l">مرات التفعيل</div></div>
     </div>
-    <div class="psect-title">🔍 تفاصيل المركبة</div>
+    <div class="psect-title">تفاصيل المركبة</div>
     <div class="kv-grid">
       <div class="kv"><div class="kv-l">اللوحة</div><div class="kv-v mono" style="font-size:16px;letter-spacing:2px">${v.plate}</div></div>
       <div class="kv"><div class="kv-l">النوع</div><div class="kv-v">${v.sheet==='CAR'?'🚗 سيارة':'🏍 دباب'}</div></div>
@@ -1989,10 +1989,10 @@ function buildOverview(v){
       <div class="kv"><div class="kv-l">المشروع</div><div class="kv-v">${v.project.trim()||'—'}</div></div>
       <div class="kv"><div class="kv-l">حالة المركبة</div><div class="kv-v">${SB[v.vehicle_status]?.label||v.vehicle_status}</div></div>
     </div>
-    <button class="btn btn-blue" style="width:100%;justify-content:center;margin-top:10px" onclick="openEditVehicle('${v.plate}')">✏️ تعديل بيانات المركبة</button>
+    <button class="btn btn-blue" style="width:100%;justify-content:center;margin-top:10px" onclick="openEditVehicle('${v.plate}')">تعديل بيانات المركبة</button>
     <div id="edit-vehicle-wrap"></div>
     ${d?`
-      <div class="psect-title">👤 السائق الحالي</div>
+      <div class="psect-title">السائق الحالي</div>
       <div class="cur-driver-card">
         <div class="cdc-av">${(d.name_ar||d.name_en||'').slice(0,2)}</div>
         <div class="cdc-info">
@@ -2033,7 +2033,7 @@ function buildDriverPanel(v){
       <div class="psect-title">الإجراءات</div>
       <div style="display:flex;gap:8px">
         <button class="btn btn-red" style="flex:1" onclick="openStopForm('${v.plate}')">⏸ إيقاف وقفل الملف</button>
-        <button class="btn btn-green" style="flex:1" onclick="openReassignForm('${v.plate}')">🔄 تفويض لسائق جديد</button>
+        <button class="btn btn-green" style="flex:1" onclick="openReassignForm('${v.plate}')">تفويض لسائق جديد</button>
       </div>
       <div id="sub-form"></div>
     `;
@@ -2084,14 +2084,14 @@ function buildStatusPanel(v){
         <div class="ff"><div class="fl">ملاحظات الورشة</div>
           <textarea class="fta" id="ws-notes-upd">${v.workshop_notes||''}</textarea>
         </div>
-        <button class="btn btn-amber" onclick="updateWorkshopNotes('${v.plate}')">💾 حفظ الملاحظات</button>
+        <button class="btn btn-amber" onclick="updateWorkshopNotes('${v.plate}')">حفظ الملاحظات</button>
       </div>
     `:''}
     ${v.vehicle_status==='workshop'?`
-      <button class="btn btn-green" style="width:100%;justify-content:center" onclick="changeStatus('${v.plate}','available')">✅ خروج من الورشة — تعيين كمتاح</button>
+      <button class="btn btn-green" style="width:100%;justify-content:center" onclick="changeStatus('${v.plate}','available')">خروج من الورشة — تعيين كمتاح</button>
     `:''}
     ${v.vehicle_status==='stolen'&&v.stolen_info?`
-      <div class="psect-title" style="color:var(--purple-l)">🚨 تفاصيل السرقة</div>
+      <div class="psect-title" style="color:var(--purple-l)">تفاصيل السرقة</div>
       <div class="kv-grid">
         <div class="kv"><div class="kv-l">تاريخ السرقة</div><div class="kv-v mono">${v.stolen_info.date||'—'}</div></div>
         <div class="kv"><div class="kv-l">الموقع</div><div class="kv-v">${v.stolen_info.location||'—'}</div></div>
@@ -2099,11 +2099,11 @@ function buildStatusPanel(v){
         <div class="kv"><div class="kv-l">تم الإبلاغ بواسطة</div><div class="kv-v">${v.stolen_info.reported_by||'—'}</div></div>
       </div>
       ${v.stolen_info.description?`<div class="kv"><div class="kv-l">وصف الحادثة</div><div class="kv-v" style="font-weight:400;white-space:pre-wrap">${v.stolen_info.description}</div></div>`:''}
-      <button class="btn btn-green" style="width:100%;justify-content:center;margin-top:8px" onclick="recoverVehicle('${v.plate}')">✅ استرداد المركبة — تعيين كمتاح</button>
+      <button class="btn btn-green" style="width:100%;justify-content:center;margin-top:8px" onclick="recoverVehicle('${v.plate}')">استرداد المركبة — تعيين كمتاح</button>
     `:''}
     ${v.vehicle_status==='available'||v.vehicle_status==='stopped'?`
-      <div class="psect-title" style="color:var(--red-l)">🚨 تسجيل سرقة</div>
-      <button class="btn btn-red" style="width:100%;justify-content:center" onclick="openStolenForm('${v.plate}')">🚨 تسجيل بلاغ سرقة</button>
+      <div class="psect-title" style="color:var(--red-l)">تسجيل سرقة</div>
+      <button class="btn btn-red" style="width:100%;justify-content:center" onclick="openStolenForm('${v.plate}')">تسجيل بلاغ سرقة</button>
       <div id="stolen-form-wrap"></div>
     `:''}
   `;
@@ -2134,9 +2134,9 @@ function buildHistoryPanel(v){
               <div class="tl-head">
                 ${h.name_ar||h.name_en||'سائق'}
                 <span class="tl-status ${isA?'tls-active':'tls-stopped'}">${isA?'✅ نشط':'⏸ انتهى'}</span>
-                <button class="btn" style="margin-right:auto;padding:2px 8px;font-size:11px" onclick="openDriverEdit('${v.plate}',${hi})">✏️ تعديل</button>
-                <button class="fos-share" title="مشاركة السجل" onclick="event.stopPropagation();fosShareRecord('${v.plate}',${hi})">📤 السجل</button>
-                <button class="fos-share fos-drv" title="مشاركة بيانات السائق" onclick="event.stopPropagation();fosShareDriver('${v.plate}',${hi})">👤 السائق</button>
+                <button class="btn" style="margin-right:auto;padding:2px 8px;font-size:11px" onclick="openDriverEdit('${v.plate}',${hi})">تعديل</button>
+                <button class="fos-share" title="مشاركة السجل" onclick="event.stopPropagation();fosShareRecord('${v.plate}',${hi})">السجل</button>
+                <button class="fos-share fos-drv" title="مشاركة بيانات السائق" onclick="event.stopPropagation();fosShareDriver('${v.plate}',${hi})">السائق</button>
               </div>
               <div class="tl-sub">${h.name_en||''} · 📞 ${h.mobile||'—'} · 🪪 ${h.driver_id||'—'}</div>
               <div class="tl-sub">📦 ${h.project.trim()||'—'} · 📍 ${h.area||'—'} · 🏢 ${h.branch_receive||'—'}</div>
@@ -2146,8 +2146,8 @@ function buildHistoryPanel(v){
               ${h.notes?`<div class="tl-note">ملاحظة: ${h.notes}</div>`:''}
               ${h.id_ninja?`<div class="tl-sub" style="margin-top:3px">🪪 معرف المشروع: ${h.id_ninja} · 🏦 ${h.iban||'—'}</div>`:''}
               ${(h.id_photo||h.lic_photo)?`<div class="driver-photos" style="margin-top:6px;max-width:320px">
-                ${h.id_photo?`<div class="driver-photo-box"><div class="driver-photo-label">🪪 هوية / إقامة</div><img src="${h.id_photo}" onclick="showLightbox('${h.id_photo}')" title="انقر للتكبير"></div>`:''}
-                ${h.lic_photo?`<div class="driver-photo-box"><div class="driver-photo-label">📋 رخصة القيادة</div><img src="${h.lic_photo}" onclick="showLightbox('${h.lic_photo}')" title="انقر للتكبير"></div>`:''}
+                ${h.id_photo?`<div class="driver-photo-box"><div class="driver-photo-label">هوية / إقامة</div><img src="${h.id_photo}" onclick="showLightbox('${h.id_photo}')" title="انقر للتكبير"></div>`:''}
+                ${h.lic_photo?`<div class="driver-photo-box"><div class="driver-photo-label">رخصة القيادة</div><img src="${h.lic_photo}" onclick="showLightbox('${h.lic_photo}')" title="انقر للتكبير"></div>`:''}
               </div>`:''}
             </div>
           </div>`;
@@ -2188,7 +2188,7 @@ function buildAssignForm(plate){
   const curArea=v?.area||'';
   return `<div id="assignFormWrap">
     <div style="display:flex;justify-content:flex-end;margin-bottom:8px">
-      <button class="btn btn-purple" type="button" onclick="openDriverPicker('${plate}')" style="font-size:11px;padding:5px 12px">👤 اختر من السجل</button>
+      <button class="btn btn-purple" type="button" onclick="openDriverPicker('${plate}')" style="font-size:11px;padding:5px 12px">اختر من السجل</button>
     </div>
     <div class="form-grid">
       <div class="ff"><div class="fl">الاسم بالعربي *</div><input class="fi" id="af-ar" placeholder="اسم السائق"></div>
@@ -2233,7 +2233,7 @@ function buildAssignForm(plate){
       </div>
     </div>
     <div class="form-actions" style="margin-top:12px">
-      <button class="btn btn-green" onclick="submitAssign('${plate}')">🔒 تخصيص وقفل الملف</button>
+      <button class="btn btn-green" onclick="submitAssign('${plate}')">تخصيص وقفل الملف</button>
     </div>
   </div>`;
 }
@@ -2276,7 +2276,7 @@ function openReassignForm(plate){
   const v=vehicles.find(x=>x.plate===plate);
   document.getElementById('sub-form').innerHTML=`
     <div style="margin-top:14px;border:1px solid rgba(14,94,92,.2);border-radius:var(--r2);padding:14px;background:var(--green-d)">
-      <div class="psect-title" style="color:var(--green-l)">🔄 تفويض لسائق جديد</div>
+      <div class="psect-title" style="color:var(--green-l)">تفويض لسائق جديد</div>
       <div class="alert alert-amber" style="margin-bottom:12px">⚠️ سيتم قفل ملف السائق الحالي (${v?.current_driver?.name_ar||'—'}) تلقائياً قبل فتح الملف الجديد</div>
       <div class="form-grid" style="margin-bottom:10px">
         <div class="ff"><div class="fl">تاريخ تسليم السائق الحالي</div><input class="fi" type="date" id="re-stop-date" value="${today()}"></div>
@@ -2584,34 +2584,34 @@ function openExportModal(){
     <div class="psect-title">نوع التصدير</div>
     <div style="display:flex;flex-direction:column;gap:10px">
       <button class="btn btn-green" style="width:100%;justify-content:center;padding:12px" onclick="doExport('vehicles')">
-        🚗 تقرير المركبات الكامل — حالة + سائق حالي + إحصائيات
+        تقرير المركبات الكامل — حالة + سائق حالي + إحصائيات
       </button>
       <button class="btn btn-blue" style="width:100%;justify-content:center;padding:12px" onclick="doExport('drivers')">
-        👤 تقرير السائقين الكامل — كل التخصيصات التاريخية
+        تقرير السائقين الكامل — كل التخصيصات التاريخية
       </button>
       <button class="btn btn-purple" style="width:100%;justify-content:center;padding:12px" onclick="doExport('active')">
-        ✅ السائقون النشطون حالياً فقط
+        السائقون النشطون حالياً فقط
       </button>
       <button class="btn btn-amber" style="width:100%;justify-content:center;padding:12px" onclick="doExport('workshop')">
-        🔧 تقرير الورشة والمركبات المتوقفة
+        تقرير الورشة والمركبات المتوقفة
       </button>
       <button class="btn btn-red" style="width:100%;justify-content:center;padding:12px" onclick="doExport('full')">
-        📋 تصدير شامل كامل — كل السجلات التاريخية
+        تصدير شامل كامل — كل السجلات التاريخية
       </button>
       <button class="btn" style="width:100%;justify-content:center;padding:12px;border-color:rgba(163,55,43,.25);color:var(--red-l)" onclick="doExport('damages')">
-        🔨 تقرير التلفيات الكامل
+        تقرير التلفيات الكامل
       </button>
       <button class="btn" style="width:100%;justify-content:center;padding:12px;border-color:rgba(149,87,15,.25);color:var(--amber-l)" onclick="doExport('accidents')">
-        💥 تقرير الحوادث الكامل
+        تقرير الحوادث الكامل
       </button>
       <button class="btn" style="width:100%;justify-content:center;padding:12px;border-color:rgba(14,94,92,.25);color:var(--purple-l)" onclick="doExport('stolen')">
-        🚨 تقرير المسروقات
+        تقرير المسروقات
       </button>
     </div>
     <div class="sep" style="margin-top:16px"></div>
     <div class="psect-title">تصدير البيانات الظاهرة حالياً</div>
     <button class="btn" style="width:100%;justify-content:center" onclick="doExport('filtered')">
-      🔍 تصدير ${filtered.length} مركبة (حسب الفلاتر الحالية)
+      تصدير ${filtered.length} مركبة (حسب الفلاتر الحالية)
     </button>
   `;
   currentPlate='__EXPORT__';
@@ -2827,7 +2827,7 @@ function renderOfficeMgr(){
   el.innerHTML=`
     <div style="display:flex;gap:8px;margin-bottom:4px">
       <button class="btn btn-blue" style="flex:1;justify-content:center" onclick="newOfficeForm()">+ إضافة مكتب جديد</button>
-      <button class="btn btn-amber" style="flex:1;justify-content:center" onclick="openOfficeInvoices()">📊 تصدير فواتير المكاتب</button>
+      <button class="btn btn-amber" style="flex:1;justify-content:center" onclick="openOfficeInvoices()">تصدير فواتير المكاتب</button>
     </div>
     <div id="new-office-wrap"></div>
     <div class="psect-title">قائمة مكاتب الإيجار</div>
@@ -2864,7 +2864,7 @@ function editOfficeCard(name){
   const el=document.getElementById('pb-0');
   el.insertAdjacentHTML('beforeend',`
     <div class="office-edit-panel" id="oep">
-      <div class="psect-title" style="color:var(--blue-l)">✏️ تعديل: ${name}</div>
+      <div class="psect-title" style="color:var(--blue-l)">تعديل: ${name}</div>
       <div class="form-grid">
         <div class="ff"><div class="fl">الاسم بالعربي</div><input class="fi" id="oe-ar" value="${o.nameAr||''}"></div>
         <div class="ff"><div class="fl">الموقع / المدينة</div><input class="fi" id="oe-loc" value="${o.location||''}"></div>
@@ -2879,7 +2879,7 @@ function editOfficeCard(name){
       ${typeRatesEditorHTML(o)}
       <div class="form-actions" style="margin-top:10px">
         <button class="btn" onclick="document.getElementById('oep').remove()">إلغاء</button>
-        <button class="btn btn-blue" onclick="saveOfficeEdit('${name}')">💾 حفظ التعديلات</button>
+        <button class="btn btn-blue" onclick="saveOfficeEdit('${name}')">حفظ التعديلات</button>
       </div>
     </div>`);
   document.getElementById('oep').scrollIntoView({behavior:'smooth'});
@@ -2955,7 +2955,7 @@ function openOfficeInvoices(){
   const existing=document.getElementById('inv-panel');if(existing)existing.remove();
   document.getElementById('pb-0').insertAdjacentHTML('beforeend',`
     <div class="office-edit-panel" id="inv-panel">
-      <div class="psect-title" style="color:var(--amber-l)">📊 إصدار الفواتير</div>
+      <div class="psect-title" style="color:var(--amber-l)">إصدار الفواتير</div>
       <div class="form-grid">
         <div class="ff"><div class="fl">من تاريخ</div><input class="fi" type="date" id="inv-from"></div>
         <div class="ff"><div class="fl">إلى تاريخ</div><input class="fi" type="date" id="inv-to" value="${today()}"></div>
@@ -2975,7 +2975,7 @@ function openOfficeInvoices(){
       </div>
       <div class="form-actions" style="margin-top:10px">
         <button class="btn" onclick="document.getElementById('inv-panel').remove()">إلغاء</button>
-        <button class="btn btn-amber" onclick="generateInvoices()">📊 إنشاء وتصدير الفواتير</button>
+        <button class="btn btn-amber" onclick="generateInvoices()">إنشاء وتصدير الفواتير</button>
       </div>
     </div>`);
   document.getElementById('inv-panel').scrollIntoView({behavior:'smooth'});
@@ -3095,7 +3095,7 @@ function buildDamagesPanel(v){
   const allDmgs=getAllIqamaDamages(v.current_driver?.driver_id||'');
   const iqamaWarn=v.current_driver&&allDmgs.total>dmgs.length;
   return `
-    <div class="psect-title">🔨 سجل التلفيات</div>
+    <div class="psect-title">سجل التلفيات</div>
     ${iqamaWarn?`<div class="iqama-warn">
       <span class="iqama-warn-count">${allDmgs.total}</span>
       <span>تنبيه: سائق رقم إقامة <strong>${v.current_driver.driver_id}</strong> لديه <strong>${allDmgs.total} تلف إجمالي</strong> عبر ${allDmgs.vehicles.join('، ')}</span>
@@ -3121,7 +3121,7 @@ function buildDamagesPanel(v){
           ${d.iqama?`<div class="inc-row"><span class="inc-label">رقم الإقامة</span><span class="mono">${d.iqama}</span></div>`:''}
           ${d.reporter?`<div class="inc-row"><span class="inc-label">المبلّغ</span>${d.reporter}</div>`:''}
           ${d.notes?`<div class="inc-row"><span class="inc-label">ملاحظات</span>${d.notes}</div>`:''}
-          ${d.invoice_data?`<div class="inc-row" style="margin-top:6px"><span class="inc-label">🧾 الفاتورة</span>${
+          ${d.invoice_data?`<div class="inc-row" style="margin-top:6px"><span class="inc-label">الفاتورة</span>${
             d.invoice_type==='application/pdf'
               ? `<div class="pdf-preview" style="margin-top:0">📄 <a href="${d.invoice_data}" download="${d.invoice_name||'invoice.pdf'}">${d.invoice_name||'الفاتورة'}</a></div>`
               : `<div class="photo-preview" style="max-width:200px;margin-top:4px"><img src="${d.invoice_data}" onclick="showLightbox('${d.invoice_data}')" title="انقر للتكبير" style="max-width:100%;max-height:120px"></div>`
@@ -3178,7 +3178,7 @@ function openDamageForm(plate){
       </div>
       <div class="form-actions" style="margin-top:10px">
         <button class="btn" onclick="document.getElementById('damage-form-wrap').innerHTML=''">إلغاء</button>
-        <button class="btn btn-red" onclick="submitDamage('${plate}')">🔨 تسجيل التلف</button>
+        <button class="btn btn-red" onclick="submitDamage('${plate}')">تسجيل التلف</button>
       </div>
     </div>
   `;
@@ -3231,7 +3231,7 @@ function deleteDamage(plate,idx){
 function buildAccidentsPanel(v){
   const accs=v.accidents||[];
   return `
-    <div class="psect-title">💥 سجل الحوادث</div>
+    <div class="psect-title">سجل الحوادث</div>
     <button class="btn btn-amber" style="width:100%;justify-content:center;margin-bottom:12px" onclick="openAccidentForm('${v.plate}')">+ إضافة حادثة جديدة</button>
     <div id="accident-form-wrap"></div>
     ${accs.length===0?`<div class="empty"><div class="empty-ic">💥</div><div>لا توجد حوادث مسجلة</div></div>`:''}
@@ -3305,7 +3305,7 @@ function openAccidentForm(plate){
       </div>
       <div class="form-actions" style="margin-top:10px">
         <button class="btn" onclick="document.getElementById('accident-form-wrap').innerHTML=''">إلغاء</button>
-        <button class="btn btn-amber" onclick="submitAccident('${plate}')">💥 تسجيل الحادثة</button>
+        <button class="btn btn-amber" onclick="submitAccident('${plate}')">تسجيل الحادثة</button>
       </div>
     </div>
   `;
@@ -3356,7 +3356,7 @@ function deleteAccident(plate,idx){
 function openStolenForm(plate){
   document.getElementById('stolen-form-wrap').innerHTML=`
     <div style="border:1px solid rgba(14,94,92,.2);border-radius:var(--r2);padding:14px;background:var(--purple-d);margin-top:10px">
-      <div class="psect-title" style="color:var(--purple-l)">🚨 تفاصيل بلاغ السرقة</div>
+      <div class="psect-title" style="color:var(--purple-l)">تفاصيل بلاغ السرقة</div>
       <div class="form-grid">
         <div class="ff"><div class="fl">تاريخ السرقة *</div><input class="fi" type="date" id="st-date2" value="${today()}"></div>
         <div class="ff"><div class="fl">رقم بلاغ الشرطة</div><input class="fi mono" id="stl-police" placeholder="رقم المرجع"></div>
@@ -3367,7 +3367,7 @@ function openStolenForm(plate){
       </div>
       <div class="form-actions" style="margin-top:10px">
         <button class="btn" onclick="document.getElementById('stolen-form-wrap').innerHTML=''">إلغاء</button>
-        <button class="btn" style="background:var(--purple);color:#fff;border-color:var(--purple)" onclick="submitStolen('${plate}')">🚨 تأكيد تسجيل السرقة</button>
+        <button class="btn" style="background:var(--purple);color:#fff;border-color:var(--purple)" onclick="submitStolen('${plate}')">تأكيد تسجيل السرقة</button>
       </div>
     </div>
   `;
@@ -3699,7 +3699,7 @@ function openDataManager(){
               ⬇️ JSON — كامل
             </button>
             <button class="btn btn-orange" onclick="openExportModal();document.getElementById('${mid}').remove()">
-              📊 Excel — مفصّل
+              Excel — مفصّل
             </button>
           </div>
           <div style="font-size:10px;color:var(--t3);margin-top:8px">
@@ -3713,10 +3713,10 @@ function openDataManager(){
           <div style="font-weight:700;font-size:13px;margin-bottom:10px">📥 استيراد البيانات</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button class="btn btn-blue" onclick="dmImportJSON(document.getElementById('${mid}'))">
-              📂 رفع JSON
+              رفع JSON
             </button>
             <button class="btn btn-orange" onclick="dmImportExcel(document.getElementById('${mid}'))">
-              📊 رفع Excel
+              رفع Excel
             </button>
           </div>
           <div style="font-size:10px;color:var(--t3);margin-top:8px">⚠️ الاستيراد يستبدل البيانات الحالية — تأكد من تصدير نسخة احتياطية أولاً</div>
@@ -3771,7 +3771,7 @@ function _dmApplyJSON(text, modal){
         <div>📅 تاريخ الحفظ: ${data.saved?new Date(data.saved).toLocaleDateString('ar-SA'):'—'}</div>
         <div>📁 مشاريع مشتركة: ${(data.acl&&Array.isArray(data.acl.projects))?data.acl.projects.length:0} · 📄 إعدادات محفوظة: ${data.wfKeys?Object.keys(data.wfKeys).length:0} · 🛠️ طلبات صيانة: ${Array.isArray(data.maint)?data.maint.length:0}</div>
         <div style="margin-top:8px;display:flex;gap:6px">
-          <button class="btn btn-blue" onclick="window._dmConfirmJSON()">✅ تأكيد الاستيراد</button>
+          <button class="btn btn-blue" onclick="window._dmConfirmJSON()">تأكيد الاستيراد</button>
           <button class="btn" onclick="this.closest('[id=dmImportPreview]').innerHTML=''">إلغاء</button>
         </div>
       </div>`;
@@ -3828,7 +3828,7 @@ function _dmPreviewExcel(rows, sheets, modal){
         ⚠️ الاستيراد من Excel يضيف المركبات الجديدة فقط (بناءً على رقم اللوحة) ولا يحذف الموجودة.
       </div>
       <div style="margin-top:8px;display:flex;gap:6px">
-        <button class="btn btn-orange" onclick="window._dmConfirmExcel()">✅ دمج المركبات الجديدة</button>
+        <button class="btn btn-orange" onclick="window._dmConfirmExcel()">دمج المركبات الجديدة</button>
         <button class="btn" onclick="document.getElementById('dmImportPreview').innerHTML=''">إلغاء</button>
       </div>
     </div>`;
@@ -4007,7 +4007,7 @@ function openEditVehicle(plate){
   const wrap=document.getElementById('edit-vehicle-wrap');if(!wrap)return;
   wrap.innerHTML=`
     <div style="border:1px solid rgba(14,94,92,.25);border-radius:var(--r2);padding:14px;background:rgba(14,94,92,.06);margin-top:12px">
-      <div class="psect-title" style="color:var(--blue-l)">✏️ تعديل بيانات المركبة ${v.plate}</div>
+      <div class="psect-title" style="color:var(--blue-l)">تعديل بيانات المركبة ${v.plate}</div>
       <div class="form-grid">
         <div class="ff"><div class="fl">الطراز / نوع المركبة</div>
           <input class="fi" id="ev-type" list="ev-type-list" value="${(v.vehicle_type||'').replace(/"/g,'&quot;')}">
@@ -4036,7 +4036,7 @@ function openEditVehicle(plate){
       <div class="alert alert-amber" style="margin-top:10px;font-size:11px">ℹ️ لا يمكن تعديل رقم اللوحة للحفاظ على ارتباط السجل. سجل السائقين والحوادث والتلفيات لن يتأثر.</div>
       <div class="form-actions" style="margin-top:10px">
         <button class="btn" onclick="document.getElementById('edit-vehicle-wrap').innerHTML=''">إلغاء</button>
-        <button class="btn btn-blue" onclick="saveVehicleEdit('${plate}')">💾 حفظ التعديلات</button>
+        <button class="btn btn-blue" onclick="saveVehicleEdit('${plate}')">حفظ التعديلات</button>
       </div>
     </div>`;
   wrap.scrollIntoView({behavior:'smooth'});
@@ -4072,12 +4072,12 @@ function renderListsManager(){
   const areaOpts=getList('areas').map(a=>`<option>${a}</option>`).join('');
   el.innerHTML=`
     <div class="lm-section">
-      <div class="lm-section-title">📍 المناطق</div>
+      <div class="lm-section-title">المناطق</div>
       <div class="lm-chips">${getList('areas').map(a=>`<span class="lm-chip">${a}<button onclick="removeListItem('areas','${a.replace(/'/g,"\\'")}')">✕</button></span>`).join('')||'<span style="color:var(--t3);font-size:12px">لا يوجد</span>'}</div>
       <div class="lm-add"><input class="fi" id="lm-area-in" placeholder="منطقة جديدة"><button class="btn btn-blue" onclick="addListItem('areas','lm-area-in')">+ إضافة</button></div>
     </div>
     <div class="lm-section">
-      <div class="lm-section-title">🏙️ المدن (مرتبطة بالمناطق)</div>
+      <div class="lm-section-title">المدن (مرتبطة بالمناطق)</div>
       <div class="lm-add" style="margin-bottom:8px">
         <select class="fsel" id="lm-city-area" onchange="renderCityChips()">${areaOpts}</select>
         <input class="fi" id="lm-city-in" placeholder="مدينة جديدة">
@@ -4086,17 +4086,17 @@ function renderListsManager(){
       <div id="lm-city-chips"></div>
     </div>
     <div class="lm-section">
-      <div class="lm-section-title">📦 المشاريع</div>
+      <div class="lm-section-title">المشاريع</div>
       <div class="lm-chips">${getList('projects').map(a=>`<span class="lm-chip">${a}<button onclick="removeListItem('projects','${a.replace(/'/g,"\\'")}')">✕</button></span>`).join('')||'<span style="color:var(--t3);font-size:12px">لا يوجد</span>'}</div>
       <div class="lm-add"><input class="fi" id="lm-proj-in" placeholder="مشروع جديد"><button class="btn btn-blue" onclick="addListItem('projects','lm-proj-in')">+ إضافة</button></div>
     </div>
     <div class="lm-section">
-      <div class="lm-section-title">🚗 أنواع المركبات</div>
+      <div class="lm-section-title">أنواع المركبات</div>
       <div class="lm-chips">${getList('vehicleTypes').map(a=>`<span class="lm-chip">${a}<button onclick="removeListItem('vehicleTypes','${a.replace(/'/g,"\\'")}')">✕</button></span>`).join('')||'<span style="color:var(--t3);font-size:12px">لا يوجد</span>'}</div>
       <div class="lm-add"><input class="fi" id="lm-type-in" placeholder="نوع مركبة جديد"><button class="btn btn-blue" onclick="addListItem('vehicleTypes','lm-type-in')">+ إضافة</button></div>
     </div>
     <div class="lm-section">
-      <div class="lm-section-title">🏢 مكاتب الإيجار</div>
+      <div class="lm-section-title">مكاتب الإيجار</div>
       <div class="lm-chips">${officeNames().map(a=>`<span class="lm-chip">${a}</span>`).join('')}</div>
       <div class="lm-add"><input class="fi" id="lm-off-in" placeholder="اسم مكتب جديد (إنجليزي)"><button class="btn btn-blue" onclick="addOfficeQuick('lm-off-in')">+ إضافة مكتب</button></div>
       <div style="font-size:11px;color:var(--t3);margin-top:6px">لتعديل تفاصيل المكتب والعقد استخدم زر "مكاتب الإيجار" بالأعلى.</div>
@@ -4402,7 +4402,7 @@ function _showWANoConfig(plate,msg){
     <pre class="wa-preview" style="font-family:inherit">${msg.replace(/\*(.*?)\*/g,'<b>$1</b>').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/&lt;b&gt;/g,'<b>').replace(/&lt;\/b&gt;/g,'</b>')}</pre>
     <div style="display:flex;gap:8px;justify-content:flex-end">
       <button class="btn" onclick="document.getElementById('waFloatMsg').remove()">إغلاق</button>
-      <button class="btn btn-purple" onclick="openWAConfig()">⚙️ إعداد WhatsApp</button>
+      <button class="btn btn-purple" onclick="openWAConfig()">إعداد WhatsApp</button>
     </div>`;
   document.body.appendChild(box);
   setTimeout(()=>box.remove(),12000);
@@ -4416,12 +4416,12 @@ function _showWASendModal(plate,msg,enc,grp,phones){
   m.style.zIndex='700';
   const phoneRows=phones.map(p=>{
     const num=p.startsWith('0')?'966'+p.slice(1):p;
-    return `<a href="https://wa.me/${num}?text=${enc}" target="_blank" class="btn btn-green" style="display:flex;align-items:center;gap:6px;margin-bottom:6px;text-decoration:none">📱 إرسال لـ ${p}</a>`;
+    return `<a href="https://wa.me/${num}?text=${enc}" target="_blank" class="btn btn-green" style="display:flex;align-items:center;gap:6px;margin-bottom:6px;text-decoration:none">إرسال لـ ${p}</a>`;
   }).join('');
-  const grpRow=grp?`<a href="${grp}" target="_blank" class="btn btn-blue" style="display:flex;align-items:center;gap:6px;margin-bottom:10px;text-decoration:none">👥 فتح مجموعة WhatsApp <span style="font-size:10px;opacity:.7">(الرسالة منسوخة)</span></a>`:'';
+  const grpRow=grp?`<a href="${grp}" target="_blank" class="btn btn-blue" style="display:flex;align-items:center;gap:6px;margin-bottom:10px;text-decoration:none">فتح مجموعة WhatsApp <span style="font-size:10px;opacity:.7">(الرسالة منسوخة)</span></a>`:'';
   m.innerHTML=`
     <div class="email-cfg-box" style="width:500px">
-      <div class="email-cfg-title">📱 إرسال بيانات السائق — ${plate}</div>
+      <div class="email-cfg-title">إرسال بيانات السائق — ${plate}</div>
       <div style="font-size:11px;color:var(--green-l);background:rgba(14,94,92,.08);border-radius:8px;padding:8px 12px;margin-bottom:12px;border:1px solid rgba(14,94,92,.2)">
         ✅ تم نسخ الرسالة تلقائياً — الصقها في المجموعة بعد فتحها
       </div>
@@ -4429,7 +4429,7 @@ function _showWASendModal(plate,msg,enc,grp,phones){
       ${grpRow}${phoneRows}
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
         <button class="btn" onclick="document.getElementById('waSendModal').remove()">إغلاق</button>
-        <button class="btn btn-amber" onclick="navigator.clipboard.writeText(${JSON.stringify(msg).replace(/\//g,'\/')});showToast('📋 تم نسخ الرسالة','green')">📋 نسخ مجدداً</button>
+        <button class="btn btn-amber" onclick="navigator.clipboard.writeText(${JSON.stringify(msg).replace(/\//g,'\/')});showToast('📋 تم نسخ الرسالة','green')">نسخ مجدداً</button>
       </div>
     </div>`;
   document.body.appendChild(m);
@@ -4459,7 +4459,7 @@ function openFuelTracker(plate){
   modal.className = 'fuel-modal';
   modal.innerHTML = `
     <div class="fuel-modal-box">
-      <div class="fuel-modal-title">⛽ تكلفة الوقود — ${plate}</div>
+      <div class="fuel-modal-title">تكلفة الوقود — ${plate}</div>
       <div class="fuel-modal-sub">${v.vehicle_type} · المنطقة: ${v.area} · المشروع: ${v.project.trim()}</div>
 
       <div class="fuel-price-row">
@@ -4521,7 +4521,7 @@ function openFuelTracker(plate){
 
       <div style="display:flex;gap:8px;justify-content:flex-end">
         <button class="btn" onclick="document.getElementById('fuelTrackerModal').remove()">إلغاء</button>
-        <button class="btn btn-amber" onclick="saveFuelRate('${plate}')">💾 حفظ التكلفة</button>
+        <button class="btn btn-amber" onclick="saveFuelRate('${plate}')">حفظ التكلفة</button>
       </div>
     </div>`;
 
@@ -4585,7 +4585,7 @@ function typeRatesEditorHTML(o){
   const tr=(o&&o.typeRates)||{};
   const base=parseFloat(o&&o.pricePerDay)||0;
   return `
-    <div class="psect-title" style="margin-top:10px;color:var(--amber-l)">💰 إيجار حسب نوع السيارة <span style="font-weight:400;color:var(--t3);font-size:10px">(اتركه فارغاً لاستخدام السعر اليومي العام ${base} ر.س)</span></div>
+    <div class="psect-title" style="margin-top:10px;color:var(--amber-l)">إيجار حسب نوع السيارة <span style="font-weight:400;color:var(--t3);font-size:10px">(اتركه فارغاً لاستخدام السعر اليومي العام ${base} ر.س)</span></div>
     <div class="form-grid" data-typerates="1">
       ${types.map(t=>`<div class="ff"><div class="fl">${t}</div>
         <input class="fi" type="number" min="0" step="0.5" data-trtype="${encodeURIComponent(t)}" id="${_trKey(t)}" value="${tr[t]!=null?tr[t]:''}" placeholder="${base||'—'}"></div>`).join('')}
@@ -4612,7 +4612,7 @@ function openDriverEdit(plate, idx){
   m.id='driverEditModal'; m.className='fuel-modal';
   m.innerHTML=`
     <div class="fuel-modal-box" style="max-width:560px">
-      <div class="fuel-modal-title">✏️ تعديل بيانات السائق — ${plate}</div>
+      <div class="fuel-modal-title">تعديل بيانات السائق — ${plate}</div>
       <div class="fuel-modal-sub">سجل رقم ${idx+1} · ${h.date_receive||'—'} → ${h.date_deliver||'جارٍ'}</div>
       <div class="form-grid">
         <div class="ff"><div class="fl">الاسم بالعربي</div><input class="fi" id="de-ar" value="${(h.name_ar||'').replace(/"/g,'&quot;')}"></div>
@@ -4635,7 +4635,7 @@ function openDriverEdit(plate, idx){
       <div class="ff" style="margin-top:8px"><div class="fl">ملاحظات</div><textarea class="fta" id="de-notes">${h.notes||''}</textarea></div>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
         <button class="btn" onclick="document.getElementById('driverEditModal').remove()">إلغاء</button>
-        <button class="btn btn-blue" onclick="confirmDriverEdit('${plate}',${idx})">💾 حفظ التعديلات</button>
+        <button class="btn btn-blue" onclick="confirmDriverEdit('${plate}',${idx})">حفظ التعديلات</button>
       </div>
     </div>`;
   document.body.appendChild(m);
@@ -4985,9 +4985,9 @@ async function handleAccidentFile(input){
     if(activeTab==='login')    return renderLoginTab();
   }
   function renderOnlineTab(){
-    modalBody.innerHTML='<div class="wfi-sec">🟢 المتصلون الآن</div><div class="wfi-warn">جارٍ التحديث…</div>';
+    modalBody.innerHTML='<div class="wfi-sec">المتصلون الآن</div><div class="wfi-warn">جارٍ التحديث…</div>';
     getOnline().then(function(list){
-      var html='<div class="wfi-sec">🟢 المتصلون الآن ('+list.length+')</div>';
+      var html='<div class="wfi-sec">المتصلون الآن ('+list.length+')</div>';
       if(!list.length){ html+='<div style="color:#6b7674">لا يوجد متصلون حالياً.</div>'; modalBody.innerHTML=html; return; }
       html+='<table class="wfi-tbl"><thead><tr><th>المستخدم</th><th>التطبيق</th><th>آخر ظهور</th></tr></thead><tbody>';
       list.forEach(function(p){
@@ -4999,10 +4999,10 @@ async function handleAccidentFile(input){
     });
   }
   function renderAuditTab(){
-    modalBody.innerHTML='<div class="wfi-sec">📝 سجل التعديلات</div><div class="wfi-warn">جارٍ التحميل…</div>';
+    modalBody.innerHTML='<div class="wfi-sec">سجل التعديلات</div><div class="wfi-warn">جارٍ التحميل…</div>';
     cloudGet('audit').then(function(r){
       var log=(r&&r.data&&Array.isArray(r.data.entries))?r.data.entries.slice().reverse():[];
-      var html='<div class="wfi-sec">📝 سجل التعديلات (آخر '+Math.min(log.length,150)+')</div>';
+      var html='<div class="wfi-sec">سجل التعديلات (آخر '+Math.min(log.length,150)+')</div>';
       html+='<div class="wfi-warn">يسجّل من قام بالتعديل ومتى وفي أي تطبيق.</div>';
       if(!log.length){ html+='<div style="color:#6b7674">لا توجد تعديلات مسجّلة بعد.</div>'; modalBody.innerHTML=html; return; }
       html+='<table class="wfi-tbl"><thead><tr><th>المستخدم</th><th>التطبيق</th><th>الوقت</th></tr></thead><tbody>';
@@ -5034,7 +5034,7 @@ async function handleAccidentFile(input){
   function renderProjectsTab(){
     var canEdit = can('manage');
     if(_wfCfg===null){ try{ wfLoadCfg(function(){ if(activeTab==='projects') renderProjectsTab(); }); }catch(e){} }
-    var html='<div class="wfi-sec">📁 قائمة المشاريع المشتركة</div>';
+    var html='<div class="wfi-sec">قائمة المشاريع المشتركة</div>';
     html+='<div class="wfi-warn">هذه القائمة تظهر كقائمة منسدلة في «وثيق» و«Fleet OS» معاً، وتُحفظ محلياً وتدخل داخل ملف النسخة الاحتياطية (JSON) — لا يضيع أي مشروع أو بيانات عقد.</div>';
     html+='<div style="overflow:auto"><table class="wfi-tbl"><thead><tr><th>المشروع</th><th>بيانات العقد المحفوظة</th><th style="width:1%">إجراءات</th></tr></thead><tbody>';
     html+= (acl.projects.length? acl.projects.map(function(p){
@@ -5050,12 +5050,12 @@ async function handleAccidentFile(input){
         sum='<span style="color:#95570f">⚠️ لم تُحفظ بيانات عقد بعد</span>';
       }
       return '<tr><td><b>'+esc(p)+'</b></td><td style="font-size:12px;line-height:1.8">'+sum+'</td><td style="white-space:nowrap">'
-        +(canEdit?('<button class="wfi-ghost" data-cfg="'+esc(p)+'">📄 العقد</button> <button class="wfi-ghost" data-del="'+esc(p)+'" style="color:#a3372b;border-color:#f2cdc7">حذف</button>'):'—')
+        +(canEdit?('<button class="wfi-ghost" data-cfg="'+esc(p)+'">العقد</button> <button class="wfi-ghost" data-del="'+esc(p)+'" style="color:#a3372b;border-color:#f2cdc7">حذف</button>'):'—')
         +'</td></tr>';
     }).join('') : '<tr><td colspan="3" style="text-align:center;color:#6b7674">لا توجد مشاريع بعد</td></tr>');
     html+='</tbody></table></div>';
     if(canEdit){
-      html+='<div class="wfi-row" style="margin-top:12px"><input class="wfi-inp" id="wfiNewProj" placeholder="اسم مشروع جديد"><button class="wfi-prim" id="wfiAddProj">➕ إضافة</button></div>';
+      html+='<div class="wfi-row" style="margin-top:12px"><input class="wfi-inp" id="wfiNewProj" placeholder="اسم مشروع جديد"><button class="wfi-prim" id="wfiAddProj">إضافة</button></div>';
     }
     modalBody.innerHTML=html;
     if(canEdit){
@@ -5109,14 +5109,14 @@ async function handleAccidentFile(input){
         +'<td style="white-space:nowrap"><button class="wfi-ghost" data-edit="'+i+'">تعديل</button> <button class="wfi-ghost" data-del="'+i+'" style="color:#a3372b;border-color:#f2cdc7">حذف</button></td></tr>';
     }).join('');
     modalBody.innerHTML=''
-      +'<div class="wfi-sec">🔐 صفحة الصلاحيات</div>'
+      +'<div class="wfi-sec">صفحة الصلاحيات</div>'
       +(pending?'<div class="wfi-warn" style="background:#fbf0de;border-color:#e0bc7c">🔔 لديك '+pending+' طلب وصول بانتظار الاعتماد — اضغط «تعديل» على الصف لتحديد صلاحياته.</div>':'')
       +'<div style="overflow:auto"><table class="wfi-tbl"><thead><tr>'
       +'<th>المستخدم</th><th>الدور</th><th>التطبيقات</th><th>المشروع</th><th>القسم</th><th>تبويبات وثيق</th><th>الصلاحيات</th><th>إجراءات</th>'
       +'</tr></thead><tbody>'
       +(rows||'<tr><td colspan="8" style="text-align:center;color:#6b7674">لا يوجد مستخدمون بعد</td></tr>')
       +'</tbody></table></div>'
-      +'<div style="margin-top:14px"><button class="wfi-prim" id="wfiAddUser">➕ إضافة مستخدم</button> <button class="wfi-ghost" id="wfiResetUsers" style="color:#a3372b;border-color:#f2cdc7">🗑 إعادة تعيين كل المستخدمين</button></div>'
+      +'<div style="margin-top:14px"><button class="wfi-prim" id="wfiAddUser">إضافة مستخدم</button> <button class="wfi-ghost" id="wfiResetUsers" style="color:#a3372b;border-color:#f2cdc7">إعادة تعيين كل المستخدمين</button></div>'
       +'<div id="wfiUserForm"></div>';
     document.getElementById('wfiAddUser').onclick=function(){ userForm(null); };
     var rb=document.getElementById('wfiResetUsers');
@@ -5170,7 +5170,7 @@ async function handleAccidentFile(input){
       +'<tr><th>الصلاحيات</th><td>'
       +chk('wfiP_view','عرض',!!(u.perms&&u.perms.view))+chk('wfiP_edit','تعديل',!!(u.perms&&u.perms.edit))+chk('wfiP_finance','بيانات مالية/آيبان',!!(u.perms&&u.perms.finance))+chk('wfiP_manage','إدارة الإعدادات',!!(u.perms&&u.perms.manage))+'</td></tr>'
       +'</table></div>'
-      +'<div class="wfi-row" style="margin-top:10px"><button class="wfi-prim" id="wfiU_save">💾 حفظ</button> <button class="wfi-ghost" id="wfiU_cancel">إلغاء</button></div>'
+      +'<div class="wfi-row" style="margin-top:10px"><button class="wfi-prim" id="wfiU_save">حفظ</button> <button class="wfi-ghost" id="wfiU_cancel">إلغاء</button></div>'
       +'<div style="font-size:12px;color:#6b7674;margin-top:6px">«موظف اداري» يرى كل شيء. «مشرف» يرى فقط: تطبيقاته، تبويباته، مشروعه/قسمه، وصلاحياته. لا تظهر له بيانات أي مشروع آخر ولا أي تبويب غير مصرّح.</div>'
       +'</div>';
     function toggleScope(){ var isAdmin=document.getElementById('wfiU_role').value==='admin'; document.getElementById('wfiU_scope').style.opacity=isAdmin?0.4:1; document.getElementById('wfiU_scope').style.pointerEvents=isAdmin?'none':'auto'; }
@@ -5207,7 +5207,7 @@ async function handleAccidentFile(input){
   /* ---------- تبويب تسجيل الدخول/الإعدادات ---------- */
   function renderLoginTab(){
     var u=currentUser();
-    var html='<div class="wfi-sec">🔓 الدخول والحماية</div>';
+    var html='<div class="wfi-sec">الدخول والحماية</div>';
     html+='<div class="wfi-row"><label style="font-size:14px"><input type="checkbox" id="wfiReq" '+(acl.requireLogin?'checked':'')+(can('manage')?'':' disabled')+'> تفعيل طلب تسجيل الدخول قبل استخدام اللوحة</label></div>';
     if(u){
       html+='<div class="wfi-card">مسجّل الدخول: <b>'+esc(u.username)+'</b> — '+(u.role==='admin'?'موظف اداري':'مشرف'+(u.project?(' / '+esc(u.project)):''))+' <button class="wfi-ghost" id="wfiLogout" style="margin-right:8px">تسجيل خروج</button></div>';
@@ -5438,7 +5438,7 @@ async function handleAccidentFile(input){
 
   /* ====== الأسطول: مناديب جدد من وثيق (إيدل) ====== */
   function renderIdleTab(){
-    modalBody.innerHTML='<div class="wfi-sec">🆕 المناديب من وثيق</div><div class="wfi-warn">جارٍ التحميل من Drive…</div>';
+    modalBody.innerHTML='<div class="wfi-sec">المناديب من وثيق</div><div class="wfi-warn">جارٍ التحميل من Drive…</div>';
     cloudGet('watheeq').then(function(r){
       var emps=(r&&r.data&&Array.isArray(r.data.employees))?r.data.employees:[];
       // مجموعة معرّفات/أسماء السائقين الحاليين في الأسطول
@@ -5462,7 +5462,7 @@ async function handleAccidentFile(input){
         if(ackSet[id]) return false;
         return !(inFleetId[id] || (nm&&inFleetName[nm]));
       });
-      var html='<div class="wfi-sec">🆕 المناديب من وثيق</div>';
+      var html='<div class="wfi-sec">المناديب من وثيق</div>';
       html+='<div class="wfi-warn">مناديب مُضافون في «وثيق» وليس لهم سيارة في الأسطول بعد — يظهرون كـ «إيدل» حتى استلامهم.</div>';
       if(!idle.length){ html+='<div style="color:#6b7674">لا يوجد مناديب جدد حالياً.</div>'; modalBody.innerHTML=html; return; }
       _idleList=idle;
@@ -5470,7 +5470,7 @@ async function handleAccidentFile(input){
       idle.forEach(function(e,i){
         html+='<tr><td>'+esc(e.name_ar||e.name_en||'')+'</td><td>'+esc(e.iqama||'')+'</td><td>'+esc(e.mobile||'')+'</td><td>'+esc(e.project||'')+'</td>'
           +'<td><span class="wfi-idle">إيدل / IDLE</span></td>'
-          +'<td><button class="wfi-prim" data-assign="'+i+'">🚗 إسناد لمركبة</button> <button class="wfi-ghost" data-ack="'+esc(normId(e.iqama))+'">تم الاستلام</button></td></tr>';
+          +'<td><button class="wfi-prim" data-assign="'+i+'">إسناد لمركبة</button> <button class="wfi-ghost" data-ack="'+esc(normId(e.iqama))+'">تم الاستلام</button></td></tr>';
       });
       html+='</tbody></table><div id="wfiAssignWrap"></div>';
       modalBody.innerHTML=html;
@@ -5489,7 +5489,7 @@ async function handleAccidentFile(input){
     if(!emp) return;
     var wrap=document.getElementById('wfiAssignWrap'); if(!wrap) return;
     wrap.innerHTML='<div class="wfi-card" style="margin-top:12px;border-color:#0e5e5c">'
-      +'<div class="wfi-sec">🚗 إسناد «'+esc(emp.name_ar||emp.name_en||'')+'» إلى مركبة</div>'
+      +'<div class="wfi-sec">إسناد «'+esc(emp.name_ar||emp.name_en||'')+'» إلى مركبة</div>'
       +'<div class="wfi-row"><input class="wfi-inp" id="wfiVQ" placeholder="ابحث: لوحة / نوع / مشروع / منطقة" style="min-width:260px">'
       +'<label style="font-size:13px"><input type="checkbox" id="wfiVAvail" checked> المتاحة فقط</label></div>'
       +'<div id="wfiVResults" style="max-height:320px;overflow:auto"></div>'
@@ -5572,7 +5572,7 @@ async function handleAccidentFile(input){
 
   /* ====== وثيق: تحديثات من الأسطول (تفويض ملغى → إيقاف) ====== */
   function renderFleetUpdTab(){
-    modalBody.innerHTML='<div class="wfi-sec">🔄 تحديثات من الأسطول</div><div class="wfi-warn">جارٍ التحميل من Drive…</div>';
+    modalBody.innerHTML='<div class="wfi-sec">تحديثات من الأسطول</div><div class="wfi-warn">جارٍ التحميل من Drive…</div>';
     cloudGet('fleetos').then(function(r){
       var veh=(r&&r.data&&Array.isArray(r.data.vehicles))?r.data.vehicles:[];
       var activeId={}, activeName={};
@@ -5591,7 +5591,7 @@ async function handleAccidentFile(input){
         var id=normId(e.iqama), nm=normName(e.name_ar);
         return !(activeId[id] || (nm&&activeName[nm]));
       });
-      var html='<div class="wfi-sec">🔄 تحديثات من الأسطول</div>';
+      var html='<div class="wfi-sec">تحديثات من الأسطول</div>';
       html+='<div class="wfi-warn">موظفون «على رأس العمل» في وثيق لكن ليس لديهم تفويض/سيارة نشطة في الأسطول. غالباً أُلغي تفويضهم. راجِع ثم أوقفهم بنقرة (لن يحدث أي إيقاف تلقائي بدون موافقتك).</div>';
       if(!flagged.length){ html+='<div style="color:#6b7674">كل الموظفين الفعّالين لديهم تفويض نشط. لا تحديثات.</div>'; modalBody.innerHTML=html; return; }
       html+='<table class="wfi-tbl"><thead><tr><th>الاسم</th><th>الإقامة</th><th>المشروع</th><th>الإجراء</th></tr></thead><tbody>';
@@ -6075,20 +6075,20 @@ async function handleAccidentFile(input){
   function wfPayrollHTML(){
     return ''
     + '<div class="wfp-wrap">'
-    +   '<div class="wfp-card"><h3>📤 رفع ملفات الرواتب</h3>'
+    +   '<div class="wfp-card"><h3>رفع ملفات الرواتب</h3>'
     +     '<p class="wfp-muted">ارفع ملفات الرواتب (Excel / CSV / PDF). يتم حفظ الاختيار مؤقتاً، وسيتم ربط المعالجة والاستيراد لاحقاً بعد تحديد صيغة الملفات المطلوبة.</p>'
     +     '<input type="file" id="wfpUpload" multiple accept=".xlsx,.xls,.csv,.pdf">'
     +     '<div id="wfpFiles" class="wfp-files"></div></div>'
-    +   '<div class="wfp-card"><h3>📥 تصدير ملفات الرواتب</h3>'
+    +   '<div class="wfp-card"><h3>تصدير ملفات الرواتب</h3>'
     +     '<p class="wfp-muted">تصدير البيانات المالية الحالية من النظام. (سنخصّص قوالب التصدير النهائية لاحقاً.)</p>'
     +     '<div class="wfp-btns">'
-    +       '<button class="wfp-btn" id="wfpExpXlsx">📊 تصدير كامل (Excel)</button>'
-    +       '<button class="wfp-btn" id="wfpExpAdv">💸 تصدير السلفيات</button>'
-    +       '<button class="wfp-btn" id="wfpExpCsv">📄 تصدير CSV</button>'
+    +       '<button class="wfp-btn" id="wfpExpXlsx">تصدير كامل (Excel)</button>'
+    +       '<button class="wfp-btn" id="wfpExpAdv">تصدير السلفيات</button>'
+    +       '<button class="wfp-btn" id="wfpExpCsv">تصدير CSV</button>'
     +     '</div></div>'
-    +   '<div class="wfp-card wfp-danger"><h3>⚠️ منطقة خطرة — إجراءات إدارية</h3>'
+    +   '<div class="wfp-card wfp-danger"><h3>منطقة خطرة — إجراءات إدارية</h3>'
     +     '<p class="wfp-muted">حذف كل بطاقات/بيانات الموظفين نهائياً من النظام. لا يمكن التراجع عن هذا الإجراء. متاح للموظف الاداري فقط.</p>'
-    +     '<button class="wfp-btn wfp-del" id="wfpDeleteAll">🗑 حذف كل بيانات الموظفين</button></div>'
+    +     '<button class="wfp-btn wfp-del" id="wfpDeleteAll">حذف كل بيانات الموظفين</button></div>'
     + '</div>';
   }
   function wfDeleteAllEmployees(){
@@ -6338,13 +6338,13 @@ async function handleAccidentFile(input){
   }
   function wfRenderFleetReq(list){
     var panel = document.getElementById('wfReqPanel'); if(!panel) return;
-    var html = '<h4>🔔 طلبات تفويض مركبة من وثيق</h4>';
+    var html = '<h4>طلبات تفويض مركبة من وثيق</h4>';
     if(!list.length){ html += '<div style="color:#6b7674;font-size:13px">لا توجد طلبات حالياً.</div>'; panel.innerHTML = html; return; }
     list.forEach(function(q, i){
       html += '<div class="wf-reqrow">'
         + '<div class="nm">' + esc(q.name_ar || q.name_en || '') + '</div>'
         + '<div class="sub">' + esc(q.iqama || '') + (q.project ? ' · ' + esc(q.project) : '') + (q.area ? ' · ' + esc(q.area) : '') + '</div>'
-        + '<div class="acts"><button class="wf-reqassign" data-asg="' + i + '">🚗 إسناد مركبة</button>'
+        + '<div class="acts"><button class="wf-reqassign" data-asg="' + i + '">إسناد مركبة</button>'
         + '<button class="wf-reqdel" data-rdel="' + i + '">✕ إزالة الطلب</button></div></div>';
     });
     panel.innerHTML = html;
@@ -6529,7 +6529,7 @@ async function handleAccidentFile(input){
     var inner='';
     if(f && f.data){
       if((f.type||'').indexOf('pdf')>=0 || /\.pdf$/i.test(f.name||'')){
-        inner='<a class="wf-pdf" href="'+f.data+'" download="'+wfEsc(f.name||(kind+'.pdf'))+'" target="_blank">📄 '+wfEsc(f.name||'ملف PDF')+'</a>';
+        inner='<a class="wf-pdf" href="'+f.data+'" download="'+wfEsc(f.name||(kind+'.pdf'))+'" target="_blank">'+wfEsc(f.name||'ملف PDF')+'</a>';
       } else {
         inner='<img src="'+f.data+'" data-lb="'+kind+'" alt="'+wfEsc(label)+'">';
       }
@@ -6560,7 +6560,7 @@ async function handleAccidentFile(input){
   /* ════════════ (٣) الكفالة (وثيق) ════════════ */
   function wfKafalaToggleHTML(e){
     var on=!!e.on_kafala;
-    return '<div class="wf-sec-card"><h4>🛡 الكفالة</h4>'
+    return '<div class="wf-sec-card"><h4>الكفالة</h4>'
       +'<label class="wf-toggle" id="wfKafToggle"><input type="checkbox" id="wfKafChk" '+(on?'checked':'')+'> هذا الموظف على الكفالة</label>'
       +'<div style="font-size:12px;color:#6b7674;margin-top:6px">يظهر الموظف على الكفالة بكرت مميّز بلون مختلف في قائمة الموظفين.</div></div>';
   }
@@ -6615,7 +6615,7 @@ async function handleAccidentFile(input){
     var sec=document.createElement('div'); sec.id='wfModalExtras'; sec.style.padding='0 22px 22px';
     var readOnly=!wfCanEdit();
     sec.innerHTML =
-      '<div class="wf-sec-card"><h4>📎 وثائق الموظف</h4>'+wfDocsGridHTML(e.iqama, readOnly)+'</div>'
+      '<div class="wf-sec-card"><h4>وثائق الموظف</h4>'+wfDocsGridHTML(e.iqama, readOnly)+'</div>'
       + wfKafalaToggleHTML(e)
       + wfAdvStatusBlockHTML(e, idx);
     modal.appendChild(sec);
@@ -6699,11 +6699,11 @@ async function handleAccidentFile(input){
     var docs=wfDocsFor(iq);
     var block=document.createElement('div'); block.id='wfFleetDocs'; block.className='wf-fleet-docs';
     if(docs && (docs.iqama||docs.license||docs.contract)){
-      block.innerHTML='<h4>📎 وثائق الموظف (تُدار في وثيق — عرض فقط)</h4>'+wfDocsGridHTML(d.driver_id, true);
+      block.innerHTML='<h4>وثائق الموظف (تُدار في وثيق — عرض فقط)</h4>'+wfDocsGridHTML(d.driver_id, true);
       body.insertBefore(block, body.firstChild);
       wfWireDocBoxes(block, d.driver_id, function(){});
     } else {
-      block.innerHTML='<h4>📎 وثائق الموظف</h4><div style="color:#9aa3a1;font-size:12px">لا توجد وثائق مرفوعة في وثيق لهذا الموظف.</div>';
+      block.innerHTML='<h4>وثائق الموظف</h4><div style="color:#9aa3a1;font-size:12px">لا توجد وثائق مرفوعة في وثيق لهذا الموظف.</div>';
       body.insertBefore(block, body.firstChild);
     }
   }
@@ -6725,7 +6725,7 @@ async function handleAccidentFile(input){
         +'<td><span class="wf-badge-st '+wfAdvStatusCls(st)+'">'+wfAdvStatusAr(st)+'</span></td>'
         +'<td>'+wfEsc(a.requested_by||'—')+'</td><td>'+act+'</td></tr>';
     }).join('');
-    return '<div class="wf-sec-card"><h4>💵 حالة السلف</h4>'
+    return '<div class="wf-sec-card"><h4>حالة السلف</h4>'
       +'<table class="wf-tbl"><thead><tr><th>المبلغ</th><th>التاريخ</th><th>الحالة</th><th>أدخلها</th><th></th></tr></thead><tbody>'+rows+'</tbody></table>'
       +(admin?'':'<div style="font-size:12px;color:#6b7674;margin-top:6px">التعميد متاح للموظف الإداري فقط.</div>')
       +'</div>';
@@ -6887,7 +6887,7 @@ async function handleAccidentFile(input){
       +'<code>hours, orders, days</code> = الفعلي من الملف · <code>base</code> = الراتب الأساسي<br>'
       +'<code>bonusPerDay, bonusPerOrder</code> = من العقد · <code>reqHours, reqOrders, reqDays</code> = المطلوب من العقد<br>'
       +'اتركها فارغة لاستخدام المعادلة الافتراضية: الأساسي + الأيام×بونص اليوم + الطلبات×بونص الطلب.</div>'
-      +'<button class="wf-prim" id="wfcSave">💾 حفظ العقد</button>';
+      +'<button class="wf-prim" id="wfcSave">حفظ العقد</button>';
     var ui=wfOverlay('📄 عقد المشروع — '+wfEsc(proj), body, 620);
     ui.body.querySelector('#wfcSave').onclick=function(){
       var g=function(id){ var el=ui.body.querySelector('#'+id); return el?el.value:''; };
@@ -6963,7 +6963,7 @@ async function handleAccidentFile(input){
       +'<table class="wf-tbl"><thead><tr><th>الموظف</th><th>ساعات</th><th>طلبات</th><th>أيام</th><th>الإجمالي</th><th>سلف للتسوية</th><th>الصافي</th></tr></thead><tbody>'
       + prepared.map(function(p){ return '<tr'+(p.matched?'':' style="background:#fdf8ef"')+'><td>'+wfEsc(p.name)+(p.matched?'':' <span style="color:#95570f;font-size:11px">(غير مطابق)</span>')+'</td><td>'+wfFmt(p.m.hours)+'</td><td>'+wfFmt(p.m.orders)+'</td><td>'+wfFmt(p.m.days)+'</td><td>'+wfFmt(p.gross)+'</td><td>'+wfFmt(p.outAdv)+'</td><td><b>'+wfFmt(p.net)+'</b></td></tr>'; }).join('')
       +'</tbody></table>'
-      +'<div style="margin-top:14px;display:flex;gap:8px"><button class="wf-prim" id="wfPayCommit">✅ اعتماد وتطبيق الرواتب + تسوية السلف</button></div>';
+      +'<div style="margin-top:14px;display:flex;gap:8px"><button class="wf-prim" id="wfPayCommit">اعتماد وتطبيق الرواتب + تسوية السلف</button></div>';
     var ui=wfOverlay('⬆ استخراج رواتب — '+wfEsc(proj), body, 820);
     ui.body.querySelector('#wfPayCommit').onclick=function(){ wfPayrollCommit(proj, prepared); ui.close(); };
   }
@@ -7710,12 +7710,12 @@ async function handleAccidentFile(input){
     var roleAr = { admin: 'مدير النظام', manager: 'مدير', finance: 'مالية', supervisor: 'مشرف', maintenance: 'صيانة', viewer: 'مشاهد' };
     var EMB = window.top !== window;   /* داخل بوابة AFMC: الصلاحيات والمراجعة في تبويباتها */
     menu.innerHTML = '<div class="hd">' + esc(me && me.email) + ' — ' + esc(roleAr[me && me.role] || '') + '</div>'
-      + '<button data-a="sync">🔄 مزامنة الآن</button>'
+      + '<button data-a="sync">مزامنة الآن</button>'
       + (EMB ? '' : ''
-      + (EMB ? '' : '<button data-a="issues">📋 ملاحظات المزامنة' + (issuesCount ? ' (' + issuesCount + ')' : '') + '</button>')
-      + (me && me.role === 'admin' && !EMB ? '<button data-a="users">👥 المستخدمون والصلاحيات</button>' : '')
+      + (EMB ? '' : '<button data-a="issues">ملاحظات المزامنة' + (issuesCount ? ' (' + issuesCount + ')' : '') + '</button>')
+      + (me && me.role === 'admin' && !EMB ? '<button data-a="users">المستخدمون والصلاحيات</button>' : '')
       + (me && me.role === 'admin' && !window.WF_CLOUD ? '<button data-a="upload">⬆️ رفع كل بيانات هذا الجهاز</button>' : '')
-      + (EMB ? '' : '<button data-a="logout">🚪 تسجيل الخروج</button>')) ;
+      + (EMB ? '' : '<button data-a="logout">تسجيل الخروج</button>')) ;
     document.body.appendChild(menu);
     menu.onclick = function(e){
       var a = e.target.getAttribute('data-a'); if (!a) return; toggleMenu();
@@ -8227,7 +8227,7 @@ async function handleAccidentFile(input){
     if (!c) return '<div class="fx-box fx-warn">لا يوجد مندوب على هذه اللوحة — '
       + 'شريحة الوقود والغسيل تُفتح على مندوب. أسندها لمندوب أولاً من تبويب «السائق».</div>';
     var d = c.d, f = c.form, miss = projMiss(c);
-    var h = '<div class="psect-title">🧰 بعد الإسناد — الوقود والغسيل</div>';
+    var h = '<div class="psect-title">بعد الإسناد — الوقود والغسيل</div>';
     h += '<div style="font-size:12px;color:var(--t2)">المندوب <b>' + esc(d.name_ar || d.name_en || '—')
       + '</b> · ' + esc(normId(d.driver_id) || '—') + ' · اللوحة <b style="direction:ltr;display:inline-block">'
       + esc(v.plate || '—') + '</b>'
@@ -8248,10 +8248,10 @@ async function handleAccidentFile(input){
     var gaps = fuelGaps(c);
     h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'
       + '<a class="btn btn-green" target="_blank" rel="noopener" href="' + esc(fuelUrl(c))
-      + '">⛽ شريحة الوقود — معبّأة</a>'
+      + '">شريحة الوقود — معبّأة</a>'
       + '<a class="btn' + (miss ? '' : ' btn-green') + '" target="_blank" rel="noopener" href="'
-      + esc(washUrl(c)) + '">🧼 شريحة غسيل — ' + (miss ? 'بلا مشروع ⛔' : 'معبّأة') + '</a>'
-      + '<button class="btn" id="fxCopyAll">📋 انسخ الصفّ كاملاً</button></div>';
+      + esc(washUrl(c)) + '">شريحة غسيل — ' + (miss ? 'بلا مشروع ⛔' : 'معبّأة') + '</a>'
+      + '<button class="btn" id="fxCopyAll">انسخ الصفّ كاملاً</button></div>';
     h += fuelMissHtml(c);
     h += '<div class="fx-hint">زرّ الوقود يفتح نموذج التطبيق وقد اختار <b>«' + esc(f.btn)
       + '»</b> وعبّأ الحقول أدناه. راجِعها قبل الحفظ — الحفظ يبقى بيدك.'
@@ -8341,8 +8341,8 @@ async function handleAccidentFile(input){
         + '<tr><th>الفترة</th><td>' + esc(hd.start_date || '—') + ' ← ' + esc(hd.end_date || 'مفتوحة') + ' · ' + st + '</td></tr>'
         + '<tr><th>حالته في وثيق</th><td>' + esc(hd.emp_status || '—') + (hd.approved ? ' · معتمد' : ' · غير معتمد') + '</td></tr>'
         + '</tbody></table>'
-        + '<div class="row"><button class="btnx gh" id="afxHgo">↪ افتح ملفه</button>'
-        + '<button class="btnx" id="afxHmv">⇄ انقل الرقم إلى هذا الموظف</button></div>'
+        + '<div class="row"><button class="btnx gh" id="afxHgo">افتح ملفه</button>'
+        + '<button class="btnx" id="afxHmv">انقل الرقم إلى هذا الموظف</button></div>'
         + '<div class="muted">النقل يُنهي فترة صاحبه الحالي ويحفظها في السجل — لا يُحذف شيء.</div>';
       box.querySelector('#afxHgo').onclick = function(){ onGo(hd); };
       var mv = box.querySelector('#afxHmv');
@@ -8375,7 +8375,7 @@ async function handleAccidentFile(input){
           box.innerHTML = head + '<div class="muted">لا يُفوَّض مركبة قبل اعتماد المدير.</div>';
           return;
         }
-        box.innerHTML = head + '<button class="btnx" id="afxAppOk">✅ اعتماد</button>'
+        box.innerHTML = head + '<button class="btnx" id="afxAppOk">اعتماد</button>'
           + '<button class="btnx gh" id="afxAppNo">✕ رفض</button>'
           + '<div class="muted">الاعتماد يفتح له التفويض في الأسطول.</div>';
         box.querySelector('#afxAppOk').onclick = function(){
@@ -8414,7 +8414,7 @@ async function handleAccidentFile(input){
               return;
             }
             box.innerHTML = '<input id="afxStopWhy" placeholder="سبب الإيقاف (إلزامي)" style="flex:1;min-width:190px">'
-              + '<button class="btnx" id="afxStopGo">⛔ إرسال طلب إيقاف للأسطول</button>'
+              + '<button class="btnx" id="afxStopGo">إرسال طلب إيقاف للأسطول</button>'
               + '<div class="muted">الإيقاف يتم من الأسطول فقط — يُوقف المندوب وتُستلم مركبته معاً.</div>';
             box.querySelector('#afxStopGo').onclick = function(){
               var why = (box.querySelector('#afxStopWhy').value || '').trim();
@@ -8501,7 +8501,7 @@ async function handleAccidentFile(input){
             + esc(String(mine.at || '').slice(0, 10)) + '</span>'
             + fixChangesHtml(mine.changes)
             + '<div class="muted">السبب: ' + esc(mine.reason || '') + '</div>'
-            + (mine.can_decide ? '<div class="row"><button class="btnx" id="afxFixOk">✅ اعتماد التصحيح</button>'
+            + (mine.can_decide ? '<div class="row"><button class="btnx" id="afxFixOk">اعتماد التصحيح</button>'
                                  + '<button class="btnx gh" id="afxFixNo">✕ رفض</button></div>'
                                : '<div class="muted">بانتظار اعتماد المدير.</div>') + '</div>';
           if (!mine.can_decide) return;
@@ -8532,7 +8532,7 @@ async function handleAccidentFile(input){
                 + '<input data-fx="' + f[0] + '" value="' + esc(cur[f[0]]) + '" style="min-width:150px"></label>';
             }).join('') + '</div>'
           + '<div class="row"><input id="afxFixWhy" placeholder="سبب التصحيح (إلزامي)" style="flex:1;min-width:200px">'
-          + '<button class="btnx" id="afxFixGo">📝 إرسال طلب التصحيح</button></div>';
+          + '<button class="btnx" id="afxFixGo">إرسال طلب التصحيح</button></div>';
         box.querySelector('#afxFixGo').onclick = function(){
           var ch = {}, n = 0;
           box.querySelectorAll('[data-fx]').forEach(function(i){
@@ -8558,7 +8558,7 @@ async function handleAccidentFile(input){
         var canEdit = !!(me && me.perms && me.perms.edit), canDel = !!(me && (me.role === 'admin' || me.role === 'manager'));
         var h = '<div class="afx">';
         // المعرّفات — مشروع وفترة لكل معرّف (تُملأ من v_employee_ids بعد الرسم)
-        h += '<h4>🪪 معرّفات المندوب في المشاريع</h4><div id="afxIds"><span class="muted">جارٍ التحميل…</span></div>';
+        h += '<h4>معرّفات المندوب في المشاريع</h4><div id="afxIds"><span class="muted">جارٍ التحميل…</span></div>';
         if (canEdit) h += '<div class="row"><select id="afxPl">' + PLATFORMS.concat(e.project && PLATFORMS.indexOf(String(e.project).toUpperCase()) < 0 ? [String(e.project).toUpperCase()] : [])
           .map(function(p){ return '<option' + (String(e.project || '').toUpperCase() === p ? ' selected' : '') + '>' + esc(p) + '</option>'; }).join('')
           + '</select><input id="afxId" placeholder="رقم المعرّف" style="direction:ltr;max-width:150px">'
@@ -8568,26 +8568,26 @@ async function handleAccidentFile(input){
           + '<div class="muted">لو ترك المندوب المشروع، حدّد «إلى» بدل الحذف — يبقى السجل كاملاً.</div>';
         // الحضور والتفويض
         var t = o.totals || {};
-        h += '<h4>🗓️ الدوام والتفويض (آخر ٦ أشهر)</h4><div class="scroll"><table><thead><tr><th>الشهر</th><th>أيام الدوام</th><th>الساعات</th><th>الطلبات</th><th>أيام التفويض</th><th>الغياب</th><th>المشاريع</th></tr></thead><tbody>'
+        h += '<h4>الدوام والتفويض (آخر ٦ أشهر)</h4><div class="scroll"><table><thead><tr><th>الشهر</th><th>أيام الدوام</th><th>الساعات</th><th>الطلبات</th><th>أيام التفويض</th><th>الغياب</th><th>المشاريع</th></tr></thead><tbody>'
           + months.map(function(m){ return '<tr><td>' + esc(m.month) + '</td><td>' + num(m.days) + '</td><td>' + num(m.hours) + '</td><td>' + num(m.orders) + '</td><td>' + num(m.auth_days) + '</td><td>'
             + (m.absence == null ? '<span class="muted">بلا تفويض</span>' : num(m.absence)) + '</td><td class="muted">' + (m.by_project || []).map(function(b){ return esc(b.project) + ': ' + num(b.days); }).join(' · ') + '</td></tr>'; }).join('')
           + '<tr class="tot"><td>الإجمالي</td><td>' + num(t.days) + '</td><td>' + num(t.hours) + '</td><td>' + num(t.orders) + '</td><td colspan="3"></td></tr></tbody></table></div>'
           + '<div class="muted">أيام الدوام + الغياب = أيام التفويض (أيام المركبة في الأسطول). الدوام والساعات والطلبات من ملفات الحضور في Ninja وKeemart.</div>';
         // حوادث وتلفيات
-        h += '<h4>🚗 حوادث وتلفيات ومالية المركبات (من الأسطول)</h4>' + (inc.length ? '<div class="scroll"><table><thead><tr><th>النوع</th><th>اللوحة</th><th>التاريخ</th><th>التكلفة</th><th>نسبة الخطأ</th><th>على السائق</th><th>الحالة</th><th>الوصف</th></tr></thead><tbody>'
+        h += '<h4>حوادث وتلفيات ومالية المركبات (من الأسطول)</h4>' + (inc.length ? '<div class="scroll"><table><thead><tr><th>النوع</th><th>اللوحة</th><th>التاريخ</th><th>التكلفة</th><th>نسبة الخطأ</th><th>على السائق</th><th>الحالة</th><th>الوصف</th></tr></thead><tbody>'
           + inc.map(function(x){ return '<tr><td>' + (x.kind === 'accident' ? 'حادث' : x.kind === 'maintenance' ? 'صيانة' : 'تلفيات') + '</td><td>' + esc(x.plate) + '</td><td>' + esc(x.date || '—') + '</td><td>' + num(x.cost) + '</td><td>' + num(x.fault_pct) + '%</td><td class="warn">' + num(x.charge) + '</td><td>' + esc(x.status || '—') + '</td><td>' + esc(x.description || '') + (x.notes ? ' <span class="muted">(' + esc(x.notes) + ')</span>' : '') + '</td></tr>'; }).join('')
           + '</tbody></table></div>' : '<div class="muted">لا توجد حوادث أو تلفيات مسجّلة على هذا الموظف في الأسطول.</div>');
         // الصيانة الجارية (قسم الصيانة العام)
         var mt = o.maint || [];
-        h += '<h4>🔧 الصيانة (من قسم الصيانة العام)</h4>' + (mt.length ? '<div class="scroll"><table><thead><tr><th>القسم</th><th>الأصل</th><th>العطل</th><th>الحالة</th><th>الفتح</th><th>التكلفة</th><th>على السائق</th></tr></thead><tbody>'
+        h += '<h4>الصيانة (من قسم الصيانة العام)</h4>' + (mt.length ? '<div class="scroll"><table><thead><tr><th>القسم</th><th>الأصل</th><th>العطل</th><th>الحالة</th><th>الفتح</th><th>التكلفة</th><th>على السائق</th></tr></thead><tbody>'
           + mt.map(function(x){ var st = { 'new':'مفتوح', in_progress:'في الورشة', waiting_parts:'بانتظار قطع', done:'مغلق', cancelled:'ملغي' }[x.status] || x.status;
             return '<tr><td>' + (x.kind === 'vehicle' ? 'مركبته' : 'سكنه') + '</td><td>' + esc(x.asset || '—') + '</td><td>' + esc(x.type || x.desc || '—') + '</td><td>' + esc(st) + '</td><td>' + esc(x.opened || '—') + '</td><td>' + num(x.cost) + '</td><td class="warn">' + num(x.charge) + '</td></tr>'; }).join('')
           + '</tbody></table></div>' : '<div class="muted">لا توجد أوامر صيانة على مركبته أو سكنه.</div>');
         if (ded.length) h += '<div class="muted" style="margin-top:6px">خصومات مسجّلة في سجل المركبة: ' + ded.map(function(d){ return esc(d.plate) + ' = ' + esc(d.value); }).join(' · ') + '</div>';
         // طلب الإيقاف — الإيقاف نفسه يقع من الأسطول
-        h += '<h4>✅ اعتماد الموظف</h4><div class="row" id="afxApp"><span class="muted">جارٍ التحقّق…</span></div>';
-        h += '<h4>⛔ إيقاف المندوب</h4><div class="row" id="afxStopBox"><span class="muted">جارٍ التحقّق…</span></div>';
-        h += '<h4>✏️ تصحيح الحقول المقفلة</h4><div id="afxFix"><span class="muted">جارٍ التحقّق…</span></div>';   /* v70 */
+        h += '<h4>اعتماد الموظف</h4><div class="row" id="afxApp"><span class="muted">جارٍ التحقّق…</span></div>';
+        h += '<h4>إيقاف المندوب</h4><div class="row" id="afxStopBox"><span class="muted">جارٍ التحقّق…</span></div>';
+        h += '<h4>تصحيح الحقول المقفلة</h4><div id="afxFix"><span class="muted">جارٍ التحقّق…</span></div>';   /* v70 */
         // طلب التفويض — للمدير وحده، وبعد اعتماد الموظف (v47)
         var canManage = !!(me && (me.role === 'admin' || me.role === 'manager' || (me.perms && me.perms.manage)));   /* v52 */
         var canApprove = !!(me && (me.role === 'admin' || me.role === 'manager'));   /* v53: نفس can_approve_emp في القاعدة */
@@ -8595,12 +8595,12 @@ async function handleAccidentFile(input){
         var notApproved = HAS_APPROVAL && e.approved_at === null;
         var pending = window.__wfReqPending && window.__wfReqPending(e.iqama);
         var hasVeh = (e.vehicles || []).some(function(v){ return v && (v.active === true || String(v.status || '').toLowerCase() === 'active'); });
-        h += '<h4>🔑 طلب تفويض مركبة</h4><div class="row">' + (hasVeh ? '<span class="chip">🚗 لديه مركبة نشطة في الأسطول — لا يحتاج طلب</span>'
+        h += '<h4>طلب تفويض مركبة</h4><div class="row">' + (hasVeh ? '<span class="chip">🚗 لديه مركبة نشطة في الأسطول — لا يحتاج طلب</span>'
           : pending ? '<span class="chip">✅ الطلب مُرسل للأسطول بانتظار إسناد مركبة</span>'
           : notApproved ? '<span class="chip" style="background:#fdf8ef;color:#95570f">⏳ لا يُطلب تفويض قبل اعتماد المدير</span>'
           /* v53: المشرف يفتح الطلب، والمدير يعتمده قبل أن يصل الأسطول */
           : (canEdit && window.__wfReqSend
-              ? '<button class="btnx" id="afxReq">🚗 ' + (canApprove ? 'إرسال طلب تفويض للأسطول' : 'إرسال طلب للمدير') + '</button>'
+              ? '<button class="btnx" id="afxReq">' + (canApprove ? 'إرسال طلب تفويض للأسطول' : 'إرسال طلب للمدير') + '</button>'
                 + '<span class="muted">' + (canApprove
                     ? 'يصل «الصندوق الموحّد» عند المسؤول عن الإسناد مباشرة، ويتحدث هنا تلقائياً.'
                     : 'يصل المدير أولاً. باعتماده وحده ينتقل الطلب للأسطول — وتتابع حالته هنا.') + '</span>'
@@ -8655,7 +8655,7 @@ async function handleAccidentFile(input){
                  + (x.created_by_name ? ' — فتحه ' + esc(x.created_by_name) : '')
                  + (x.close_note ? ' — ' + esc(x.close_note) : '') + '</div>'; }).join('')
             + (waiting && canApprove
-                ? '<div class="row" id="afxMgr"><button class="btnx" id="afxMgrOk">✅ اعتماد الطلب وإرساله للأسطول</button>'
+                ? '<div class="row" id="afxMgr"><button class="btnx" id="afxMgrOk">اعتماد الطلب وإرساله للأسطول</button>'
                   + '<button class="btnx gh" id="afxMgrNo">✕ رفض</button>'
                   + '<span class="muted">سلطة التعميد لك: الأسطول لا يرى الطلب قبل اعتمادك.</span></div>'
                 : waiting ? '<div class="muted">الطلب عند المدير — ينتقل للأسطول باعتماده.</div>' : '');
@@ -8708,7 +8708,7 @@ async function handleAccidentFile(input){
       var e = state.employees[state.current]; if (!e) return;
       var box = document.createElement('div');
       box.className = 'afx'; box.id = 'afxHist'; box.style.marginTop = '14px';
-      box.innerHTML = '<h4 style="margin:0 0 6px">📜 سجل التغييرات على الكرت</h4>'
+      box.innerHTML = '<h4 style="margin:0 0 6px">سجل التغييرات على الكرت</h4>'
         + '<div class="muted">كل تعديل من أي مستخدم — يُضاف ولا يُحذف.</div>'
         + '<div id="afxHistBody" class="muted" style="margin-top:6px">جارٍ التحميل…</div>';
       pane.appendChild(box);
@@ -8764,11 +8764,11 @@ async function handleAccidentFile(input){
       var projs = {}; (state.employees || []).forEach(function(e){ if (e.project) projs[String(e.project).toUpperCase()] = 1; }); projs.NINJA = 1; projs.KEEMART = 1;
       var m0 = new Date(); var mv = m0.getFullYear() + '-' + String(m0.getMonth() + 1).padStart(2, '0');
       var card = document.createElement('div'); card.className = 'wfp-card afx'; card.id = 'afxPay'; card.style.marginBottom = '14px';
-      card.innerHTML = '<h3 style="margin-top:0">🧮 استخراج الرواتب من الحضور (حسب عقد المشروع)</h3>'
+      card.innerHTML = '<h3 style="margin-top:0">استخراج الرواتب من الحضور (حسب عقد المشروع)</h3>'
         + '<p class="muted">يجمع أيام الدوام والساعات والطلبات من ملفات الحضور، وأيام التفويض من الأسطول (الغياب = التفويض − الدوام)، وخصومات الحوادث والتلفيات، ثم يحسب الراتب بعقد المشروع. الفترة: الشهر الميلادي.</p>'
         + '<div class="row"><select id="afxProj">' + Object.keys(projs).sort().map(function(p){ return '<option>' + esc(p) + '</option>'; }).join('') + '</select>'
-        + '<input type="month" id="afxMonth" value="' + mv + '"><button class="btnx" id="afxCalc">احسب</button><button class="btnx gh" id="afxContract">📄 عقد المشروع</button>'
-        + '<button class="btnx gh" id="afxXls" disabled>⬇️ Excel</button><button class="btnx" id="afxCommit" disabled>✅ اعتماد الرواتب</button></div>'
+        + '<input type="month" id="afxMonth" value="' + mv + '"><button class="btnx" id="afxCalc">احسب</button><button class="btnx gh" id="afxContract">عقد المشروع</button>'
+        + '<button class="btnx gh" id="afxXls" disabled>⬇️ Excel</button><button class="btnx" id="afxCommit" disabled>اعتماد الرواتب</button></div>'
         + '<div id="afxOut" style="margin-top:12px"></div>';
       view.insertBefore(card, view.firstChild);
       card.querySelector('#afxContract').onclick = function(){ if (window.__wfPay) window.__wfPay.editContract(card.querySelector('#afxProj').value); };
@@ -9193,7 +9193,7 @@ async function handleAccidentFile(input){
     }
     function render(list){
       var panel = document.getElementById('wfStopPanel'); if (!panel) return;
-      var html = '<h4>⛔ طلبات إيقاف واردة من وثيق</h4>';
+      var html = '<h4>طلبات إيقاف واردة من وثيق</h4>';
       if (!list.length){ panel.innerHTML = html + '<div style="color:#6b7674;font-size:13px">لا توجد طلبات.</div>'; return; }
       if (!mayDecide()) html += '<div style="color:#95570f;font-size:12px;margin-bottom:8px">الاعتماد لمن يملك «تسليم مركبات» في جدول الصلاحيات.</div>';
       list.forEach(function(q, i){
@@ -9203,7 +9203,7 @@ async function handleAccidentFile(input){
           + '<div class="sub">' + esc(r.project || '—') + (r.plates ? ' · 🚗 ' + esc(r.plates) : ' · بلا مركبة') + '</div>'
           + '<div class="why">' + esc(q.body || '—') + '</div>'
           + '<div class="sub">أرسله: ' + esc(q.created_by_name || '—') + ' · ' + esc(String(q.created_at || '').slice(0, 10)) + '</div>'
-          + (mayDecide() ? '<div class="acts"><button class="wfs-ok" data-ok="' + i + '">✅ اعتماد الإيقاف واستلام المركبة</button>'
+          + (mayDecide() ? '<div class="acts"><button class="wfs-ok" data-ok="' + i + '">اعتماد الإيقاف واستلام المركبة</button>'
                            + '<button class="wfs-no" data-no="' + i + '">✕ رفض</button></div>' : '')
           + '</div>';
       });
@@ -9651,7 +9651,7 @@ async function handleAccidentFile(input){
   }
   function ph(files, key){
     return '<div class="afcf-ph">' + files.map(function(f){ return '<img src="' + f.url + '">'; }).join('')
-      + '<label class="afcf-upl">📷 ' + (files.length ? 'إضافة' : 'صورة') + '<input type="file" accept="image/*" capture="environment" multiple data-afph="' + E(key) + '"></label>'
+      + '<label class="afcf-upl">' + (files.length ? 'إضافة' : 'صورة') + '<input type="file" accept="image/*" capture="environment" multiple data-afph="' + E(key) + '"></label>'
       + (files.length ? '' : '<span class="afcf-need">مطلوبة</span>') + '</div>';
   }
   function html(){
@@ -9820,7 +9820,7 @@ async function handleAccidentFile(input){
           var el = document.getElementById('pb-1');
           if (el && !el.querySelector('.afcf-btns')) {
             var d = document.createElement('div'); d.className = 'afcf-btns'; d.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin:10px 0';
-            d.innerHTML = '<button class="btn" onclick="afcfOpen(\'' + E(v.plate) + '\',\'out\')">📦 تسليم عهدة للسائق</button><button class="btn" onclick="afcfOpen(\'' + E(v.plate) + '\',\'ret\')">📥 استلام عهدة من السائق</button>';
+            d.innerHTML = '<button class="btn" onclick="afcfOpen(\'' + E(v.plate) + '\',\'out\')">تسليم عهدة للسائق</button><button class="btn" onclick="afcfOpen(\'' + E(v.plate) + '\',\'ret\')">استلام عهدة من السائق</button>';
             el.insertBefore(d, el.firstChild);
           }
         }
@@ -9832,6 +9832,6 @@ async function handleAccidentFile(input){
 })();
 </script>
 
-<script src="motion.js?v=20261231180000" defer></script>
+<script src="motion.js?v=20261231183000" defer></script>
 </body>
 </html>

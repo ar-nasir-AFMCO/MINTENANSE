@@ -885,7 +885,7 @@ function renderProj(){
     const fin=arr.filter(e=>e.finance).length;
     const acc=arr.filter(e=>(e.notes||[]).some(n=>n.kind==='accident')).length;
     const net=arr.reduce((a,e)=>a+(e.finance?Number(e.finance.net)||0:0),0);
-    return `<div class="pcard"><h3>📁 ${esc(p)}</h3><div class="pg">
+    return `<div class="pcard"><h3>${esc(p)}</h3><div class="pg">
       <div class="pi"><div class="v">${arr.length}</div><div class="k">الموظفون</div></div>
       <div class="pi"><div class="v">${active}</div><div class="k">على رأس العمل</div></div>
       <div class="pi"><div class="v">${cars}/${mc}</div><div class="k">سيارات / دراجات</div></div>
@@ -1249,8 +1249,8 @@ boot();
       +years.map(function(y){return '<button class="fin-yb'+(_finYear===y?' on':'')+'" onclick="finSetYear(\''+y+'\')">'+esc2(y)+'</button>';}).join('')
       +'<span class="sp"></span>'
       +'<button class="btn sm ghost" onclick="exportFinanceHistory('+idx+')">⬇ تصدير السجل</button>'
-      +(e.finance?'<button class="btn sm ghost" onclick="addFinancePeriodFromImport('+idx+')">📥 أرشفة الكرت الحالي</button>':'')
-      +'<button class="btn sm" onclick="addFinancePeriodForm('+idx+')">➕ إضافة فترة</button>'
+      +(e.finance?'<button class="btn sm ghost" onclick="addFinancePeriodFromImport('+idx+')">أرشفة الكرت الحالي</button>':'')
+      +'<button class="btn sm" onclick="addFinancePeriodForm('+idx+')">إضافة فترة</button>'
       +'</div>'
       +'<div class="fin-note">🗄 السجل المالي محفوظ بلا حدّ زمني (يدعم أكثر من ٥ سنوات) — الفترات مرتّبة من الأحدث للأقدم.'
       +(years.length?' المدى: '+esc2(years[years.length-1])+' → '+esc2(years[0]):'')+'</div>';
@@ -1259,7 +1259,7 @@ boot();
     var body='',curY='';
     shown.forEach(function(p){
       var y=pYear(p);
-      if(y!==curY){curY=y;body+='<div class="fin-yhead">📆 سنة '+esc2(y)+'</div>';}
+      if(y!==curY){curY=y;body+='<div class="fin-yhead">سنة '+esc2(y)+'</div>';}
       body+=periodCard(e,idx,p);
     });
     if(!shown.length) body='<p style="color:var(--muted)">لا توجد فترات في هذه السنة.</p>';
@@ -1454,7 +1454,7 @@ boot();
       +'<div><div class="nm">'+esc2(e.name_ar||e.name_en||'—')+'</div>'
       +'<div class="sub">'+esc2(e.iqama)+' · '+esc2(e.status_label)+(e.project?' · '+esc2(e.project):'')+'</div></div>'
       +'<div style="margin-inline-start:auto;display:flex;gap:8px;align-items:center">'
-      +'<button onclick="openEmployeeEdit('+idx+')" title="تعديل بيانات الموظف" style="height:34px;padding:0 12px;border-radius:9px;background:rgba(255,255,255,.18);color:#fff;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px">✏️ تعديل</button>'
+      +'<button onclick="openEmployeeEdit('+idx+')" title="تعديل بيانات الموظف" style="height:34px;padding:0 12px;border-radius:9px;background:rgba(255,255,255,.18);color:#fff;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px">تعديل</button>'
       +'<button class="x" style="margin-inline-start:0" onclick="closeModal()">✕</button></div></div>'
       +'<div class="mtabs">'
       +'<button data-pane="ov" class="on">نظرة عامة</button>'
@@ -1464,7 +1464,7 @@ boot();
       +'</div>'
       +'<div class="mbody">'
       +'<div class="mpane on" id="pane-ov">'
-      +'<div class="wx-actions"><button class="btn" onclick="openEmployeeEdit('+idx+')">✏️ تعديل بيانات الموظف</button></div>'
+      +'<div class="wx-actions"><button class="btn" onclick="openEmployeeEdit('+idx+')">تعديل بيانات الموظف</button></div>'
       +overviewAlerts(e)
       +'<div class="grid2">'+fields+'</div></div>'
       +'<div class="mpane" id="pane-veh">'+vts+'</div>'
@@ -1561,7 +1561,7 @@ boot();
       +'<div class="x" onclick="closeEmployeeForm()">✕</div></div>'
       +'<div class="wf-body">'+body+'</div>'
       +'<div class="wf-foot"><button class="btn ghost" onclick="closeEmployeeForm()">إلغاء</button>'
-      +'<button class="btn" onclick="saveEmployee('+(isNew?'true':'false')+')">💾 حفظ</button></div>';
+      +'<button class="btn" onclick="saveEmployee('+(isNew?'true':'false')+')">حفظ</button></div>';
     q('#wfScrim').classList.add('on');
   }
 
@@ -1920,9 +1920,9 @@ boot();
     if(activeTab==='login')    return renderLoginTab();
   }
   function renderOnlineTab(){
-    modalBody.innerHTML='<div class="wfi-sec">🟢 المتصلون الآن</div><div class="wfi-warn">جارٍ التحديث…</div>';
+    modalBody.innerHTML='<div class="wfi-sec">المتصلون الآن</div><div class="wfi-warn">جارٍ التحديث…</div>';
     getOnline().then(function(list){
-      var html='<div class="wfi-sec">🟢 المتصلون الآن ('+list.length+')</div>';
+      var html='<div class="wfi-sec">المتصلون الآن ('+list.length+')</div>';
       if(!list.length){ html+='<div style="color:#6b7674">لا يوجد متصلون حالياً.</div>'; modalBody.innerHTML=html; return; }
       html+='<table class="wfi-tbl"><thead><tr><th>المستخدم</th><th>التطبيق</th><th>آخر ظهور</th></tr></thead><tbody>';
       list.forEach(function(p){
@@ -1934,10 +1934,10 @@ boot();
     });
   }
   function renderAuditTab(){
-    modalBody.innerHTML='<div class="wfi-sec">📝 سجل التعديلات</div><div class="wfi-warn">جارٍ التحميل…</div>';
+    modalBody.innerHTML='<div class="wfi-sec">سجل التعديلات</div><div class="wfi-warn">جارٍ التحميل…</div>';
     cloudGet('audit').then(function(r){
       var log=(r&&r.data&&Array.isArray(r.data.entries))?r.data.entries.slice().reverse():[];
-      var html='<div class="wfi-sec">📝 سجل التعديلات (آخر '+Math.min(log.length,150)+')</div>';
+      var html='<div class="wfi-sec">سجل التعديلات (آخر '+Math.min(log.length,150)+')</div>';
       html+='<div class="wfi-warn">يسجّل من قام بالتعديل ومتى وفي أي تطبيق.</div>';
       if(!log.length){ html+='<div style="color:#6b7674">لا توجد تعديلات مسجّلة بعد.</div>'; modalBody.innerHTML=html; return; }
       html+='<table class="wfi-tbl"><thead><tr><th>المستخدم</th><th>التطبيق</th><th>الوقت</th></tr></thead><tbody>';
@@ -1953,13 +1953,13 @@ boot();
   /* ---------- تبويب المشاريع ---------- */
   function renderProjectsTab(){
     var canEdit = can('manage');
-    var html='<div class="wfi-sec">📁 قائمة المشاريع المشتركة</div>';
+    var html='<div class="wfi-sec">قائمة المشاريع المشتركة</div>';
     html+='<div class="wfi-warn">هذه القائمة تظهر كقائمة منسدلة في «وثيق» و«Fleet OS» معاً، وتُحفظ في Drive وتتزامن للجميع.</div>';
     html+='<div id="wfiProjChips">'+acl.projects.map(function(p){
       return '<span class="wfi-chip">'+esc(p)+(canEdit?' <b data-p="'+esc(p)+'" title="حذف">✕</b>':'')+'</span>';
     }).join('')+'</div>';
     if(canEdit){
-      html+='<div class="wfi-row" style="margin-top:10px"><input class="wfi-inp" id="wfiNewProj" placeholder="اسم مشروع جديد"><button class="wfi-prim" id="wfiAddProj">➕ إضافة</button></div>';
+      html+='<div class="wfi-row" style="margin-top:10px"><input class="wfi-inp" id="wfiNewProj" placeholder="اسم مشروع جديد"><button class="wfi-prim" id="wfiAddProj">إضافة</button></div>';
     }
     modalBody.innerHTML=html;
     if(canEdit){
@@ -1997,14 +1997,14 @@ boot();
         +'<td style="white-space:nowrap"><button class="wfi-ghost" data-edit="'+i+'">تعديل</button> <button class="wfi-ghost" data-del="'+i+'" style="color:#a3372b;border-color:#f2cdc7">حذف</button></td></tr>';
     }).join('');
     modalBody.innerHTML=''
-      +'<div class="wfi-sec">🔐 صفحة الصلاحيات</div>'
+      +'<div class="wfi-sec">صفحة الصلاحيات</div>'
       +(pending?'<div class="wfi-warn" style="background:#fbf0de;border-color:#e0bc7c">🔔 لديك '+pending+' طلب وصول بانتظار الاعتماد — اضغط «تعديل» على الصف لتحديد صلاحياته.</div>':'')
       +'<div style="overflow:auto"><table class="wfi-tbl"><thead><tr>'
       +'<th>المستخدم</th><th>الدور</th><th>التطبيقات</th><th>المشروع</th><th>القسم</th><th>تبويبات وثيق</th><th>الصلاحيات</th><th>إجراءات</th>'
       +'</tr></thead><tbody>'
       +(rows||'<tr><td colspan="8" style="text-align:center;color:#6b7674">لا يوجد مستخدمون بعد</td></tr>')
       +'</tbody></table></div>'
-      +'<div style="margin-top:14px"><button class="wfi-prim" id="wfiAddUser">➕ إضافة مستخدم</button> <button class="wfi-ghost" id="wfiResetUsers" style="color:#a3372b;border-color:#f2cdc7">🗑 إعادة تعيين كل المستخدمين</button></div>'
+      +'<div style="margin-top:14px"><button class="wfi-prim" id="wfiAddUser">إضافة مستخدم</button> <button class="wfi-ghost" id="wfiResetUsers" style="color:#a3372b;border-color:#f2cdc7">إعادة تعيين كل المستخدمين</button></div>'
       +'<div id="wfiUserForm"></div>';
     document.getElementById('wfiAddUser').onclick=function(){ userForm(null); };
     var rb=document.getElementById('wfiResetUsers');
@@ -2058,7 +2058,7 @@ boot();
       +'<tr><th>الصلاحيات</th><td>'
       +chk('wfiP_view','عرض',!!(u.perms&&u.perms.view))+chk('wfiP_edit','تعديل',!!(u.perms&&u.perms.edit))+chk('wfiP_finance','بيانات مالية/آيبان',!!(u.perms&&u.perms.finance))+chk('wfiP_manage','إدارة الإعدادات',!!(u.perms&&u.perms.manage))+'</td></tr>'
       +'</table></div>'
-      +'<div class="wfi-row" style="margin-top:10px"><button class="wfi-prim" id="wfiU_save">💾 حفظ</button> <button class="wfi-ghost" id="wfiU_cancel">إلغاء</button></div>'
+      +'<div class="wfi-row" style="margin-top:10px"><button class="wfi-prim" id="wfiU_save">حفظ</button> <button class="wfi-ghost" id="wfiU_cancel">إلغاء</button></div>'
       +'<div style="font-size:12px;color:#6b7674;margin-top:6px">«موظف اداري» يرى كل شيء. «مشرف» يرى فقط: تطبيقاته، تبويباته، مشروعه/قسمه، وصلاحياته. لا تظهر له بيانات أي مشروع آخر ولا أي تبويب غير مصرّح.</div>'
       +'</div>';
     function toggleScope(){ var isAdmin=document.getElementById('wfiU_role').value==='admin'; document.getElementById('wfiU_scope').style.opacity=isAdmin?0.4:1; document.getElementById('wfiU_scope').style.pointerEvents=isAdmin?'none':'auto'; }
@@ -2095,7 +2095,7 @@ boot();
   /* ---------- تبويب تسجيل الدخول/الإعدادات ---------- */
   function renderLoginTab(){
     var u=currentUser();
-    var html='<div class="wfi-sec">🔓 الدخول والحماية</div>';
+    var html='<div class="wfi-sec">الدخول والحماية</div>';
     html+='<div class="wfi-row"><label style="font-size:14px"><input type="checkbox" id="wfiReq" '+(acl.requireLogin?'checked':'')+(can('manage')?'':' disabled')+'> تفعيل طلب تسجيل الدخول قبل استخدام اللوحة</label></div>';
     if(u){
       html+='<div class="wfi-card">مسجّل الدخول: <b>'+esc(u.username)+'</b> — '+(u.role==='admin'?'موظف اداري':'مشرف'+(u.project?(' / '+esc(u.project)):''))+' <button class="wfi-ghost" id="wfiLogout" style="margin-right:8px">تسجيل خروج</button></div>';
@@ -2326,7 +2326,7 @@ boot();
 
   /* ====== الأسطول: مناديب جدد من وثيق (إيدل) ====== */
   function renderIdleTab(){
-    modalBody.innerHTML='<div class="wfi-sec">🆕 المناديب من وثيق</div><div class="wfi-warn">جارٍ التحميل من Drive…</div>';
+    modalBody.innerHTML='<div class="wfi-sec">المناديب من وثيق</div><div class="wfi-warn">جارٍ التحميل من Drive…</div>';
     cloudGet('watheeq').then(function(r){
       var emps=(r&&r.data&&Array.isArray(r.data.employees))?r.data.employees:[];
       // مجموعة معرّفات/أسماء السائقين الحاليين في الأسطول
@@ -2350,7 +2350,7 @@ boot();
         if(ackSet[id]) return false;
         return !(inFleetId[id] || (nm&&inFleetName[nm]));
       });
-      var html='<div class="wfi-sec">🆕 المناديب من وثيق</div>';
+      var html='<div class="wfi-sec">المناديب من وثيق</div>';
       html+='<div class="wfi-warn">مناديب مُضافون في «وثيق» وليس لهم سيارة في الأسطول بعد — يظهرون كـ «إيدل» حتى استلامهم.</div>';
       if(!idle.length){ html+='<div style="color:#6b7674">لا يوجد مناديب جدد حالياً.</div>'; modalBody.innerHTML=html; return; }
       _idleList=idle;
@@ -2358,7 +2358,7 @@ boot();
       idle.forEach(function(e,i){
         html+='<tr><td>'+esc(e.name_ar||e.name_en||'')+'</td><td>'+esc(e.iqama||'')+'</td><td>'+esc(e.mobile||'')+'</td><td>'+esc(e.project||'')+'</td>'
           +'<td><span class="wfi-idle">إيدل / IDLE</span></td>'
-          +'<td><button class="wfi-prim" data-assign="'+i+'">🚗 إسناد لمركبة</button> <button class="wfi-ghost" data-ack="'+esc(normId(e.iqama))+'">تم الاستلام</button></td></tr>';
+          +'<td><button class="wfi-prim" data-assign="'+i+'">إسناد لمركبة</button> <button class="wfi-ghost" data-ack="'+esc(normId(e.iqama))+'">تم الاستلام</button></td></tr>';
       });
       html+='</tbody></table><div id="wfiAssignWrap"></div>';
       modalBody.innerHTML=html;
@@ -2377,7 +2377,7 @@ boot();
     if(!emp) return;
     var wrap=document.getElementById('wfiAssignWrap'); if(!wrap) return;
     wrap.innerHTML='<div class="wfi-card" style="margin-top:12px;border-color:#0e5e5c">'
-      +'<div class="wfi-sec">🚗 إسناد «'+esc(emp.name_ar||emp.name_en||'')+'» إلى مركبة</div>'
+      +'<div class="wfi-sec">إسناد «'+esc(emp.name_ar||emp.name_en||'')+'» إلى مركبة</div>'
       +'<div class="wfi-row"><input class="wfi-inp" id="wfiVQ" placeholder="ابحث: لوحة / نوع / مشروع / منطقة" style="min-width:260px">'
       +'<label style="font-size:13px"><input type="checkbox" id="wfiVAvail" checked> المتاحة فقط</label></div>'
       +'<div id="wfiVResults" style="max-height:320px;overflow:auto"></div>'
@@ -2460,14 +2460,14 @@ boot();
 
   /* ====== وثيق: تحديثات من الأسطول (تفويض ملغى → إيقاف) ====== */
   function renderFleetUpdTab(){
-    modalBody.innerHTML='<div class="wfi-sec">🔄 تحديثات من الأسطول</div><div class="wfi-warn">جارٍ التحميل من Drive…</div>';
+    modalBody.innerHTML='<div class="wfi-sec">تحديثات من الأسطول</div><div class="wfi-warn">جارٍ التحميل من Drive…</div>';
     cloudGet('fleetos').then(function(r){
       var veh=(r&&r.data&&Array.isArray(r.data.vehicles))?r.data.vehicles:null;
       /* v91: حارس. قائمة الأسطول الفارغة تعني «تعذّرت القراءة» لا «لا أحد
          مفوَّض». بدونه كان التبويب يعلّم كل موظف فعّال (٣٤٨) في كل فتحة،
          وزرّ «إيقاف الكل» يوقفهم جميعاً بضغطة. */
       if(!veh || !veh.length){
-        modalBody.innerHTML='<div class="wfi-sec">🔄 تحديثات من الأسطول</div>'
+        modalBody.innerHTML='<div class="wfi-sec">تحديثات من الأسطول</div>'
           +'<div class="wfi-warn">تعذّرت قراءة مركبات الأسطول الآن، فلا تُعرض أي مقارنة — '
           +'عرضُها على قائمة فارغة يعني تعليم كل موظف فعّال خطأً. '
           +'افتح الأسطول مرة ثم أعد المحاولة، أو راجع اتصال القاعدة.</div>';
@@ -2489,7 +2489,7 @@ boot();
         var id=normId(e.iqama), nm=normName(e.name_ar);
         return !(activeId[id] || (nm&&activeName[nm]));
       });
-      var html='<div class="wfi-sec">🔄 تحديثات من الأسطول</div>';
+      var html='<div class="wfi-sec">تحديثات من الأسطول</div>';
       html+='<div class="wfi-warn">موظفون «على رأس العمل» في وثيق لكن ليس لديهم تفويض/سيارة نشطة في الأسطول. غالباً أُلغي تفويضهم. راجِع ثم أوقفهم بنقرة (لن يحدث أي إيقاف تلقائي بدون موافقتك).</div>';
       if(!flagged.length){ html+='<div style="color:#6b7674">كل الموظفين الفعّالين لديهم تفويض نشط. لا تحديثات.</div>'; modalBody.innerHTML=html; return; }
       html+='<table class="wfi-tbl"><thead><tr><th>الاسم</th><th>الإقامة</th><th>المشروع</th><th>الإجراء</th></tr></thead><tbody>';
@@ -3037,11 +3037,11 @@ boot();
        هنا تبقى الإجراءات الإدارية الخطِرة فقط (ليست من الرواتب). */
     return ''
     + '<div class="wfp-wrap">'
-    +   '<div class="wfp-card"><h3>📁 ملفات الرواتب</h3>'
+    +   '<div class="wfp-card"><h3>ملفات الرواتب</h3>'
     +     '<p class="wfp-muted">رفع وتصدير ملفات الرواتب انتقلت إلى منصة <b>«العقود والمالية»</b> — كل الرواتب في مكان واحد خارج شاشات التشغيل.</p></div>'
-    +   '<div class="wfp-card wfp-danger"><h3>⚠️ منطقة خطرة — إجراءات إدارية</h3>'
+    +   '<div class="wfp-card wfp-danger"><h3>منطقة خطرة — إجراءات إدارية</h3>'
     +     '<p class="wfp-muted">حذف كل بطاقات/بيانات الموظفين نهائياً من النظام. لا يمكن التراجع عن هذا الإجراء. متاح للموظف الاداري فقط.</p>'
-    +     '<button class="wfp-btn wfp-del" id="wfpDeleteAll">🗑 حذف كل بيانات الموظفين</button></div>'
+    +     '<button class="wfp-btn wfp-del" id="wfpDeleteAll">حذف كل بيانات الموظفين</button></div>'
     + '</div>';
   }
   function wfDeleteAllEmployees(){
@@ -3296,13 +3296,13 @@ boot();
   }
   function wfRenderFleetReq(list){
     var panel = document.getElementById('wfReqPanel'); if(!panel) return;
-    var html = '<h4>🔔 طلبات تفويض مركبة من وثيق</h4>';
+    var html = '<h4>طلبات تفويض مركبة من وثيق</h4>';
     if(!list.length){ html += '<div style="color:#6b7674;font-size:13px">لا توجد طلبات حالياً.</div>'; panel.innerHTML = html; return; }
     list.forEach(function(q, i){
       html += '<div class="wf-reqrow">'
         + '<div class="nm">' + esc(q.name_ar || q.name_en || '') + '</div>'
         + '<div class="sub">' + esc(q.iqama || '') + (q.project ? ' · ' + esc(q.project) : '') + (q.area ? ' · ' + esc(q.area) : '') + '</div>'
-        + '<div class="acts"><button class="wf-reqassign" data-asg="' + i + '">🚗 إسناد مركبة</button>'
+        + '<div class="acts"><button class="wf-reqassign" data-asg="' + i + '">إسناد مركبة</button>'
         + '<button class="wf-reqdel" data-rdel="' + i + '">✕ إزالة الطلب</button></div></div>';
     });
     panel.innerHTML = html;
@@ -3525,10 +3525,10 @@ boot();
       if(f.path){
         /* المصدر رابط موقّت يُجلب بعد الإدراج — لا صورة داخل السجل */
         inner = isPdf
-          ? '<a class="wf-pdf" data-doc-path="'+wfEsc(f.path)+'" data-doc-pdf="1" download="'+wfEsc(f.name||(kind+'.pdf'))+'" target="_blank">📄 '+wfEsc(f.name||'ملف PDF')+'</a>'
+          ? '<a class="wf-pdf" data-doc-path="'+wfEsc(f.path)+'" data-doc-pdf="1" download="'+wfEsc(f.name||(kind+'.pdf'))+'" target="_blank">'+wfEsc(f.name||'ملف PDF')+'</a>'
           : '<img data-doc-path="'+wfEsc(f.path)+'" data-lb="'+kind+'" alt="'+wfEsc(label)+'">';
       } else if(isPdf){
-        inner='<a class="wf-pdf" href="'+f.data+'" download="'+wfEsc(f.name||(kind+'.pdf'))+'" target="_blank">📄 '+wfEsc(f.name||'ملف PDF')+'</a>';
+        inner='<a class="wf-pdf" href="'+f.data+'" download="'+wfEsc(f.name||(kind+'.pdf'))+'" target="_blank">'+wfEsc(f.name||'ملف PDF')+'</a>';
       } else {
         inner='<img src="'+f.data+'" data-lb="'+kind+'" alt="'+wfEsc(label)+'">';
       }
@@ -3573,7 +3573,7 @@ boot();
   /* ════════════ (٣) الكفالة (وثيق) ════════════ */
   function wfKafalaToggleHTML(e){
     var on=!!e.on_kafala;
-    return '<div class="wf-sec-card"><h4>🛡 الكفالة</h4>'
+    return '<div class="wf-sec-card"><h4>الكفالة</h4>'
       +'<label class="wf-toggle" id="wfKafToggle"><input type="checkbox" id="wfKafChk" '+(on?'checked':'')+'> هذا الموظف على الكفالة</label>'
       +'<div style="font-size:12px;color:#6b7674;margin-top:6px">يظهر الموظف على الكفالة بكرت مميّز بلون مختلف في قائمة الموظفين.</div></div>';
   }
@@ -3628,7 +3628,7 @@ boot();
     var sec=document.createElement('div'); sec.id='wfModalExtras'; sec.style.padding='0 22px 22px';
     var readOnly=!wfCanEdit();
     sec.innerHTML =
-      '<div class="wf-sec-card"><h4>📎 وثائق الموظف</h4>'+wfDocsGridHTML(e.iqama, readOnly)+'</div>'
+      '<div class="wf-sec-card"><h4>وثائق الموظف</h4>'+wfDocsGridHTML(e.iqama, readOnly)+'</div>'
       + wfKafalaToggleHTML(e)
       + wfAdvStatusBlockHTML(e, idx);
     modal.appendChild(sec);
@@ -3712,11 +3712,11 @@ boot();
     var docs=wfDocsFor(iq);
     var block=document.createElement('div'); block.id='wfFleetDocs'; block.className='wf-fleet-docs';
     if(docs && (docs.iqama||docs.license||docs.contract)){
-      block.innerHTML='<h4>📎 وثائق الموظف (تُدار في وثيق — عرض فقط)</h4>'+wfDocsGridHTML(d.driver_id, true);
+      block.innerHTML='<h4>وثائق الموظف (تُدار في وثيق — عرض فقط)</h4>'+wfDocsGridHTML(d.driver_id, true);
       body.insertBefore(block, body.firstChild);
       wfWireDocBoxes(block, d.driver_id, function(){});
     } else {
-      block.innerHTML='<h4>📎 وثائق الموظف</h4><div style="color:#9aa3a1;font-size:12px">لا توجد وثائق مرفوعة في وثيق لهذا الموظف.</div>';
+      block.innerHTML='<h4>وثائق الموظف</h4><div style="color:#9aa3a1;font-size:12px">لا توجد وثائق مرفوعة في وثيق لهذا الموظف.</div>';
       body.insertBefore(block, body.firstChild);
     }
   }
@@ -3738,7 +3738,7 @@ boot();
         +'<td><span class="wf-badge-st '+wfAdvStatusCls(st)+'">'+wfAdvStatusAr(st)+'</span></td>'
         +'<td>'+wfEsc(a.requested_by||'—')+'</td><td>'+act+'</td></tr>';
     }).join('');
-    return '<div class="wf-sec-card"><h4>💵 حالة السلف</h4>'
+    return '<div class="wf-sec-card"><h4>حالة السلف</h4>'
       +'<table class="wf-tbl"><thead><tr><th>المبلغ</th><th>التاريخ</th><th>الحالة</th><th>أدخلها</th><th></th></tr></thead><tbody>'+rows+'</tbody></table>'
       +(admin?'':'<div style="font-size:12px;color:#6b7674;margin-top:6px">التعميد متاح للموظف الإداري فقط.</div>')
       +'</div>';
@@ -3773,7 +3773,7 @@ boot();
       +'<span class="wf-badge-st wf-st-settled">مسوّاة: '+counts.settled+'</span></div>'
       +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">'
       +'<button class="wf-prim" id="wfAdvExport">⬇ تصدير المعمدة والجديدة</button>'
-      +'<button class="wf-prim" id="wfAdvHasr">💸 حصر السلف (معلّقة / مصروفة)</button>'
+      +'<button class="wf-prim" id="wfAdvHasr">حصر السلف (معلّقة / مصروفة)</button>'
       +'<label class="wf-amber" style="cursor:pointer">⬆ رفع ملف تأكيد الصرف (إكسل)<input type="file" id="wfAdvConfirm" accept=".xlsx,.xls,.csv" style="display:none"></label>'
       +'</div>'
       +'<table class="wf-tbl"><thead><tr><th>الموظف</th><th>المشروع</th><th>المبلغ</th><th>التاريخ</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="wfAdvBody">'
@@ -3895,7 +3895,7 @@ boot();
       +'<code>hours, orders, days</code> = الفعلي من الملف · <code>base</code> = الراتب الأساسي<br>'
       +'<code>bonusPerDay, bonusPerOrder</code> = من العقد · <code>reqHours, reqOrders, reqDays</code> = المطلوب من العقد<br>'
       +'اتركها فارغة لاستخدام المعادلة الافتراضية: الأساسي + الأيام×بونص اليوم + الطلبات×بونص الطلب.</div>'
-      +'<button class="wf-prim" id="wfcSave">💾 حفظ العقد</button>';
+      +'<button class="wf-prim" id="wfcSave">حفظ العقد</button>';
     var ui=wfOverlay('📄 عقد المشروع — '+wfEsc(proj), body, 620);
     ui.body.querySelector('#wfcSave').onclick=function(){
       var g=function(id){ var el=ui.body.querySelector('#'+id); return el?el.value:''; };
@@ -3971,7 +3971,7 @@ boot();
       +'<table class="wf-tbl"><thead><tr><th>الموظف</th><th>ساعات</th><th>طلبات</th><th>أيام</th><th>الإجمالي</th><th>سلف للتسوية</th><th>الصافي</th></tr></thead><tbody>'
       + prepared.map(function(p){ return '<tr'+(p.matched?'':' style="background:#fdf8ef"')+'><td>'+wfEsc(p.name)+(p.matched?'':' <span style="color:#95570f;font-size:11px">(غير مطابق)</span>')+'</td><td>'+wfFmt(p.m.hours)+'</td><td>'+wfFmt(p.m.orders)+'</td><td>'+wfFmt(p.m.days)+'</td><td>'+wfFmt(p.gross)+'</td><td>'+wfFmt(p.outAdv)+'</td><td><b>'+wfFmt(p.net)+'</b></td></tr>'; }).join('')
       +'</tbody></table>'
-      +'<div style="margin-top:14px;display:flex;gap:8px"><button class="wf-prim" id="wfPayCommit">✅ اعتماد وتطبيق الرواتب + تسوية السلف</button></div>';
+      +'<div style="margin-top:14px;display:flex;gap:8px"><button class="wf-prim" id="wfPayCommit">اعتماد وتطبيق الرواتب + تسوية السلف</button></div>';
     var ui=wfOverlay('⬆ استخراج رواتب — '+wfEsc(proj), body, 820);
     ui.body.querySelector('#wfPayCommit').onclick=function(){ wfPayrollCommit(proj, prepared); ui.close(); };
   }
@@ -4248,7 +4248,7 @@ boot();
     var ps=allPeriods(e);
     if(!ps.length){
       return '<p style="color:var(--muted)">لا يوجد كرت مالي لهذا الموظف بعد.</p>'
-        + (adm ? '<div class="wx3-bar"><button class="wx3-mini pri" data-a="addper">➕ إضافة فترة راتب</button></div>' : '')
+        + (adm ? '<div class="wx3-bar"><button class="wx3-mini pri" data-a="addper">إضافة فترة راتب</button></div>' : '')
         + hint();
     }
     var years={}; ps.forEach(function(p){ var y=perYear(p.period); (years[y]=years[y]||[]).push(p); });
@@ -4273,7 +4273,7 @@ boot();
       + ykeys.map(function(y){ return '<button class="wx3-yr'+(_finYear===y?' on':'')+'" data-y="'+E(y)+'">'+E(y)+' ('+years[y].length+')</button>'; }).join('')
       + '<span class="wx3-spacer"></span>'
       + '<button class="wx3-mini" data-a="exp">⬇️ تصدير التاريخ</button>'
-      + (adm ? '<button class="wx3-mini pri" data-a="addper">➕ فترة</button>' : '')
+      + (adm ? '<button class="wx3-mini pri" data-a="addper">فترة</button>' : '')
       + '</div>';
 
     /* رسم بياني — آخر ١٢ فترة */
@@ -4352,8 +4352,8 @@ boot();
     var acts='';
     if(adm){
       acts = p._manual
-        ? '<button class="wx3-mini" data-a="editper" data-pi="'+p._pi+'">✏️ تعديل الفترة</button> <button class="wx3-mini" data-a="delper" data-pi="'+p._pi+'">🗑️ حذف الفترة</button>'
-        : '<button class="wx3-mini" data-a="setper">📅 تحديد فترة الكرت المستورد</button>';
+        ? '<button class="wx3-mini" data-a="editper" data-pi="'+p._pi+'">تعديل الفترة</button> <button class="wx3-mini" data-a="delper" data-pi="'+p._pi+'">حذف الفترة</button>'
+        : '<button class="wx3-mini" data-a="setper">تحديد فترة الكرت المستورد</button>';
     }
     var det='<tr class="wx3-det" style="display:none"><td colspan="9">'
       +'<div class="wx3-dg">'
@@ -4431,7 +4431,7 @@ boot();
       +'<div class="wf-field full"><label>ملاحظة</label><textarea id="wxp-note">'+E(p.note||'')+'</textarea></div>'
       +'</div>';
     openWx3((pi==null?'➕ إضافة فترة راتب':'✏️ تعديل الفترة المالية'), body,
-      '<button class="btn ghost" onclick="closeWx3()">إلغاء</button><button class="btn" onclick="wx3SavePeriod()">💾 حفظ</button>');
+      '<button class="btn ghost" onclick="closeWx3()">إلغاء</button><button class="btn" onclick="wx3SavePeriod()">حفظ</button>');
     ['wxp-base','wxp-bonus','wxp-advance','wxp-accident','wxp-deduction'].forEach(function(id){
       var el=document.getElementById(id); if(el) el.addEventListener('input', autoNet);
     });
@@ -4469,7 +4469,7 @@ boot();
     openWx3('📅 فترة الكرت المستورد',
       '<p style="font-size:13px;color:var(--muted);margin-bottom:10px">حدّد الشهر الذي يخصّه الكرت المالي المستورد حالياً. يُستخدم عند أرشفته تلقائياً بعد استيراد ملف رواتب جديد.</p>'
       +'<div class="wf-grid">'+fld('wxc-period','الفترة (شهر/سنة)','month',curPeriod(e))+'</div>',
-      '<button class="btn ghost" onclick="closeWx3()">إلغاء</button><button class="btn" onclick="wx3SaveCurPeriod()">💾 حفظ</button>');
+      '<button class="btn ghost" onclick="closeWx3()">إلغاء</button><button class="btn" onclick="wx3SaveCurPeriod()">حفظ</button>');
   }
   window.wx3SaveCurPeriod=function(){
     var el=document.getElementById('wxc-period'); var v=el?el.value.trim():'';
@@ -5386,7 +5386,7 @@ boot();
 
     var foot=document.querySelector('#wx4Modal .wf-foot');
     if(foot) foot.innerHTML='<button class="btn ghost" onclick="closeWx4()">إلغاء</button>'
-      +'<button class="btn" onclick="wx4Apply()">✅ تطبيق على النظام</button>';
+      +'<button class="btn" onclick="wx4Apply()">تطبيق على النظام</button>';
     body.scrollIntoView({block:'nearest', behavior:'smooth'});
   }
 
@@ -5742,7 +5742,7 @@ boot();
       +'<div class="wf-field"><label>تاريخ التسليم</label><input id="wx5c-date" type="date" value="'+today()+'"></div>'
       +'<div class="wf-field full"><label>ملاحظة</label><input id="wx5c-note" placeholder="اختياري"></div>'
       +'</div><div class="wx5-hint">إن توقّف الموظف عن العمل ولم يُرجع العهدة، تُحتسب قيمتها تلقائياً كخصم على راتبه ويظهر في الكرت المالي.</div>',
-      '<button class="btn ghost" onclick="closeWx5()">إلغاء</button><button class="btn" onclick="wx5SaveCustody('+(idx==null?'null':idx)+')">💾 حفظ</button>');
+      '<button class="btn ghost" onclick="closeWx5()">إلغاء</button><button class="btn" onclick="wx5SaveCustody('+(idx==null?'null':idx)+')">حفظ</button>');
     var s=document.getElementById('wx5c-item');
     s.onchange=function(){
       if(s.value===OTHER){
@@ -5833,7 +5833,7 @@ boot();
       +'<select id="wx5St"><option value="">كل الحالات</option><option value="held">بعهدة الموظف</option>'
       +'<option value="due">مستحقة الخصم (متوقف)</option><option value="deducted">مخصومة</option><option value="returned">مُرجعة</option></select>'
       +'<select id="wx5Pr"><option value="">كل المشاريع</option></select>'
-      +'<button class="btn" id="wx5Add">➕ تسليم عهدة</button>'
+      +'<button class="btn" id="wx5Add">تسليم عهدة</button>'
       +'<button class="btn ghost" id="wx5Exp">⬇️ تصدير</button>'
       +'</div><div class="wx5-wrap"><div class="wx5-tblwrap" id="wx5Tbl"></div></div>';
     anchor.parentNode.appendChild(sec);
@@ -5874,7 +5874,7 @@ boot();
     var al=document.getElementById('wx5Alert');
     if(al) al.innerHTML = dueN
       ? '<div class="wx5-alert">⚠️ يوجد <b>'+dueN+'</b> عهدة لدى موظفين <b>متوقفين عن العمل</b> ولم تُرجَع — القيمة المستحقة <b>'+F(dueV)+' ريال</b>.'
-        +(isAdmin()?'<button class="btn" onclick="wx5DeductAll()">⛔ خصم الكل من الرواتب</button>':'')+'</div>'
+        +(isAdmin()?'<button class="btn" onclick="wx5DeductAll()">خصم الكل من الرواتب</button>':'')+'</div>'
       : '';
 
     /* فلتر المشاريع */
@@ -5910,9 +5910,9 @@ boot();
       +list.map(function(r){
         var e=r.e,c=r.c, i=idxOf(e.iqama);
         var acts='';
-        if(c.status!=='returned') acts+='<button class="wx5-mini ok" onclick="wx5Return(\''+E(e.iqama)+'\',\''+c.id+'\')">✅ إرجاع</button>';
-        if(adm && c.status==='held') acts+='<button class="wx5-mini bad" onclick="wx5Deduct(\''+E(e.iqama)+'\',\''+c.id+'\')">⛔ خصم</button>';
-        if(adm) acts+='<button class="wx5-mini bad" onclick="wx5DelCustody(\''+E(e.iqama)+'\',\''+c.id+'\')">🗑️</button>';
+        if(c.status!=='returned') acts+='<button class="wx5-mini ok" onclick="wx5Return(\''+E(e.iqama)+'\',\''+c.id+'\')">إرجاع</button>';
+        if(adm && c.status==='held') acts+='<button class="wx5-mini bad" onclick="wx5Deduct(\''+E(e.iqama)+'\',\''+c.id+'\')">خصم</button>';
+        if(adm) acts+='<button class="wx5-mini bad" onclick="wx5DelCustody(\''+E(e.iqama)+'\',\''+c.id+'\')">️</button>';
         return '<tr>'
           +'<td><a href="#" onclick="event.preventDefault();openModal('+i+',\'fin\')" style="color:var(--brand);font-weight:600">'+E(e.name_ar||e.name_en||'—')+'</a></td>'
           +'<td>'+E(e.iqama||'')+'</td><td>'+E(e.project||'—')+'</td><td>'+E(c.item)+'</td>'
@@ -5958,7 +5958,7 @@ boot();
       +'</div>'
       +'<div class="wx5-hint">💡 يمكن صرف السلفة في أي وقت حتى لو لم يُستحق راتب بعد ولا يوجد كرت مالي — '
       +'المصروفة تُخصم من أول راتب يُعمّد بعد صرفها (نفس الشهر مثل العهدة — لا ترحيل)، والمعتمدة غير المصروفة تبقى معلّقة ولا تُخصم حتى يسجل صرفها.</div>',
-      '<button class="btn ghost" onclick="closeWx5()">إلغاء</button><button class="btn" onclick="wx5SaveAdv('+idx+')">💾 حفظ السلفة</button>');
+      '<button class="btn ghost" onclick="closeWx5()">إلغاء</button><button class="btn" onclick="wx5SaveAdv('+idx+')">حفظ السلفة</button>');
   };
   window.wx5SaveAdv=function(idx){
     function g(id){ var el=document.getElementById(id); return el?String(el.value).trim():''; }
@@ -6010,7 +6010,7 @@ boot();
     /* صندوق السلف */
     var advHTML='<div class="wx5-box"><div class="hd">💸 السلف'
       +(openSum?(' <span class="chip warn">قائمة: '+F(openSum)+' ريال</span>'):'')+(window.wxAdvHead?window.wxAdvHead(e):'')
-      +(adm?'<button class="btn sm" onclick="wx5AddAdv('+idx+')">➕ سلفة (خارج فترة الرواتب)</button>':'')+'</div>'
+      +(adm?'<button class="btn sm" onclick="wx5AddAdv('+idx+')">سلفة (خارج فترة الرواتب)</button>':'')+'</div>'
       +(advs.length ? advs.map(function(a,ai){
           var st=a.status||'new';
           return '<div class="wx5-row"><span class="amt">'+F(a.amount)+' ريال</span>'
@@ -6020,8 +6020,8 @@ boot();
             +'<span style="color:var(--muted)">'+E(a.note||'')+(a.date?' · '+E(a.date):'')
             +(a.deduct_period?(' · تُخصم من '+E(a.deduct_period)):'')+'</span>'
             +(adm?('<span class="sp">'
-              +((st!=='settled'&&!(window.wxAdvWaiting&&window.wxAdvWaiting(a)))?'<button class="wx5-mini ok" onclick="wx5SetAdv('+idx+','+ai+',\'settled\')">✅ تسوية</button>':'')
-              +(a.sa_id?'':'<button class="wx5-mini bad" onclick="wx5DelAdv('+idx+','+ai+')">🗑️</button>')+'</span>'):'')
+              +((st!=='settled'&&!(window.wxAdvWaiting&&window.wxAdvWaiting(a)))?'<button class="wx5-mini ok" onclick="wx5SetAdv('+idx+','+ai+',\'settled\')">تسوية</button>':'')
+              +(a.sa_id?'':'<button class="wx5-mini bad" onclick="wx5DelAdv('+idx+','+ai+')">️</button>')+'</span>'):'')
             +'</div>';
         }).join('')
         : '<div class="wx5-none">لا توجد سلف مسجّلة.</div>')
@@ -6031,14 +6031,14 @@ boot();
     var cs=cList(e);
     var cHTML='<div class="wx5-box"><div class="hd">📦 العهد'
       +(cs.length?(' <span class="chip line">'+cs.length+'</span>'):'')
-      +(adm?'<button class="btn sm" onclick="wx5AddCustody('+idx+')">➕ تسليم عهدة</button>':'')+'</div>'
+      +(adm?'<button class="btn sm" onclick="wx5AddCustody('+idx+')">تسليم عهدة</button>':'')+'</div>'
       +(cs.length ? cs.map(function(c){
           return '<div class="wx5-row"><span>'+E(c.item)+'</span><span class="amt">'+F(c.value)+' ريال</span>'
             +stLabel(c,e)
             +'<span style="color:var(--muted)">'+E(c.date_out||'')+(c.note?(' · '+E(c.note)):'')+'</span>'
             +'<span class="sp">'
-            +(c.status!=='returned'?'<button class="wx5-mini ok" onclick="wx5Return(\''+E(e.iqama)+'\',\''+c.id+'\')">✅ إرجاع</button>':'')
-            +(adm&&c.status==='held'?'<button class="wx5-mini bad" onclick="wx5Deduct(\''+E(e.iqama)+'\',\''+c.id+'\')">⛔ خصم</button>':'')
+            +(c.status!=='returned'?'<button class="wx5-mini ok" onclick="wx5Return(\''+E(e.iqama)+'\',\''+c.id+'\')">إرجاع</button>':'')
+            +(adm&&c.status==='held'?'<button class="wx5-mini bad" onclick="wx5Deduct(\''+E(e.iqama)+'\',\''+c.id+'\')">خصم</button>':'')
             +'</span></div>';
         }).join('')
         : '<div class="wx5-none">لا توجد عهد مسلّمة لهذا الموظف.</div>')
@@ -6497,7 +6497,7 @@ boot();
         +'<td>'+E(c.name||'—')+'</td>'
         +'<td>'+(e?('<b>'+E(e.name_ar||e.name_en||'')+'</b><div style="color:var(--muted);font-size:10.5px">'+E(e.iqama||'')+' · '+E(c.how)+'</div>')
                   :('<input class="wx6-link" list="wx6Emps" placeholder="اربط بموظف…" data-k="'+E(c.key)+'">'
-                    +'<button class="wx6-mini" data-new="'+E(c.key)+'">➕ كرت</button>'))+'</td>'
+                    +'<button class="wx6-mini" data-new="'+E(c.key)+'">كرت</button>'))+'</td>'
         +'<td>'+c.shifts+'</td><td>'+c.dayCnt+'</td>'
         +'<td>'+F(c.hours)+'</td><td>'+F(c.orders)+'</td>'
         +'<td>'+F(c.cost)+'</td><td>'+F(c.bonus)+'</td>'
@@ -6517,7 +6517,7 @@ boot();
 
     b.innerHTML=
       '<div class="wx6-card">'
-      +'<h3>🧾 مراجعة رواتب المشروع — للتعميد</h3>'
+      +'<h3>مراجعة رواتب المشروع — للتعميد</h3>'
       +'<div class="wx6-mut">الملف: <b>'+E(d.file)+'</b> · '+d.rows+' صف · '+d.caps.length+' كابتن · '
       +'الفترة في الملف: <b>'+E(d.from||'?')+'</b> ← <b>'+E(d.to||'?')+'</b></div>'
 
@@ -6571,7 +6571,7 @@ boot();
         +projects().map(function(p){ return '<option'+(p===proj?' selected':'')+'>'+E(p)+'</option>'; }).join('')
       +'</select></div>'
       +'<div class="f"><label>فترة الراتب</label><input id="wx6Per" type="month" value="'+E(per)+'"></div>'
-      +'<div class="f"><label>&nbsp;</label><button class="btn ghost" onclick="wx6Render()">🔄 تحديث المطابقة</button></div>'
+      +'<div class="f"><label>&nbsp;</label><button class="btn ghost" onclick="wx6Render()">تحديث المطابقة</button></div>'
       +'</div>'
       +'<div class="wx6-opts">'
       +'<label class="wx6-opt"><input type="checkbox" id="wx6o-arch" checked><div><b>أرشفة الكرت المالي السابق</b><div class="wx6-mut">يُحفظ في التاريخ المالي بدل استبداله.</div></div></label>'
@@ -6598,7 +6598,7 @@ boot();
       +'<button class="btn ghost" onclick="wx6Export()">⬇️ تصدير تقرير المراجعة</button>'
       +'<button class="btn ghost" onclick="wx6Cancel()">إلغاء</button>'
       +'<span class="sp">سيُطبَّق على <b>'+mt.length+'</b> كرت · صافي للصرف <b>'+F(pay)+'</b> ريال</span>'
-      +'<button class="btn" onclick="wx6Approve()">✅ اعتماد وتطبيق على كروت الموظفين</button>'
+      +'<button class="btn" onclick="wx6Approve()">اعتماد وتطبيق على كروت الموظفين</button>'
       +'</div></div>';
 
     /* تفاعل */
@@ -6627,7 +6627,7 @@ boot();
       +'<div class="wf-field"><label>captain_id</label><input value="'+E(c.cid||'')+'" readonly></div>'
       +'</div><div class="wx6-mut" style="margin-top:8px">يُنشأ الكرت بحالة «راتب فقط» ويُربط بـ captain_id تلقائياً.</div>';
     openW('➕ كرت موظف جديد من ملف الرواتب', body,
-      '<button class="btn ghost" onclick="wx6CloseW()">إلغاء</button><button class="btn" onclick="wx6SaveNew(\''+E(key)+'\')">💾 إنشاء</button>');
+      '<button class="btn ghost" onclick="wx6CloseW()">إلغاء</button><button class="btn" onclick="wx6SaveNew(\''+E(key)+'\')">إنشاء</button>');
   }
   window.wx6SaveNew=function(key){
     function g(id){ var el=document.getElementById(id); return el?el.value.trim():''; }
@@ -6706,7 +6706,7 @@ boot();
       +(um?('<br>سيتم <b>تجاهل '+um+'</b> كابتن غير مرتبط.'):'')
       +'<br>سيُؤرشَف الكرت المالي السابق ويُستبدل بكرت هذه الفترة.'
       +'<br><span style="color:var(--muted);font-size:12.5px">المُعمِّد: '+E(meName())+'</span></div>',
-      '<button class="btn ghost" onclick="wx6CloseW()">رجوع</button><button class="btn" onclick="wx6Commit()">✅ تعميد وتطبيق</button>');
+      '<button class="btn ghost" onclick="wx6CloseW()">رجوع</button><button class="btn" onclick="wx6Commit()">تعميد وتطبيق</button>');
   };
   window.wx6Commit=function(){
     var proj=(document.getElementById('wx6Proj')||{}).value||'';
@@ -6794,7 +6794,7 @@ boot();
       +'</div>'
       +'<div class="wx6-mut">💾 حُفِظت الكروت محلياً. عند صرف الرواتب فعلياً اضغط «تسوية السلف والعهد والتلفيات» لإيقاف خصمها في الشهور القادمة.</div>',
       '<button class="btn ghost" onclick="wx6ExportApplied()">⬇️ تصدير كشف الصرف</button>'
-      +(rep.adv||rep.cus ? '<button class="btn ghost" onclick="wx6Settle(\''+per+'\')">✅ تسوية السلف والعهد والتلفيات</button>' : '')
+      +(rep.adv||rep.cus ? '<button class="btn ghost" onclick="wx6Settle(\''+per+'\')">تسوية السلف والعهد والتلفيات</button>' : '')
       +'<button class="btn" onclick="wx6CloseW();wx6Cancel()">تم</button>');
     T('✅ تم تعميد رواتب '+proj+' — '+rep.cards+' كرت');
   };
@@ -7279,10 +7279,10 @@ boot();
     +'</div>'
     +'<div class="wf-sec">شرائح الحوافز <span style="font-weight:400;font-size:11.5px;color:var(--muted)">(تُحتسب أعلى شريحة محققة)</span></div>'
     +'<div class="wx7-lines" id="ct-tiers">'+(ct.tiers||[]).map(tierRow).join('')+'</div>'
-    +'<button class="wx7-btn" id="ct-addt" style="margin-top:7px">➕ شريحة</button>'
+    +'<button class="wx7-btn" id="ct-addt" style="margin-top:7px">شريحة</button>'
     +'<div class="wf-sec">الخصومات الثابتة</div>'
     +'<div class="wx7-lines" id="ct-deds">'+(ct.deductions||[]).map(dedRow).join('')+'</div>'
-    +'<button class="wx7-btn" id="ct-addd" style="margin-top:7px">➕ خصم</button>'
+    +'<button class="wx7-btn" id="ct-addd" style="margin-top:7px">خصم</button>'
     +'<div class="wf-sec">ملاحظات</div>'
     +'<div class="wf-field full"><textarea id="ct-notes">'+E(ct.notes||'')+'</textarea></div>'
     +'<div class="wx7-prev" id="ct-prev"></div>'
@@ -7405,9 +7405,9 @@ boot();
       '<div class="wf-head"><div class="nm">📜 عقد مشروع '+E(project)+'</div><div class="x" onclick="closeWx7()">✕</div></div>'
       +'<div class="wf-body">'+body()+'</div>'
       +'<div class="wf-foot">'
-      +(get(project)?'<button class="btn ghost" style="margin-inline-end:auto;color:var(--bad)" onclick="wx7Del()">🗑️ حذف العقد</button>':'')
+      +(get(project)?'<button class="btn ghost" style="margin-inline-end:auto;color:var(--bad)" onclick="wx7Del()">حذف العقد</button>':'')
       +'<button class="btn ghost" onclick="closeWx7()">إلغاء</button>'
-      +'<button class="btn" onclick="wx7Save()">💾 حفظ العقد</button></div>';
+      +'<button class="btn" onclick="wx7Save()">حفظ العقد</button></div>';
     document.getElementById('wx7Scrim').classList.add('on');
     wire(); preview();
   }
@@ -7465,7 +7465,7 @@ boot();
     try{ var a=JSON.parse(localStorage.getItem('wf_acl_cache_v3')||'null');
       if(a&&a.projects) a.projects.forEach(function(p){ set[p]=1; }); }catch(e){}
     var ps=Object.keys(set).sort();
-    b.innerHTML='<h3>📜 عقود المشاريع</h3>'
+    b.innerHTML='<h3>عقود المشاريع</h3>'
       +'<div class="wx6-mut">آلية حساب الرواتب لكل مشروع تُؤخذ من عقده — تُطبَّق تلقائياً عند استخراج رواتب المشروع، '
       +'ويظهر «راتب الموظف» و«هامش الشركة» في شاشة التعميد.</div>'
       +'<div class="wx7-list" style="margin-top:12px">'
@@ -7836,7 +7836,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
       +'<div class="wf-field"><label>فرع التسليم</label><input id="wv-bdeliv"></div>'
       +'<div class="wf-field full"><label>ملاحظة</label><input id="wv-notes" placeholder="اختياري"></div>'
       +'</div><div class="wx6-mut" style="margin-top:8px">تُضاف المركبة إلى سجل الموظف مباشرة. اختيار «نشطة» يجعلها المركبة الحالية.</div>',
-      '<button class="btn ghost" onclick="wx10Close()">إلغاء</button><button class="btn" onclick="wx10SaveVeh()">💾 إضافة</button>');
+      '<button class="btn ghost" onclick="wx10Close()">إلغاء</button><button class="btn" onclick="wx10SaveVeh()">إضافة</button>');
     setTimeout(function(){
       var st=document.getElementById('wv-status'), dl=document.getElementById('wv-deliv');
       if(st&&dl) st.onchange=function(){ dl.disabled=(st.value==='active'); if(st.value==='active') dl.value=''; };
@@ -8087,15 +8087,15 @@ body.wx-card-open #wx4Pill{ display:none !important; }
     /* الحوار يظهر دائماً — يعمل بشكل موثوق على الملفات المحلية (file://) بلا فشل صامت.
        المشاركة الأصلية للجهاز خيار داخل الحوار (لمن يريد إرفاق الملف عبر التطبيقات). */
     var nativeBtn = (typeof navigator!=='undefined' && navigator.share) ?
-      '<button class="btn ghost" onclick="wx11Native()">📲 تطبيقات الجهاز</button>' : '';
+      '<button class="btn ghost" onclick="wx11Native()">تطبيقات الجهاز</button>' : '';
     openW('📱 مشاركة الموظف',
       '<div class="wx11-pre" id="wx11Txt">'+E(text)+'</div>'
       +'<div class="wx6-mut" style="margin-top:8px">بيانات أساسية فقط (بدون سجل مالي أو مركبات).<br>'
       +'«واتساب» يرسل الملخّص · «ملف الموظف» ينزّل ملفاً قابلاً للاستيراد في وثيق.</div>',
-      '<button class="btn ghost" onclick="wx11Copy()">📋 نسخ</button>'
+      '<button class="btn ghost" onclick="wx11Copy()">نسخ</button>'
       +nativeBtn
       +'<button class="btn ghost" onclick="wx11File()">⬇️ ملف الموظف</button>'
-      +'<button class="btn" onclick="wx11Wa()">📱 واتساب</button>');
+      +'<button class="btn" onclick="wx11Wa()">واتساب</button>');
   };
   window.wx11Native=function(){
     var file=window.__wx11file, text=window.__wx11txt||'';
@@ -8766,12 +8766,12 @@ body.wx-card-open #wx4Pill{ display:none !important; }
     var roleAr = { admin: 'مدير النظام', manager: 'مدير', finance: 'مالية', supervisor: 'مشرف', maintenance: 'صيانة', viewer: 'مشاهد' };
     var EMB = window.top !== window;   /* داخل بوابة AFMC: الصلاحيات والمراجعة في تبويباتها */
     menu.innerHTML = '<div class="hd">' + esc(me && me.email) + ' — ' + esc(roleAr[me && me.role] || '') + '</div>'
-      + '<button data-a="sync">🔄 مزامنة الآن</button>'
+      + '<button data-a="sync">مزامنة الآن</button>'
       + (EMB ? '' : ''
-      + (EMB ? '' : '<button data-a="issues">📋 ملاحظات المزامنة' + (issuesCount ? ' (' + issuesCount + ')' : '') + '</button>')
-      + (me && me.role === 'admin' && !EMB ? '<button data-a="users">👥 المستخدمون والصلاحيات</button>' : '')
+      + (EMB ? '' : '<button data-a="issues">ملاحظات المزامنة' + (issuesCount ? ' (' + issuesCount + ')' : '') + '</button>')
+      + (me && me.role === 'admin' && !EMB ? '<button data-a="users">المستخدمون والصلاحيات</button>' : '')
       + (me && me.role === 'admin' && !window.WF_CLOUD ? '<button data-a="upload">⬆️ رفع كل بيانات هذا الجهاز</button>' : '')
-      + (EMB ? '' : '<button data-a="logout">🚪 تسجيل الخروج</button>')) ;
+      + (EMB ? '' : '<button data-a="logout">تسجيل الخروج</button>')) ;
     document.body.appendChild(menu);
     menu.onclick = function(e){
       var a = e.target.getAttribute('data-a'); if (!a) return; toggleMenu();
@@ -9283,7 +9283,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
     if (!c) return '<div class="fx-box fx-warn">لا يوجد مندوب على هذه اللوحة — '
       + 'شريحة الوقود والغسيل تُفتح على مندوب. أسندها لمندوب أولاً من تبويب «السائق».</div>';
     var d = c.d, f = c.form, miss = projMiss(c);
-    var h = '<div class="psect-title">🧰 بعد الإسناد — الوقود والغسيل</div>';
+    var h = '<div class="psect-title">بعد الإسناد — الوقود والغسيل</div>';
     h += '<div style="font-size:12px;color:var(--t2)">المندوب <b>' + esc(d.name_ar || d.name_en || '—')
       + '</b> · ' + esc(normId(d.driver_id) || '—') + ' · اللوحة <b style="direction:ltr;display:inline-block">'
       + esc(v.plate || '—') + '</b>'
@@ -9304,10 +9304,10 @@ body.wx-card-open #wx4Pill{ display:none !important; }
     var gaps = fuelGaps(c);
     h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'
       + '<a class="btn btn-green" target="_blank" rel="noopener" href="' + esc(fuelUrl(c))
-      + '">⛽ شريحة الوقود — معبّأة</a>'
+      + '">شريحة الوقود — معبّأة</a>'
       + '<a class="btn' + (miss ? '' : ' btn-green') + '" target="_blank" rel="noopener" href="'
-      + esc(washUrl(c)) + '">🧼 شريحة غسيل — ' + (miss ? 'بلا مشروع ⛔' : 'معبّأة') + '</a>'
-      + '<button class="btn" id="fxCopyAll">📋 انسخ الصفّ كاملاً</button></div>';
+      + esc(washUrl(c)) + '">شريحة غسيل — ' + (miss ? 'بلا مشروع ⛔' : 'معبّأة') + '</a>'
+      + '<button class="btn" id="fxCopyAll">انسخ الصفّ كاملاً</button></div>';
     h += fuelMissHtml(c);
     h += '<div class="fx-hint">زرّ الوقود يفتح نموذج التطبيق وقد اختار <b>«' + esc(f.btn)
       + '»</b> وعبّأ الحقول أدناه. راجِعها قبل الحفظ — الحفظ يبقى بيدك.'
@@ -9397,8 +9397,8 @@ body.wx-card-open #wx4Pill{ display:none !important; }
         + '<tr><th>الفترة</th><td>' + esc(hd.start_date || '—') + ' ← ' + esc(hd.end_date || 'مفتوحة') + ' · ' + st + '</td></tr>'
         + '<tr><th>حالته في وثيق</th><td>' + esc(hd.emp_status || '—') + (hd.approved ? ' · معتمد' : ' · غير معتمد') + '</td></tr>'
         + '</tbody></table>'
-        + '<div class="row"><button class="btnx gh" id="afxHgo">↪ افتح ملفه</button>'
-        + '<button class="btnx" id="afxHmv">⇄ انقل الرقم إلى هذا الموظف</button></div>'
+        + '<div class="row"><button class="btnx gh" id="afxHgo">افتح ملفه</button>'
+        + '<button class="btnx" id="afxHmv">انقل الرقم إلى هذا الموظف</button></div>'
         + '<div class="muted">النقل يُنهي فترة صاحبه الحالي ويحفظها في السجل — لا يُحذف شيء.</div>';
       box.querySelector('#afxHgo').onclick = function(){ onGo(hd); };
       var mv = box.querySelector('#afxHmv');
@@ -9431,7 +9431,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
           box.innerHTML = head + '<div class="muted">لا يُفوَّض مركبة قبل اعتماد المدير.</div>';
           return;
         }
-        box.innerHTML = head + '<button class="btnx" id="afxAppOk">✅ اعتماد</button>'
+        box.innerHTML = head + '<button class="btnx" id="afxAppOk">اعتماد</button>'
           + '<button class="btnx gh" id="afxAppNo">✕ رفض</button>'
           + '<div class="muted">الاعتماد يفتح له التفويض في الأسطول.</div>';
         box.querySelector('#afxAppOk').onclick = function(){
@@ -9470,7 +9470,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
               return;
             }
             box.innerHTML = '<input id="afxStopWhy" placeholder="سبب الإيقاف (إلزامي)" style="flex:1;min-width:190px">'
-              + '<button class="btnx" id="afxStopGo">⛔ إرسال طلب إيقاف للأسطول</button>'
+              + '<button class="btnx" id="afxStopGo">إرسال طلب إيقاف للأسطول</button>'
               + '<div class="muted">الإيقاف يتم من الأسطول فقط — يُوقف المندوب وتُستلم مركبته معاً.</div>';
             box.querySelector('#afxStopGo').onclick = function(){
               var why = (box.querySelector('#afxStopWhy').value || '').trim();
@@ -9557,7 +9557,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
             + esc(String(mine.at || '').slice(0, 10)) + '</span>'
             + fixChangesHtml(mine.changes)
             + '<div class="muted">السبب: ' + esc(mine.reason || '') + '</div>'
-            + (mine.can_decide ? '<div class="row"><button class="btnx" id="afxFixOk">✅ اعتماد التصحيح</button>'
+            + (mine.can_decide ? '<div class="row"><button class="btnx" id="afxFixOk">اعتماد التصحيح</button>'
                                  + '<button class="btnx gh" id="afxFixNo">✕ رفض</button></div>'
                                : '<div class="muted">بانتظار اعتماد المدير.</div>') + '</div>';
           if (!mine.can_decide) return;
@@ -9588,7 +9588,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
                 + '<input data-fx="' + f[0] + '" value="' + esc(cur[f[0]]) + '" style="min-width:150px"></label>';
             }).join('') + '</div>'
           + '<div class="row"><input id="afxFixWhy" placeholder="سبب التصحيح (إلزامي)" style="flex:1;min-width:200px">'
-          + '<button class="btnx" id="afxFixGo">📝 إرسال طلب التصحيح</button></div>';
+          + '<button class="btnx" id="afxFixGo">إرسال طلب التصحيح</button></div>';
         box.querySelector('#afxFixGo').onclick = function(){
           var ch = {}, n = 0;
           box.querySelectorAll('[data-fx]').forEach(function(i){
@@ -9614,7 +9614,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
         var canEdit = !!(me && me.perms && me.perms.edit), canDel = !!(me && (me.role === 'admin' || me.role === 'manager'));
         var h = '<div class="afx">';
         // المعرّفات — مشروع وفترة لكل معرّف (تُملأ من v_employee_ids بعد الرسم)
-        h += '<h4>🪪 معرّفات المندوب في المشاريع</h4><div id="afxIds"><span class="muted">جارٍ التحميل…</span></div>';
+        h += '<h4>معرّفات المندوب في المشاريع</h4><div id="afxIds"><span class="muted">جارٍ التحميل…</span></div>';
         if (canEdit) h += '<div class="row"><select id="afxPl">' + PLATFORMS.concat(e.project && PLATFORMS.indexOf(String(e.project).toUpperCase()) < 0 ? [String(e.project).toUpperCase()] : [])
           .map(function(p){ return '<option' + (String(e.project || '').toUpperCase() === p ? ' selected' : '') + '>' + esc(p) + '</option>'; }).join('')
           + '</select><input id="afxId" placeholder="رقم المعرّف" style="direction:ltr;max-width:150px">'
@@ -9624,26 +9624,26 @@ body.wx-card-open #wx4Pill{ display:none !important; }
           + '<div class="muted">لو ترك المندوب المشروع، حدّد «إلى» بدل الحذف — يبقى السجل كاملاً.</div>';
         // الحضور والتفويض
         var t = o.totals || {};
-        h += '<h4>🗓️ الدوام والتفويض (آخر ٦ أشهر)</h4><div class="scroll"><table><thead><tr><th>الشهر</th><th>أيام الدوام</th><th>الساعات</th><th>الطلبات</th><th>أيام التفويض</th><th>الغياب</th><th>المشاريع</th></tr></thead><tbody>'
+        h += '<h4>الدوام والتفويض (آخر ٦ أشهر)</h4><div class="scroll"><table><thead><tr><th>الشهر</th><th>أيام الدوام</th><th>الساعات</th><th>الطلبات</th><th>أيام التفويض</th><th>الغياب</th><th>المشاريع</th></tr></thead><tbody>'
           + months.map(function(m){ return '<tr><td>' + esc(m.month) + '</td><td>' + num(m.days) + '</td><td>' + num(m.hours) + '</td><td>' + num(m.orders) + '</td><td>' + num(m.auth_days) + '</td><td>'
             + (m.absence == null ? '<span class="muted">بلا تفويض</span>' : num(m.absence)) + '</td><td class="muted">' + (m.by_project || []).map(function(b){ return esc(b.project) + ': ' + num(b.days); }).join(' · ') + '</td></tr>'; }).join('')
           + '<tr class="tot"><td>الإجمالي</td><td>' + num(t.days) + '</td><td>' + num(t.hours) + '</td><td>' + num(t.orders) + '</td><td colspan="3"></td></tr></tbody></table></div>'
           + '<div class="muted">أيام الدوام + الغياب = أيام التفويض (أيام المركبة في الأسطول). الدوام والساعات والطلبات من ملفات الحضور في Ninja وKeemart.</div>';
         // حوادث وتلفيات
-        h += '<h4>🚗 حوادث وتلفيات ومالية المركبات (من الأسطول)</h4>' + (inc.length ? '<div class="scroll"><table><thead><tr><th>النوع</th><th>اللوحة</th><th>التاريخ</th><th>التكلفة</th><th>نسبة الخطأ</th><th>على السائق</th><th>الحالة</th><th>الوصف</th></tr></thead><tbody>'
+        h += '<h4>حوادث وتلفيات ومالية المركبات (من الأسطول)</h4>' + (inc.length ? '<div class="scroll"><table><thead><tr><th>النوع</th><th>اللوحة</th><th>التاريخ</th><th>التكلفة</th><th>نسبة الخطأ</th><th>على السائق</th><th>الحالة</th><th>الوصف</th></tr></thead><tbody>'
           + inc.map(function(x){ return '<tr><td>' + (x.kind === 'accident' ? 'حادث' : x.kind === 'maintenance' ? 'صيانة' : 'تلفيات') + '</td><td>' + esc(x.plate) + '</td><td>' + esc(x.date || '—') + '</td><td>' + num(x.cost) + '</td><td>' + num(x.fault_pct) + '%</td><td class="warn">' + num(x.charge) + '</td><td>' + esc(x.status || '—') + '</td><td>' + esc(x.description || '') + (x.notes ? ' <span class="muted">(' + esc(x.notes) + ')</span>' : '') + '</td></tr>'; }).join('')
           + '</tbody></table></div>' : '<div class="muted">لا توجد حوادث أو تلفيات مسجّلة على هذا الموظف في الأسطول.</div>');
         // الصيانة الجارية (قسم الصيانة العام)
         var mt = o.maint || [];
-        h += '<h4>🔧 الصيانة (من قسم الصيانة العام)</h4>' + (mt.length ? '<div class="scroll"><table><thead><tr><th>القسم</th><th>الأصل</th><th>العطل</th><th>الحالة</th><th>الفتح</th><th>التكلفة</th><th>على السائق</th></tr></thead><tbody>'
+        h += '<h4>الصيانة (من قسم الصيانة العام)</h4>' + (mt.length ? '<div class="scroll"><table><thead><tr><th>القسم</th><th>الأصل</th><th>العطل</th><th>الحالة</th><th>الفتح</th><th>التكلفة</th><th>على السائق</th></tr></thead><tbody>'
           + mt.map(function(x){ var st = { 'new':'مفتوح', in_progress:'في الورشة', waiting_parts:'بانتظار قطع', done:'مغلق', cancelled:'ملغي' }[x.status] || x.status;
             return '<tr><td>' + (x.kind === 'vehicle' ? 'مركبته' : 'سكنه') + '</td><td>' + esc(x.asset || '—') + '</td><td>' + esc(x.type || x.desc || '—') + '</td><td>' + esc(st) + '</td><td>' + esc(x.opened || '—') + '</td><td>' + num(x.cost) + '</td><td class="warn">' + num(x.charge) + '</td></tr>'; }).join('')
           + '</tbody></table></div>' : '<div class="muted">لا توجد أوامر صيانة على مركبته أو سكنه.</div>');
         if (ded.length) h += '<div class="muted" style="margin-top:6px">خصومات مسجّلة في سجل المركبة: ' + ded.map(function(d){ return esc(d.plate) + ' = ' + esc(d.value); }).join(' · ') + '</div>';
         // طلب الإيقاف — الإيقاف نفسه يقع من الأسطول
-        h += '<h4>✅ اعتماد الموظف</h4><div class="row" id="afxApp"><span class="muted">جارٍ التحقّق…</span></div>';
-        h += '<h4>⛔ إيقاف المندوب</h4><div class="row" id="afxStopBox"><span class="muted">جارٍ التحقّق…</span></div>';
-        h += '<h4>✏️ تصحيح الحقول المقفلة</h4><div id="afxFix"><span class="muted">جارٍ التحقّق…</span></div>';   /* v70 */
+        h += '<h4>اعتماد الموظف</h4><div class="row" id="afxApp"><span class="muted">جارٍ التحقّق…</span></div>';
+        h += '<h4>إيقاف المندوب</h4><div class="row" id="afxStopBox"><span class="muted">جارٍ التحقّق…</span></div>';
+        h += '<h4>تصحيح الحقول المقفلة</h4><div id="afxFix"><span class="muted">جارٍ التحقّق…</span></div>';   /* v70 */
         // طلب التفويض — للمدير وحده، وبعد اعتماد الموظف (v47)
         var canManage = !!(me && (me.role === 'admin' || me.role === 'manager' || (me.perms && me.perms.manage)));   /* v52 */
         var canApprove = !!(me && (me.role === 'admin' || me.role === 'manager'));   /* v53: نفس can_approve_emp في القاعدة */
@@ -9651,12 +9651,12 @@ body.wx-card-open #wx4Pill{ display:none !important; }
         var notApproved = HAS_APPROVAL && e.approved_at === null;
         var pending = window.__wfReqPending && window.__wfReqPending(e.iqama);
         var hasVeh = (e.vehicles || []).some(function(v){ return v && (v.active === true || String(v.status || '').toLowerCase() === 'active'); });
-        h += '<h4>🔑 طلب تفويض مركبة</h4><div class="row">' + (hasVeh ? '<span class="chip">🚗 لديه مركبة نشطة في الأسطول — لا يحتاج طلب</span>'
+        h += '<h4>طلب تفويض مركبة</h4><div class="row">' + (hasVeh ? '<span class="chip">🚗 لديه مركبة نشطة في الأسطول — لا يحتاج طلب</span>'
           : pending ? '<span class="chip">✅ الطلب مُرسل للأسطول بانتظار إسناد مركبة</span>'
           : notApproved ? '<span class="chip" style="background:#fdf8ef;color:#95570f">⏳ لا يُطلب تفويض قبل اعتماد المدير</span>'
           /* v53: المشرف يفتح الطلب، والمدير يعتمده قبل أن يصل الأسطول */
           : (canEdit && window.__wfReqSend
-              ? '<button class="btnx" id="afxReq">🚗 ' + (canApprove ? 'إرسال طلب تفويض للأسطول' : 'إرسال طلب للمدير') + '</button>'
+              ? '<button class="btnx" id="afxReq">' + (canApprove ? 'إرسال طلب تفويض للأسطول' : 'إرسال طلب للمدير') + '</button>'
                 + '<span class="muted">' + (canApprove
                     ? 'يصل «الصندوق الموحّد» عند المسؤول عن الإسناد مباشرة، ويتحدث هنا تلقائياً.'
                     : 'يصل المدير أولاً. باعتماده وحده ينتقل الطلب للأسطول — وتتابع حالته هنا.') + '</span>'
@@ -9711,7 +9711,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
                  + (x.created_by_name ? ' — فتحه ' + esc(x.created_by_name) : '')
                  + (x.close_note ? ' — ' + esc(x.close_note) : '') + '</div>'; }).join('')
             + (waiting && canApprove
-                ? '<div class="row" id="afxMgr"><button class="btnx" id="afxMgrOk">✅ اعتماد الطلب وإرساله للأسطول</button>'
+                ? '<div class="row" id="afxMgr"><button class="btnx" id="afxMgrOk">اعتماد الطلب وإرساله للأسطول</button>'
                   + '<button class="btnx gh" id="afxMgrNo">✕ رفض</button>'
                   + '<span class="muted">سلطة التعميد لك: الأسطول لا يرى الطلب قبل اعتمادك.</span></div>'
                 : waiting ? '<div class="muted">الطلب عند المدير — ينتقل للأسطول باعتماده.</div>' : '');
@@ -9764,7 +9764,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
       var e = state.employees[state.current]; if (!e) return;
       var box = document.createElement('div');
       box.className = 'afx'; box.id = 'afxHist'; box.style.marginTop = '14px';
-      box.innerHTML = '<h4 style="margin:0 0 6px">📜 سجل التغييرات على الكرت</h4>'
+      box.innerHTML = '<h4 style="margin:0 0 6px">سجل التغييرات على الكرت</h4>'
         + '<div class="muted">كل تعديل من أي مستخدم — يُضاف ولا يُحذف.</div>'
         + '<div id="afxHistBody" class="muted" style="margin-top:6px">جارٍ التحميل…</div>';
       pane.appendChild(box);
@@ -9820,11 +9820,11 @@ body.wx-card-open #wx4Pill{ display:none !important; }
       var projs = {}; (state.employees || []).forEach(function(e){ if (e.project) projs[String(e.project).toUpperCase()] = 1; }); projs.NINJA = 1; projs.KEEMART = 1;
       var m0 = new Date(); var mv = m0.getFullYear() + '-' + String(m0.getMonth() + 1).padStart(2, '0');
       var card = document.createElement('div'); card.className = 'wfp-card afx'; card.id = 'afxPay'; card.style.marginBottom = '14px';
-      card.innerHTML = '<h3 style="margin-top:0">🧮 استخراج الرواتب من الحضور (حسب عقد المشروع)</h3>'
+      card.innerHTML = '<h3 style="margin-top:0">استخراج الرواتب من الحضور (حسب عقد المشروع)</h3>'
         + '<p class="muted">يجمع أيام الدوام والساعات والطلبات من ملفات الحضور، وأيام التفويض من الأسطول (الغياب = التفويض − الدوام)، وخصومات الحوادث والتلفيات، ثم يحسب الراتب بعقد المشروع. الفترة: الشهر الميلادي.</p>'
         + '<div class="row"><select id="afxProj">' + Object.keys(projs).sort().map(function(p){ return '<option>' + esc(p) + '</option>'; }).join('') + '</select>'
-        + '<input type="month" id="afxMonth" value="' + mv + '"><button class="btnx" id="afxCalc">احسب</button><button class="btnx gh" id="afxContract">📄 عقد المشروع</button>'
-        + '<button class="btnx gh" id="afxXls" disabled>⬇️ Excel</button><button class="btnx" id="afxCommit" disabled>✅ اعتماد الرواتب</button></div>'
+        + '<input type="month" id="afxMonth" value="' + mv + '"><button class="btnx" id="afxCalc">احسب</button><button class="btnx gh" id="afxContract">عقد المشروع</button>'
+        + '<button class="btnx gh" id="afxXls" disabled>⬇️ Excel</button><button class="btnx" id="afxCommit" disabled>اعتماد الرواتب</button></div>'
         + '<div id="afxOut" style="margin-top:12px"></div>';
       view.insertBefore(card, view.firstChild);
       card.querySelector('#afxContract').onclick = function(){ if (window.__wfPay) window.__wfPay.editContract(card.querySelector('#afxProj').value); };
@@ -10257,7 +10257,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
     }
     function render(list){
       var panel = document.getElementById('wfStopPanel'); if (!panel) return;
-      var html = '<h4>⛔ طلبات إيقاف واردة من وثيق</h4>';
+      var html = '<h4>طلبات إيقاف واردة من وثيق</h4>';
       if (!list.length){ panel.innerHTML = html + '<div style="color:#6b7674;font-size:13px">لا توجد طلبات.</div>'; return; }
       if (!mayDecide()) html += '<div style="color:#95570f;font-size:12px;margin-bottom:8px">الاعتماد لمن يملك «تسليم مركبات» في جدول الصلاحيات.</div>';
       list.forEach(function(q, i){
@@ -10267,7 +10267,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
           + '<div class="sub">' + esc(r.project || '—') + (r.plates ? ' · 🚗 ' + esc(r.plates) : ' · بلا مركبة') + '</div>'
           + '<div class="why">' + esc(q.body || '—') + '</div>'
           + '<div class="sub">أرسله: ' + esc(q.created_by_name || '—') + ' · ' + esc(String(q.created_at || '').slice(0, 10)) + '</div>'
-          + (mayDecide() ? '<div class="acts"><button class="wfs-ok" data-ok="' + i + '">✅ اعتماد الإيقاف واستلام المركبة</button>'
+          + (mayDecide() ? '<div class="acts"><button class="wfs-ok" data-ok="' + i + '">اعتماد الإيقاف واستلام المركبة</button>'
                            + '<button class="wfs-no" data-no="' + i + '">✕ رفض</button></div>' : '')
           + '</div>';
       });
@@ -10351,7 +10351,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
     }
     function render(list){
       var panel = document.getElementById('wfDuPanel'); if (!panel) return;
-      var html = '<h4>✎ طلبات تحديث بيانات — تطبيق «صوت»</h4>';
+      var html = '<h4>طلبات تحديث بيانات — تطبيق «صوت»</h4>';
       if (!list.length){ panel.innerHTML = html + '<div style="color:#6b7674;font-size:13px">لا توجد طلبات معلّقة.</div>'; return; }
       if (!mayDecide()) html += '<div style="color:#95570f;font-size:12px;margin-bottom:8px">الاعتماد للمدير/المشرف فقط.</div>';
       list.forEach(function(q, i){
@@ -10360,7 +10360,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
           + '<div class="sub" style="direction:ltr;text-align:right">' + esc(r.iqama || '') + (r.project ? ' · ' + esc(r.project) : '') + '</div>'
           + '<div class="chg"><b>' + esc(r.label || r.field || '') + ':</b> ' + esc(r.old || '—') + '  ←  <b>' + esc(r.new || '') + '</b></div>'
           + '<div class="sub">' + esc(String(q.created_at || '').slice(0, 10)) + '</div>'
-          + (mayDecide() ? '<div class="acts"><button class="wfdu-ok" data-ok="' + i + '">✅ اعتماد</button>'
+          + (mayDecide() ? '<div class="acts"><button class="wfdu-ok" data-ok="' + i + '">اعتماد</button>'
                            + '<button class="wfdu-no" data-no="' + i + '">✕ رفض</button></div>' : '')
           + '</div>';
       });
@@ -10942,7 +10942,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
     var d = document.createElement('div'); d.id = 'afcW'; sec.insertBefore(d, anchor);
     var h = sec.querySelector('.h-row h1'); if (h) h.textContent = 'العهد والمخزن';
     var hd = document.createElement('div'); hd.className = 'afc-ch'; hd.style.cssText = 'border:0;padding:6px 0 0';
-    hd.innerHTML = '<h3>📋 سجل عهد الموظفين</h3><p>كل العهد (القديمة والمرتبطة بالمخزن) كما تظهر في الكرت المالي.</p>';
+    hd.innerHTML = '<h3>سجل عهد الموظفين</h3><p>كل العهد (القديمة والمرتبطة بالمخزن) كما تظهر في الكرت المالي.</p>';
     sec.insertBefore(hd, document.getElementById('wx5Alert'));
     render();
   }
@@ -10959,7 +10959,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
   function topBar(){
     var adm = isAdmin();
     return '<div class="afc-bar">'
-      + (adm ? '<button class="btn" id="afcInv">🧾 فاتورة شراء</button><button class="btn ghost" id="afcItem">➕ صنف</button>' : '')
+      + (adm ? '<button class="btn" id="afcInv">فاتورة شراء</button><button class="btn ghost" id="afcItem">صنف</button>' : '')
       + '<button class="btn ghost" id="afcXls">⬇️ تصدير Excel</button>'
       + '<input class="afc-in" id="afcQ" placeholder="بحث: صنف، موظف، إقامة، فاتورة، مورد…" value="' + E(S.q) + '" style="flex:1;min-width:220px">'
       + '<div class="afc-seg">' + [['', 'كل المخازن']].concat(whList().map(function(w){ return [w, 'مخزن ' + A.whName(w)]; })).map(function(x){
@@ -10987,7 +10987,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
       + '<datalist id="afcEmpL">' + emps().map(function(x){ return '<option value="' + E(nid(x.iqama)) + '">' + E(empName(x) + ' · ' + (x.project || '')) + '</option>'; }).join('') + '</datalist>';
     var head = '<div class="afc-ch"><div class="afc-emp">' + (e ? '<div class="afc-av">' + E(empName(e).charAt(0)) + '</div><div><h3>' + E(empName(e))
         + (isSupMnt(e) ? ' <span class="afc-tag afc-info">مشرف/صيانة</span>' : '') + '</h3><p class="afc-num">إقامة ' + E(nid(e.iqama)) + ' · ' + E(e.project || '—') + ' · مخزن ' + E(A.whName(whOf(e))) + '</p></div>'
-        : '<div><h3>📦 عمليات العهدة</h3><p>اختر موظفاً للتسليم أو الاستلام أو التعديل.</p></div>') + '</div>'
+        : '<div><h3>عمليات العهدة</h3><p>اختر موظفاً للتسليم أو الاستلام أو التعديل.</p></div>') + '</div>'
       + '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' + picker
       + (e ? '<div class="afc-seg">' + [['out', 'تسليم'], ['ret', 'استلام']].concat(isMgr() ? [['edit', 'تعديل']] : []).map(function(x){ return '<button data-afcmode="' + x[0] + '" class="' + (S.mode === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>' : '')
       + '</div></div>';
@@ -11042,7 +11042,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
     }
     var legacy = (e.custody || []).filter(function(c){ return c && !/^c[ud]:/.test(String(c.id || '')) && c.status === 'held'; });
     var due = (e.custody || []).reduce(function(s, c){ return (!c || c.settled_period) ? s : (c.status === 'deducted' ? s + (Number(c.value) || 0) : s); }, 0);
-    var side = '<div><div class="afc-card" style="margin-bottom:10px"><div class="afc-ch"><div><h3>💳 الكرت المالي</h3><p>نفس ما يظهر في كرت الموظف</p></div></div><div style="padding:6px 14px 10px">'
+    var side = '<div><div class="afc-card" style="margin-bottom:10px"><div class="afc-ch"><div><h3>الكرت المالي</h3><p>نفس ما يظهر في كرت الموظف</p></div></div><div style="padding:6px 14px 10px">'
       + '<div class="afc-kv"><span class="afc-muted">قيمة العهدة الحالية</span><b class="afc-num">' + F(h.reduce(function(a, u){ return a + u.price * u.cond / 100; }, 0) + legacy.reduce(function(a, c){ return a + (Number(c.value) || 0); }, 0)) + '</b></div>'
       + '<div class="afc-kv"><span class="afc-muted">خصومات عهد غير مسوّاة</span><b class="afc-num afc-red">' + F(due) + '</b></div>'
       + '<div class="afc-kv"><span class="afc-muted"></span><button class="afc-mini" id="afcOpenFin">فتح الكرت المالي</button></div></div></div>'
@@ -11056,7 +11056,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
   var FILES = {}; /* key → [{file,url}] */
   function phHtml(files, key){
     return '<div class="afc-ph">' + files.map(function(f){ return '<img src="' + f.url + '">'; }).join('')
-      + '<label class="afc-upl">📷 ' + (files.length ? 'إضافة' : 'صورة') + '<input type="file" accept="image/*" capture="environment" multiple data-afcph="' + E(key) + '"></label>' + (files.length ? '' : '<span class="afc-need">مطلوبة</span>') + '</div>';
+      + '<label class="afc-upl">' + (files.length ? 'إضافة' : 'صورة') + '<input type="file" accept="image/*" capture="environment" multiple data-afcph="' + E(key) + '"></label>' + (files.length ? '' : '<span class="afc-need">مطلوبة</span>') + '</div>';
   }
 
   /* ---------- المخزن ---------- */
@@ -11074,9 +11074,9 @@ body.wx-card-open #wx4Pill{ display:none !important; }
               + '<td class="afc-num" style="background:var(--surface-2,#faf7f0)"><b>' + (tot + n) + '</b></td>'; })()
         + '<td class="afc-num">' + (st.dmg || '—') + '</td>'
         + '<td>' + (low ? '<span class="afc-tag afc-bad">أقل من ' + mn + '</span>' : '<span class="afc-tag afc-ok">متوفر</span>') + '</td>'
-        + '<td style="white-space:nowrap">' + (A.totalAvail(it.id) > 0 ? '<button class="afc-mini" data-afcwx="' + E(it.id) + '" title="نقل بين المخازن">↔ نقل</button> ' : '') + (adm ? '<button class="afc-mini" data-afcedit="' + E(it.id) + '">تعديل</button>' : '') + '</td></tr>';
+        + '<td style="white-space:nowrap">' + (A.totalAvail(it.id) > 0 ? '<button class="afc-mini" data-afcwx="' + E(it.id) + '" title="نقل بين المخازن">نقل</button> ' : '') + (adm ? '<button class="afc-mini" data-afcedit="' + E(it.id) + '">تعديل</button>' : '') + '</td></tr>';
     }).join('');
-    return '<div class="afc-card"><div class="afc-ch"><div><h3>🏬 المخزن</h3><p>«في المخزن» من الفواتير ناقص ما سُلّم. «الإجمالي الكلي» = في المخزن + عند الموظفين. العهد القديمة تُخصم من المخزن عند ترحيلها.' + (S.wh ? ' — مخزن ' + E(A.whName(S.wh)) : '') + '</p></div></div>'
+    return '<div class="afc-card"><div class="afc-ch"><div><h3>المخزن</h3><p>«في المخزن» من الفواتير ناقص ما سُلّم. «الإجمالي الكلي» = في المخزن + عند الموظفين. العهد القديمة تُخصم من المخزن عند ترحيلها.' + (S.wh ? ' — مخزن ' + E(A.whName(S.wh)) : '') + '</p></div></div>'
       + '<div class="afc-tw"><table class="afc-tbl"><thead><tr><th>الصنف</th><th>التسليم من</th><th>سعر الفاتورة</th><th>سعر الموظف</th><th>جديد</th><th>مستعمل</th><th>في المخزن</th><th>عند الموظفين</th><th>الإجمالي الكلي</th><th>تالف</th><th>الحالة</th><th></th></tr></thead><tbody>'
       + (rows || '<tr><td colspan="12" class="afc-empty">' + (A.itemsList(true).length ? 'لا نتائج' : 'لا أصناف بعد — ابدأ بـ «➕ صنف» ثم «🧾 فاتورة شراء».') + '</td></tr>') + '</tbody></table></div></div>';
   }
@@ -11087,7 +11087,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
     var W = S.wh || null, can = canView();
     var L = A.invList().filter(function(i){ return i.status === 'معتمدة' && (!W || invWhs(i).indexOf(W) >= 0) && qm(i.no, i.supplier, (i.lines || []).map(function(l){ return (A.item(l.item) || {}).name; }).join(' ')); })
       .sort(function(a, b){ return (b.date || '') < (a.date || '') ? -1 : 1; });
-    return '<div class="afc-card"><div class="afc-ch"><div><h3>🧾 فواتير الشراء</h3><p>اضغط الفاتورة لترى بنودها ومخازنها وحركاتها. التعديل والحذف من داخلها' + (isMgr() ? '' : ' بطلب يعمّده المدير') + '.</p></div></div><div class="afc-tw" style="max-height:520px"><table class="afc-tbl"><thead><tr><th>الفاتورة</th><th>التاريخ</th><th>المخازن</th><th>القطع</th><th>الإجمالي مع الضريبة</th><th>الحالة</th></tr></thead><tbody>'
+    return '<div class="afc-card"><div class="afc-ch"><div><h3>فواتير الشراء</h3><p>اضغط الفاتورة لترى بنودها ومخازنها وحركاتها. التعديل والحذف من داخلها' + (isMgr() ? '' : ' بطلب يعمّده المدير') + '.</p></div></div><div class="afc-tw" style="max-height:520px"><table class="afc-tbl"><thead><tr><th>الفاتورة</th><th>التاريخ</th><th>المخازن</th><th>القطع</th><th>الإجمالي مع الضريبة</th><th>الحالة</th></tr></thead><tbody>'
       + (L.map(function(i){
           var mis = A.invMismatch(i.id), pr = pendFor(i.id);
           var row = '<tr class="afc-clk" data-afcinvo="' + E(i.id) + '"><td><b>' + E(i.no) + '</b><div class="afc-sm afc-muted">' + E(i.supplier) + '</div></td><td class="afc-num">' + E(i.date) + '</td><td>' + invWhs(i).map(function(w){ return E(A.whName(w)); }).join('، ') + '</td><td class="afc-num">' + (i.lines || []).reduce(function(a, l){ return a + l.qty; }, 0) + '</td>'
@@ -11098,9 +11098,9 @@ body.wx-card-open #wx4Pill{ display:none !important; }
             + (i.lines || []).map(function(l){ var w = A.lwh(i, l); return '<tr><td>' + E((A.item(l.item) || {}).name || '؟') + '</td><td>' + E(A.whName(w)) + '</td><td class="afc-num">' + l.qty + '</td><td class="afc-num">' + F(l.price) + '</td><td class="afc-num">' + A.totalAvail(l.item, w) + '</td></tr>'; }).join('') + '</tbody></table>'
             + '<div class="afc-sm afc-muted" style="margin:8px 0">حركات المخزن من هذه الفاتورة: ' + (ms.map(function(m){ return (m.type === 'in' ? 'وارد +' : 'عكس −') + m.qty + ' ' + E(m.item_name) + ' (' + E(A.whName(m.wh)) + ' · ' + E(m.date) + ')'; }).join(' · ') || 'لا شيء بعد') + ' · أدخلها: ' + E(i.by || '') + '</div>'
             + (i.hist || []).map(function(h){ return '<div class="afc-sm afc-muted">📝 عُدّلت ' + E(String(h.at || '').slice(0, 10)) + ' — ' + E(h.by || '') + ' — السبب: ' + E(h.reason || '') + ' (كانت: ' + E(h.was.no) + ' · ' + (h.was.lines || []).reduce(function(a, l){ return a + l.qty; }, 0) + ' قطعة)</div>'; }).join('')
-            + '<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">' + (i.file ? '<button class="afc-mini" data-afcfile="' + E(i.file) + '">📎 المرفق</button>' : '')
-            + (mis && can ? '<button class="afc-mini" data-afcsync="' + E(i.id) + '">🔄 إكمال الإدخال للمخزن</button>' : '')
-            + (can && !pr ? '<button class="afc-mini" data-afcinve="' + E(i.id) + '">✏️ ' + (isMgr() ? 'تعديل' : 'طلب تعديل') + '</button><button class="afc-mini bad" data-afcinvd="' + E(i.id) + '">🗑️ ' + (isMgr() ? 'حذف' : 'طلب حذف') + '</button>' : '')
+            + '<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">' + (i.file ? '<button class="afc-mini" data-afcfile="' + E(i.file) + '">المرفق</button>' : '')
+            + (mis && can ? '<button class="afc-mini" data-afcsync="' + E(i.id) + '">إكمال الإدخال للمخزن</button>' : '')
+            + (can && !pr ? '<button class="afc-mini" data-afcinve="' + E(i.id) + '">' + (isMgr() ? 'تعديل' : 'طلب تعديل') + '</button><button class="afc-mini bad" data-afcinvd="' + E(i.id) + '">' + (isMgr() ? 'حذف' : 'طلب حذف') + '</button>' : '')
             + '</div></td></tr>'; }).join('')
          || '<tr><td colspan="6" class="afc-empty">لا فواتير</td></tr>') + '</tbody></table></div></div>';
   }
@@ -11110,7 +11110,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
   function reqCard(){
     var all = A.reqList(), P = all.filter(function(r){ return r.status === 'pending'; }), D2 = all.filter(function(r){ return r.status !== 'pending'; }).slice(0, 5);
     if (!P.length && !D2.length) return '';
-    return '<div class="afc-card"' + (P.length ? ' style="border-color:#ecd9a0"' : '') + '><div class="afc-ch"><div><h3>🖊️ طلبات التعديل والحذف' + (P.length ? ' — ' + P.length + ' بانتظار التعميد' : '') + '</h3><p>لا يتغيّر شيء قبل تعميد المدير.</p></div></div>'
+    return '<div class="afc-card"' + (P.length ? ' style="border-color:#ecd9a0"' : '') + '><div class="afc-ch"><div><h3>طلبات التعديل والحذف' + (P.length ? ' — ' + P.length + ' بانتظار التعميد' : '') + '</h3><p>لا يتغيّر شيء قبل تعميد المدير.</p></div></div>'
       + P.map(function(r){ return '<div class="afc-reqr"><div><span class="afc-tag ' + (/edit|qty/.test(r.act) ? 'afc-warn' : 'afc-bad') + '">' + (ACT[r.act] || r.act) + '</span> <b>' + E(r.label) + '</b><div class="afc-sm afc-muted">السبب: ' + E(r.reason) + ' · من: ' + E(r.by) + ' · ' + E(r.date) + '</div></div><div>'
           + (isMgr() ? '<button class="btn" data-afcok="' + E(r.id) + '">تعميد</button> <button class="btn ghost" data-afcno="' + E(r.id) + '">رفض</button>' : '<span class="afc-sm afc-muted">بانتظار تعميد المدير</span>') + '</div></div>'; }).join('')
       + D2.map(function(r){ return '<div class="afc-reqr" style="opacity:.7"><div class="afc-sm"><span class="afc-tag ' + (r.status === 'approved' ? 'afc-ok' : 'afc-mute') + '">' + (r.status === 'approved' ? 'عُمّد' : 'رُفض') + '</span> ' + (ACT[r.act] || r.act) + ' — ' + E(r.label) + ' · ' + E(r.decided_by || '') + '</div></div>'; }).join('') + '</div>';
@@ -11246,8 +11246,8 @@ body.wx-card-open #wx4Pill{ display:none !important; }
   function legCard(){
     if (!LG.length) return '';
     var mgr = isMgr(), un = LG.filter(function(a){ return !legLink(a.name); }).length;
-    return '<div class="afc-card"><div class="afc-ch"><div><h3>📋 حصر العهد القديمة المسلّمة</h3><p>' + LG.reduce(function(a, x){ return a + x.n; }, 0) + ' قطعة عند الموظفين من العهد القديمة، مجمّعة بالاسم. اربط كل اسم بصنف ثم «ترحيل السجلات»: تتحوّل سجلات الموظفين إلى عهد جديدة مرتبطة بالمخزن وتُخصم من رصيده، ولا يضيع منها شيء.</p></div>'
-      + (mgr && LG.some(function(a){ return legLink(a.name); }) ? '<button class="btn" id="afcLgMig">⇪ ترحيل السجلات للعهد الجديدة</button>' : '')
+    return '<div class="afc-card"><div class="afc-ch"><div><h3>حصر العهد القديمة المسلّمة</h3><p>' + LG.reduce(function(a, x){ return a + x.n; }, 0) + ' قطعة عند الموظفين من العهد القديمة، مجمّعة بالاسم. اربط كل اسم بصنف ثم «ترحيل السجلات»: تتحوّل سجلات الموظفين إلى عهد جديدة مرتبطة بالمخزن وتُخصم من رصيده، ولا يضيع منها شيء.</p></div>'
+      + (mgr && LG.some(function(a){ return legLink(a.name); }) ? '<button class="btn" id="afcLgMig">ترحيل السجلات للعهد الجديدة</button>' : '')
       + '<span class="afc-tag ' + (un ? 'afc-warn' : 'afc-ok') + '">' + (un ? un + ' اسم لم يُرحَّل' : 'رُحّل الكل') + '</span></div><div class="afc-tw" style="max-height:420px"><table class="afc-tbl"><thead><tr><th>الاسم في العهد القديمة</th><th>في السجلات</th><th>المخازن</th><th>القيمة</th><th>الصنف في المخزن</th><th>العدد المعتمد</th><th></th></tr></thead><tbody>'
       + LG.map(function(a, i){ var k = legLink(a.name);
           return '<tr><td><b>' + E(a.name) + '</b></td><td class="afc-num">' + a.n + '</td><td class="afc-sm">' + Object.keys(a.w).map(function(w){ return E(A.whName(w)) + ' ' + a.w[w]; }).join(' · ') + '</td><td class="afc-num">' + F(a.v) + '</td>'
@@ -11365,7 +11365,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
     var I = A.invList().filter(function(i){ return i.status !== 'معتمدة'; }), C = [];
     emps().forEach(function(e){ (e && e.custody_archive || []).forEach(function(c){ C.push({ e: e, c: c }); }); });
     if (!I.length && !C.length) return '';
-    return '<div class="afc-card"><div class="afc-ch"><div><h3>🗄️ أرشيف المحذوفات</h3><p>المحذوف يخرج من سجل العمل ويبقى هنا كاملاً.</p></div></div><div class="afc-tw" style="max-height:300px"><table class="afc-tbl"><thead><tr><th>السجل</th><th>التاريخ</th><th>القيمة</th><th>حذفه</th><th>السبب</th></tr></thead><tbody>'
+    return '<div class="afc-card"><div class="afc-ch"><div><h3>أرشيف المحذوفات</h3><p>المحذوف يخرج من سجل العمل ويبقى هنا كاملاً.</p></div></div><div class="afc-tw" style="max-height:300px"><table class="afc-tbl"><thead><tr><th>السجل</th><th>التاريخ</th><th>القيمة</th><th>حذفه</th><th>السبب</th></tr></thead><tbody>'
       + I.map(function(i){ return '<tr><td>🧾 فاتورة <b>' + E(i.no) + '</b> — ' + E(i.supplier) + ' <span class="afc-tag afc-mute">' + E(i.status) + '</span></td><td class="afc-num">' + E(i.date) + '</td><td class="afc-num">' + F(invTotal(i)) + '</td><td class="afc-sm">' + E(i.deleted_by || i.reversed_by || '') + '<div class="afc-muted afc-num">' + E(String(i.deleted_at || i.reversed_at || '').slice(0, 10)) + '</div></td><td class="afc-sm">' + E(i.delete_reason || '') + '</td></tr>'; }).join('')
       + C.map(function(x){ return '<tr><td>📦 عهدة قديمة <b>' + E(x.c.item) + '</b> — ' + E(empName(x.e)) + '</td><td class="afc-num">' + E(x.c.date_out || '') + '</td><td class="afc-num">' + F(x.c.value) + '</td><td class="afc-sm">' + E(x.c.deleted_by || '') + '<div class="afc-muted afc-num">' + E(String(x.c.deleted_at || '').slice(0, 10)) + '</div></td><td class="afc-sm">' + E(x.c.delete_reason || '') + '</td></tr>'; }).join('')
       + '</tbody></table></div></div>';
@@ -11376,17 +11376,17 @@ body.wx-card-open #wx4Pill{ display:none !important; }
     var F2 = { all: function(){ return true; }, stock: function(m){ return m.type === 'in' || m.type === 'rev' || m.type === 'wx' || m.type === 'open'; }, cust: function(m){ return m.type === 'out' || m.type === 'ret' || m.type === 'lost'; }, edit: function(m){ return m.type === 'adj' || m.type === 'xfer' || m.type === 'cancel' || m.type === 'unret'; } };
     var ms = A.mvList().slice().reverse().filter(function(m){ return (!W || m.wh === W || m.to_wh === W) && F2[S.mvf](m) && qm(m.item_name, m.emp_name, m.iq, m.to_name, m.ref, m.reason, m.plate); }).slice(0, 200);
     var orph = Object.keys(orphan).length;
-    return '<div class="afc-card"><div class="afc-ch"><div><h3>🔁 سجل الحركات</h3><p>كل تغيير له سطر ومصدره. تعديل وحذف التسليم والاستلام من زر السطر، ويبقى أثره هنا.' + (orph ? ' <span class="afc-tag afc-warn">' + orph + ' إقامة ليست في وثيق</span>' : '') + '</p></div>'
+    return '<div class="afc-card"><div class="afc-ch"><div><h3>سجل الحركات</h3><p>كل تغيير له سطر ومصدره. تعديل وحذف التسليم والاستلام من زر السطر، ويبقى أثره هنا.' + (orph ? ' <span class="afc-tag afc-warn">' + orph + ' إقامة ليست في وثيق</span>' : '') + '</p></div>'
       + '<div class="afc-seg">' + [['all', 'الكل'], ['stock', 'المخزن'], ['cust', 'تسليم واستلام'], ['edit', 'تعديلات']].map(function(x){ return '<button data-afcmvf="' + x[0] + '" class="' + (S.mvf === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div></div>'
       + '<div class="afc-tw" style="max-height:420px"><table class="afc-tbl"><thead><tr><th>التاريخ</th><th>الحركة</th><th>الصنف</th><th>الكمية</th><th>الحالة</th><th>الموظف / المرجع</th><th>المخزن</th><th>صور</th><th>المصدر</th><th></th></tr></thead><tbody>'
       + (ms.map(function(m){ var L = MVL[m.type] || [m.type, 'afc-mute'];
           return '<tr><td class="afc-num">' + E(m.date) + '</td><td><span class="afc-tag ' + L[1] + '">' + L[0] + '</span></td><td>' + E(m.item_name) + '</td><td class="afc-num">' + (m.type === 'rev' ? '−' : '') + m.qty + '</td>'
             + '<td>' + (m.type === 'lost' ? '<span class="afc-tag afc-bad">مفقود</span>' : m.type === 'xfer' ? '—' : condTag(m.cond)) + '</td>'
             + '<td>' + (m.type === 'wx' ? 'من ' + E(A.whName(m.wh)) + ' ← إلى ' + E(A.whName(m.to_wh)) : m.type === 'xfer' ? E(m.emp_name || m.iq) + ' ← ' + E(m.to_name || m.to) : m.iq ? E(m.emp_name || m.iq) + (orphan[nid(m.iq)] ? ' <span class="afc-tag afc-warn">ليس في وثيق</span>' : '') : '') + '<div class="afc-sm afc-muted">' + E(m.ref || '') + (m.reason ? ' · السبب: ' + E(m.reason) : '') + (m.deduct ? ' · خصم ' + F(m.deduct) : '') + '</div></td>'
-            + '<td>' + E(A.whName(m.wh)) + '</td><td>' + ((m.photos || []).length ? '<button class="afc-mini" data-afcpho="' + E(m.id) + '">📷 ' + m.photos.length + '</button>' : '—') + '</td>'
+            + '<td>' + E(A.whName(m.wh)) + '</td><td>' + ((m.photos || []).length ? '<button class="afc-mini" data-afcpho="' + E(m.id) + '">' + m.photos.length + '</button>' : '—') + '</td>'
             + '<td><span class="afc-tag ' + (m.src === 'الأسطول' ? 'afc-gold' : 'afc-info') + '">' + E(m.src || '') + '</span><div class="afc-sm afc-muted">' + E(m.by || '') + '</div></td>'
-            + '<td style="white-space:nowrap">' + (pendFor(m.id) ? '<span class="afc-tag afc-warn">طلب معلّق</span>' : (m.type === 'out' && mvCancellable(m) ? ((isMgr() || m.kind === 'use') ? '<button class="afc-mini" data-afcmve="' + E(m.id) + '" title="' + (m.kind === 'use' ? 'تعديل الكمية' : 'تصحيح الحالة أو نقل') + '">✏️</button> ' : '') + '<button class="afc-mini bad" data-afcmvd="' + E(m.id) + '" title="' + (isMgr() ? 'حذف التسليم' : 'طلب حذف التسليم') + '">🗑️</button>'
-              : ((m.type === 'ret' || m.type === 'lost') && retUndoable(m)) ? '<button class="afc-mini" data-afcrte="' + E(m.id) + '" title="تعديل الاستلام">✏️</button> <button class="afc-mini bad" data-afcrtd="' + E(m.id) + '" title="' + (isMgr() ? 'حذف الاستلام' : 'طلب حذف الاستلام') + '">🗑️</button>' : '')) + '</td></tr>'; }).join('')
+            + '<td style="white-space:nowrap">' + (pendFor(m.id) ? '<span class="afc-tag afc-warn">طلب معلّق</span>' : (m.type === 'out' && mvCancellable(m) ? ((isMgr() || m.kind === 'use') ? '<button class="afc-mini" data-afcmve="' + E(m.id) + '" title="' + (m.kind === 'use' ? 'تعديل الكمية' : 'تصحيح الحالة أو نقل') + '">️</button> ' : '') + '<button class="afc-mini bad" data-afcmvd="' + E(m.id) + '" title="' + (isMgr() ? 'حذف التسليم' : 'طلب حذف التسليم') + '">️</button>'
+              : ((m.type === 'ret' || m.type === 'lost') && retUndoable(m)) ? '<button class="afc-mini" data-afcrte="' + E(m.id) + '" title="تعديل الاستلام">️</button> <button class="afc-mini bad" data-afcrtd="' + E(m.id) + '" title="' + (isMgr() ? 'حذف الاستلام' : 'طلب حذف الاستلام') + '">️</button>' : '')) + '</td></tr>'; }).join('')
          || '<tr><td colspan="10" class="afc-empty">لا حركات</td></tr>') + '</tbody></table></div></div>';
   }
 
@@ -11492,7 +11492,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
       + '<div class="wf-field"><label>حد التنبيه</label><input id="afcIM" type="number" min="0" value="' + E(it.min) + '"></div>'
       + '<div class="wf-field"><label>يُقترح تلقائياً مع تسليم</label><select id="afcIT">' + [['', '— لا —'], ['bike', 'الدباب'], ['car', 'السيارة'], ['both', 'الدباب والسيارة']].map(function(x){ return '<option value="' + x[0] + '"' + ((it.kit || '') === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></div>'
       + (id ? '<div class="wf-field full"><label><input type="checkbox" id="afcIA"' + (it.archived ? ' checked' : '') + '> إيقاف الصنف (لا يظهر في التسليم — يبقى في السجل)</label></div>' : '') + '</div>',
-      '<button class="btn ghost" id="afcIX">إلغاء</button><button class="btn" id="afcIS">💾 حفظ</button>');
+      '<button class="btn ghost" id="afcIX">إلغاء</button><button class="btn" id="afcIS">حفظ</button>');
     m.querySelector('#afcIX').onclick = closeM;
     m.querySelector('#afcIS').onclick = function(){
       var n = m.querySelector('#afcIN').value.trim(), p = Number(m.querySelector('#afcIP').value);
@@ -11536,7 +11536,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
           + '<td><select class="afc-in" data-il="' + i + ':wh">' + whs.map(function(w){ return '<option value="' + w + '"' + (l.wh === w ? ' selected' : '') + '>' + E(A.whName(w)) + '</option>'; }).join('') + '</select></td>'
           + '<td><input class="afc-in" style="width:76px" type="number" min="1" value="' + E(l.qty) + '" data-il="' + i + ':qty"></td><td><input class="afc-in" style="width:95px" type="number" min="0" step="0.01" value="' + E(l.price) + '" data-il="' + i + ':price"></td>'
           + '<td>' + (I.lines.length > 1 ? '<button class="afc-mini" data-ild="' + i + '">✕</button>' : '') + '</td></tr>'; }).join('')
-        + '</tbody></table><button class="afc-mini" id="afcVA" style="margin-top:8px">➕ بند</button>'
+        + '</tbody></table><button class="afc-mini" id="afcVA" style="margin-top:8px">بند</button>'
         + '<div class="afc-kv" style="margin-top:12px"><label><input type="checkbox" data-iv="vat"' + (I.vat ? ' checked' : '') + '> ضريبة القيمة المضافة 15%</label><span><b>الإجمالي</b> <b class="afc-num" id="afcVT"></b></span></div>'
         + (old ? '<div class="wf-field full" style="margin-top:8px"><label>سبب التعديل (إلزامي)</label><input data-iv="why" value="' + E(I.why) + '"></div>'
                : '<div class="afc-kv"><span>المرفق</span><label class="afc-upl">📎 <span id="afcVFn">' + (I.file ? E(I.file.name) : 'إرفاق الفاتورة') + '</span><input type="file" id="afcVF" accept=".pdf,image/*"></label></div>');
@@ -11678,8 +11678,8 @@ body.wx-card-open #wx4Pill{ display:none !important; }
     if (waiting(a)) {
       h += '<span class="chip warn">معلّقة — لم تُصرف · لا تُخصم</span>';
       if (canPay() && a.status === 'approved') h += a.sa_id
-        ? '<button class="wx5-mini ok" onclick="wxAdvPay(\'' + E(a.sa_id) + '\',\'pay\')">💵 تم الصرف</button><button class="wx5-mini bad" onclick="wxAdvPay(\'' + E(a.sa_id) + '\',\'void\')">إلغاء</button>'
-        : '<button class="wx5-mini ok" onclick="wxAdvPaidLocal(' + idx + ',' + ai + ')">💵 تم الصرف</button>';
+        ? '<button class="wx5-mini ok" onclick="wxAdvPay(\'' + E(a.sa_id) + '\',\'pay\')">تم الصرف</button><button class="wx5-mini bad" onclick="wxAdvPay(\'' + E(a.sa_id) + '\',\'void\')">إلغاء</button>'
+        : '<button class="wx5-mini ok" onclick="wxAdvPaidLocal(' + idx + ',' + ai + ')">تم الصرف</button>';
     } else if (window.wxAdvDue(a)) {
       h += '<span class="chip sand">تُخصم من أول راتب يُعمّد' + (a.paid_on ? ' · صُرفت ' + E(a.paid_on) : '') + '</span>';
     }
@@ -11794,7 +11794,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
       + L.map(function(x){ var a = x.a, e = x.e, act = '';
           if (canPay()) {
             if (kind === 'wait') act = a.status !== 'approved' ? '<span style="color:var(--muted)">بانتظار التعميد</span>' : a.sa_id ? btn(a.sa_id, 'pay', 'ok', '💵 تم الصرف') + btn(a.sa_id, 'void', 'bad', 'إلغاء')
-              : '<button class="wx5-mini ok" onclick="wxAdvPaidLocal(' + (state.employees || []).indexOf(e) + ',' + advs(e).indexOf(a) + ')">💵 تم الصرف</button>';
+              : '<button class="wx5-mini ok" onclick="wxAdvPaidLocal(' + (state.employees || []).indexOf(e) + ',' + advs(e).indexOf(a) + ')">تم الصرف</button>';
             else if (kind === 'paid') act = (a.sa_id && a.paid_srv) ? btn(a.sa_id, 'reopen', '', '↩ تراجع عن الصرف') : '';
             else act = btn(a.sa_id, 'reopen', '', '↩ إرجاعها معلّقة');
           }
@@ -12394,6 +12394,6 @@ body.wx-card-open #wx4Pill{ display:none !important; }
   patch(); setInterval(patch, 3000);
 })();
 </script>
-<script src="motion.js?v=20261231180000" defer></script>
+<script src="motion.js?v=20261231183000" defer></script>
 </body>
 </html>

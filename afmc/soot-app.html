@@ -433,7 +433,7 @@ function viewHome(){
       <div class="kpi"><div class="n">3</div><div class="l">إجمالي شكاواي</div></div>
     </div>
     <div class="card" style="background:linear-gradient(135deg,#edf7f1,#fff)">
-      <h3>👋 هلا أحمد</h3>
+      <h3>هلا أحمد</h3>
       <div style="font-size:12.5px;color:var(--muted);line-height:1.7">
         عندك شكوى نشطة الحين يتابعها <b style="color:var(--afmco)">المشرف والأسطول</b>.
         تقدر ترفع شكوى جديدة من الزر الذهبي تحت.</div>
@@ -490,7 +490,7 @@ function viewDetail(){
   </div>
 
   <div class="card">
-    <h3>🔀 مسار الشكوى</h3>
+    <h3>مسار الشكوى</h3>
     <div class="route">
       ${d.route.map(r=>`<div class="rnode ${r.s}">
         <div class="ico">${r.ico}</div>
@@ -500,14 +500,14 @@ function viewDetail(){
   </div>
 
   <div class="card">
-    <h3>👁 المتابعون <span style="font-weight:600;color:var(--muted);font-size:11px">(${d.watch.length})</span></h3>
+    <h3>المتابعون <span style="font-weight:600;color:var(--muted);font-size:11px">(${d.watch.length})</span></h3>
     <div class="watchers">
       ${d.watch.map(w=>`<span class="watcher"><span class="av" style="background:${AV[w[1]]}">${w[0]}</span>${w[2]}</span>`).join('')}
     </div>
   </div>
 
   <div class="card">
-    <h3>💬 المحادثة</h3>
+    <h3>المحادثة</h3>
     <div id="thread">
       ${d.thread.map(mg=>`<div class="msg ${mg.me?'me':''}">
         <div class="av" style="background:${AV[mg.av]}">${mg.who[0]}</div>
@@ -551,8 +551,8 @@ function viewNew(){
     <div class="fgroup">
       <label>مرفقات</label>
       <div style="display:flex;gap:9px">
-        <button class="fctrl" style="flex:1;cursor:pointer;font-weight:800">📷 صورة</button>
-        <button class="fctrl" style="flex:1;cursor:pointer;font-weight:800">📍 موقعي</button>
+        <button class="fctrl" style="flex:1;cursor:pointer;font-weight:800">صورة</button>
+        <button class="fctrl" style="flex:1;cursor:pointer;font-weight:800">موقعي</button>
       </div>
     </div>
     <button class="btn" data-act="submit">إرسال الشكوى ➤</button>
@@ -738,6 +738,6 @@ render();
 })();
 </script>
 
-<script src="motion.js?v=20261231180000" defer></script>
+<script src="motion.js?v=20261231183000" defer></script>
 </body>
 </html>

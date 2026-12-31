@@ -108,7 +108,7 @@ body{font-family:-apple-system,"Segoe UI",system-ui,"Noto Kufi Arabic","Tajawal"
       <p>كل شكوى تُسجَّل في مكانها: مربوطة بمشروعها وموظفها والقسم المختص — ويتابعها كل الأطراف، وتُصعَّد للإدارة إن لم تُحَل.</p>
     </div>
     <div class="acts">
-      <button class="btn gold" onclick="window.open('soot-app.html','_blank')">📱 تطبيق الموظف (جوال)</button>
+      <button class="btn gold" onclick="window.open('soot-app.html','_blank')">تطبيق الموظف (جوال)</button>
       <button class="btn pri">＋ شكوى جديدة</button>
     </div>
   </div>
@@ -238,14 +238,14 @@ function renderPanel(){
           ${d.plate?`<span class="chip">🚗 ${d.plate}</span>`:''}
         </div>
       </div>
-      <div class="sect"><h4>🔀 مسار الشكوى</h4>
+      <div class="sect"><h4>مسار الشكوى</h4>
         <div class="route">${d.route.map(r=>`<div class="rnode ${r.s}"><div class="ic">${r.ic}</div>
           <div class="tx"><div class="t">${r.t}</div><div class="d">${r.d}</div>${r.tm?`<div class="tm">🕐 ${r.tm}</div>`:''}</div></div>`).join('')}</div>
       </div>
-      <div class="sect"><h4>👁 المتابعون (${d.watch.length})</h4>
+      <div class="sect"><h4>المتابعون (${d.watch.length})</h4>
         <div class="wr">${d.watch.map(w=>`<span class="w"><span class="a" style="background:${AV[w[1]]}">${w[0]}</span>${w[2]}</span>`).join('')}</div>
       </div>
-      <div class="sect"><h4>💬 المحادثة</h4>
+      <div class="sect"><h4>المحادثة</h4>
         ${d.thread.map(m=>`<div class="msg"><div class="a" style="background:${AV[m.av]}">${m.who[0]}</div>
           <div class="bu"><div class="who">${m.who}<span>${m.tm}</span></div><div class="tx">${m.t}</div></div></div>`).join('')}
       </div>
@@ -271,6 +271,6 @@ $('fDept').onchange=e=>{fDept=e.target.value;renderList();};
 $('fSt').onchange=e=>{fSt=e.target.value;renderList();};
 render();
 </script>
-<script src="motion.js?v=20261231180000" defer></script>
+<script src="motion.js?v=20261231183000" defer></script>
 </body>
 </html>

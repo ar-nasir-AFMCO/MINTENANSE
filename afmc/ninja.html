@@ -531,16 +531,16 @@
   </div>
   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
     <button class="dark-toggle" onclick="toggleDark()" id="theme-btn" title="Dark Mode">🌙</button>
-    <button class="btn btn-ghost" onclick="downloadHTML()" title="تحميل الصفحة كـ HTML">💾 تحميل HTML</button>
-    <button class="btn btn-ghost" onclick="openGoals()">🎯 الأهداف</button>
-    <button class="btn btn-ghost" onclick="exportExcel()">📥 تصدير Excel</button>
-    <button class="btn btn-ghost" onclick="exportRedFlags()">🚩 تصدير Red Flags</button>
+    <button class="btn btn-ghost" onclick="downloadHTML()" title="تحميل الصفحة كـ HTML">تحميل HTML</button>
+    <button class="btn btn-ghost" onclick="openGoals()">الأهداف</button>
+    <button class="btn btn-ghost" onclick="exportExcel()">تصدير Excel</button>
+    <button class="btn btn-ghost" onclick="exportRedFlags()">تصدير Red Flags</button>
     <button class="btn btn-ghost" onclick="exportHoursOrders()">⏱️ تصدير الساعات</button>
     <button class="btn wa-btn btn" onclick="openWAPanel()" style="position:relative;">
       <span>💬 واتساب</span>
       <span class="wa-status-dot" id="wa-dot" style="background:#fff;opacity:.4;"></span>
     </button>
-    <button class="btn btn-ghost" onclick="clearHistory()" style="color:var(--red);">🗑️ تصفير</button>
+    <button class="btn btn-ghost" onclick="clearHistory()" style="color:var(--red);">تصفير</button>
     <label class="btn btn-primary">⬆️ رفع ملف SLA<input type="file" id="fileInput" style="display:none;" accept=".xlsx,.xls" multiple></label>
   </div>
 </header>
@@ -566,7 +566,7 @@
   <label style="display:flex;align-items:center;gap:6px;">من <input type="date" id="pd-from" style="font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);"></label>
   <label style="display:flex;align-items:center;gap:6px;">إلى <input type="date" id="pd-to" style="font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);"></label>
   <button class="btn btn-ghost" onclick="periodSet(document.getElementById('pd-from').value,document.getElementById('pd-to').value)">عرض</button>
-  <button class="btn btn-ghost" id="pd-reset" onclick="periodMonth()" style="display:none;">↩ الشهر الحالي</button>
+  <button class="btn btn-ghost" id="pd-reset" onclick="periodMonth()" style="display:none;">الشهر الحالي</button>
 </div>
 
 <!-- Alert Bar -->
@@ -610,10 +610,10 @@
 <!-- View Tabs -->
 <div style="display:flex;gap:1rem;margin-bottom:1.25rem;align-items:center;flex-wrap:wrap;">
   <div class="tabs-row">
-    <div class="nav-tab active" onclick="switchView('metrics')" id="tab-metrics">📊 المؤشرات</div>
-    <div class="nav-tab" onclick="switchView('leaderboard')" id="tab-leaderboard">🏆 Leaderboard</div>
-    <div class="nav-tab" onclick="switchView('predict')" id="tab-predict">🔮 Predictive</div>
-    <div class="nav-tab" onclick="switchView('audit')" id="tab-audit">🚩 Red Flags</div>
+    <div class="nav-tab active" onclick="switchView('metrics')" id="tab-metrics">المؤشرات</div>
+    <div class="nav-tab" onclick="switchView('leaderboard')" id="tab-leaderboard">Leaderboard</div>
+    <div class="nav-tab" onclick="switchView('predict')" id="tab-predict">Predictive</div>
+    <div class="nav-tab" onclick="switchView('audit')" id="tab-audit">Red Flags</div>
   </div>
 </div>
 
@@ -741,11 +741,11 @@
 <div id="view-leaderboard" style="display:none;">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
     <div class="card" style="padding:1.5rem;">
-      <div class="section-title">🏆 أعلى 10 كباتن — WPI</div>
+      <div class="section-title">أعلى 10 كباتن — WPI</div>
       <div id="lb-top"></div>
     </div>
     <div class="card" style="padding:1.5rem;">
-      <div class="section-title">⚠️ أدنى 10 كباتن — WPI</div>
+      <div class="section-title">أدنى 10 كباتن — WPI</div>
       <div id="lb-bottom"></div>
     </div>
   </div>
@@ -754,7 +754,7 @@
 <!-- View: Predictive -->
 <div id="view-predict" style="display:none;">
   <div class="card" style="padding:1.5rem;margin-bottom:1rem;">
-    <div class="section-title">🔮 التحليل التنبؤي — بناءً على تاريخ الأداء</div>
+    <div class="section-title">التحليل التنبؤي — بناءً على تاريخ الأداء</div>
     <p style="font-size:12px;color:var(--text2);margin-bottom:1rem;">يحلل النظام الـ trend لكل كابتن ويتوقع من سيصل للـ red flag في الدورة القادمة</p>
     <div id="predict-list"></div>
   </div>
@@ -811,7 +811,7 @@
 <div id="goals-overlay" onclick="this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);z-index:200;align-items:center;justify-content:center;padding:1rem;">
   <div class="modal-box" style="max-width:540px;" onclick="event.stopPropagation()">
     <div class="modal-header">
-      <div><div style="font-size:11px;color:var(--text3);font-weight:600;margin-bottom:4px;">تخصيص الأهداف</div><h2 style="font-size:18px;font-weight:700;">🎯 Goal Setting</h2></div>
+      <div><div style="font-size:11px;color:var(--text3);font-weight:600;margin-bottom:4px;">تخصيص الأهداف</div><h2 style="font-size:18px;font-weight:700;">Goal Setting</h2></div>
       <button onclick="document.getElementById('goals-overlay').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--text2);">&times;</button>
     </div>
     <div class="modal-body">
@@ -837,7 +837,7 @@
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
-        <button class="btn btn-ghost" onclick="exportCaptainHistory()" style="padding:6px 12px;font-size:12px;">📥 تصدير</button>
+        <button class="btn btn-ghost" onclick="exportCaptainHistory()" style="padding:6px 12px;font-size:12px;">تصدير</button>
         <button onclick="document.getElementById('captain-overlay').style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer;color:var(--text2);line-height:1;padding:0 4px;">&times;</button>
       </div>
     </div>
@@ -1384,9 +1384,9 @@ function updatePredictive(){
   const wa=preds.filter(p=>p.risk==='warning');
   const go=preds.filter(p=>p.risk==='good');
   let html='';
-  if(cr.length){html+=`<div class="section-title" style="color:var(--red);">🔴 Critical — تدخل فوري (${cr.length})</div>`;cr.forEach(p=>html+=renderPredictRow(p,'critical'));}
-  if(wa.length){html+=`<div class="section-title" style="color:var(--amber);margin-top:1.5rem;">🟡 Warning — مراقبة (${wa.length})</div>`;wa.forEach(p=>html+=renderPredictRow(p,'warning'));}
-  if(go.length){html+=`<div class="section-title" style="color:var(--green);margin-top:1.5rem;">🟢 On Track (${go.length})</div><div style="font-size:12px;color:var(--text3);padding:8px 0;">${go.map(p=>p.c.name||p.c.id).join('، ')}</div>`;}
+  if(cr.length){html+=`<div class="section-title" style="color:var(--red);">Critical — تدخل فوري (${cr.length})</div>`;cr.forEach(p=>html+=renderPredictRow(p,'critical'));}
+  if(wa.length){html+=`<div class="section-title" style="color:var(--amber);margin-top:1.5rem;">Warning — مراقبة (${wa.length})</div>`;wa.forEach(p=>html+=renderPredictRow(p,'warning'));}
+  if(go.length){html+=`<div class="section-title" style="color:var(--green);margin-top:1.5rem;">On Track (${go.length})</div><div style="font-size:12px;color:var(--text3);padding:8px 0;">${go.map(p=>p.c.name||p.c.id).join('، ')}</div>`;}
   el.innerHTML=html;
 }
 function renderPredictRow(p,lv){
@@ -1910,9 +1910,9 @@ function exportCaptainHistory(){
 
     <!-- body tabs -->
     <div style="display:flex;gap:0;border-bottom:1px solid var(--border);">
-      <button class="wa-tab-btn active" id="watab-config" onclick="switchWATab('config')" style="flex:1;padding:10px;font-size:12px;font-weight:600;border:none;cursor:pointer;background:var(--accent-soft);color:var(--accent);border-bottom:2px solid var(--accent);">⚙️ الإعداد</button>
-      <button class="wa-tab-btn" id="watab-send" onclick="switchWATab('send')" style="flex:1;padding:10px;font-size:12px;font-weight:600;border:none;cursor:pointer;background:var(--surface);color:var(--text2);border-bottom:2px solid transparent;">📤 إرسال</button>
-      <button class="wa-tab-btn" id="watab-log" onclick="switchWATab('log')" style="flex:1;padding:10px;font-size:12px;font-weight:600;border:none;cursor:pointer;background:var(--surface);color:var(--text2);border-bottom:2px solid transparent;">📋 السجل</button>
+      <button class="wa-tab-btn active" id="watab-config" onclick="switchWATab('config')" style="flex:1;padding:10px;font-size:12px;font-weight:600;border:none;cursor:pointer;background:var(--accent-soft);color:var(--accent);border-bottom:2px solid var(--accent);">الإعداد</button>
+      <button class="wa-tab-btn" id="watab-send" onclick="switchWATab('send')" style="flex:1;padding:10px;font-size:12px;font-weight:600;border:none;cursor:pointer;background:var(--surface);color:var(--text2);border-bottom:2px solid transparent;">إرسال</button>
+      <button class="wa-tab-btn" id="watab-log" onclick="switchWATab('log')" style="flex:1;padding:10px;font-size:12px;font-weight:600;border:none;cursor:pointer;background:var(--surface);color:var(--text2);border-bottom:2px solid transparent;">السجل</button>
     </div>
 
     <!-- ── TAB: Config ── -->
@@ -1985,8 +1985,8 @@ function exportCaptainHistory(){
               <div style="font-size:11px;color:var(--text3);margin-top:2px;">WPI + متوسط الطلبات + الكباتن النشطين + أبرز المخالفات</div>
             </div>
             <div style="display:flex;gap:6px;flex-shrink:0;">
-              <button onclick="copyMsg('daily')" class="btn btn-ghost" style="padding:7px 10px;font-size:12px;" title="نسخ الرسالة">📋 نسخ</button>
-              <button onclick="sendWAMessage('daily')" class="btn wa-btn" style="padding:7px 14px;font-size:12px;">💬 فتح واتساب</button>
+              <button onclick="copyMsg('daily')" class="btn btn-ghost" style="padding:7px 10px;font-size:12px;" title="نسخ الرسالة">نسخ</button>
+              <button onclick="sendWAMessage('daily')" class="btn wa-btn" style="padding:7px 14px;font-size:12px;">فتح واتساب</button>
             </div>
           </div>
           <div id="wa-preview-daily" style="background:var(--surface2);border-radius:8px;padding:10px;font-size:11px;line-height:1.7;color:var(--text2);white-space:pre-wrap;font-family:'JetBrains Mono',monospace;max-height:120px;overflow-y:auto;direction:rtl;">ارفع ملف SLA لمعاينة الرسالة</div>
@@ -2000,8 +2000,8 @@ function exportCaptainHistory(){
               <div style="font-size:11px;color:var(--text3);margin-top:2px;">المتأخرين + ساعات حرجة + إنتاجية ضعيفة بالأسماء</div>
             </div>
             <div style="display:flex;gap:6px;flex-shrink:0;">
-              <button onclick="copyMsg('redflags')" class="btn btn-ghost" style="padding:7px 10px;font-size:12px;" title="نسخ الرسالة">📋 نسخ</button>
-              <button onclick="sendWAMessage('redflags')" class="btn wa-btn" style="padding:7px 14px;font-size:12px;">💬 فتح واتساب</button>
+              <button onclick="copyMsg('redflags')" class="btn btn-ghost" style="padding:7px 10px;font-size:12px;" title="نسخ الرسالة">نسخ</button>
+              <button onclick="sendWAMessage('redflags')" class="btn wa-btn" style="padding:7px 14px;font-size:12px;">فتح واتساب</button>
             </div>
           </div>
           <div id="wa-preview-redflags" style="background:var(--surface2);border-radius:8px;padding:10px;font-size:11px;line-height:1.7;color:var(--text2);white-space:pre-wrap;font-family:'JetBrains Mono',monospace;max-height:120px;overflow-y:auto;direction:rtl;">ارفع ملف SLA لمعاينة الرسالة</div>
@@ -2015,8 +2015,8 @@ function exportCaptainHistory(){
               <div style="font-size:11px;color:var(--text3);margin-top:2px;">إشعار سريع بأبرز الأرقام فقط</div>
             </div>
             <div style="display:flex;gap:6px;flex-shrink:0;">
-              <button onclick="copyMsg('upload')" class="btn btn-ghost" style="padding:7px 10px;font-size:12px;" title="نسخ الرسالة">📋 نسخ</button>
-              <button onclick="sendWAMessage('upload')" class="btn wa-btn" style="padding:7px 14px;font-size:12px;">💬 فتح واتساب</button>
+              <button onclick="copyMsg('upload')" class="btn btn-ghost" style="padding:7px 10px;font-size:12px;" title="نسخ الرسالة">نسخ</button>
+              <button onclick="sendWAMessage('upload')" class="btn wa-btn" style="padding:7px 14px;font-size:12px;">فتح واتساب</button>
             </div>
           </div>
           <div id="wa-preview-upload" style="background:var(--surface2);border-radius:8px;padding:10px;font-size:11px;line-height:1.7;color:var(--text2);white-space:pre-wrap;font-family:'JetBrains Mono',monospace;max-height:80px;overflow-y:auto;direction:rtl;">ارفع ملف SLA لمعاينة الرسالة</div>
@@ -2710,6 +2710,6 @@ function downloadHTML(){
 })();
 
 </script>
-<script src="motion.js?v=20261231180000" defer></script>
+<script src="motion.js?v=20261231183000" defer></script>
 </body>
 </html>

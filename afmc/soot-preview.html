@@ -11,7 +11,7 @@
 .note b{color:#0b7a4b}</style>
 </head>
 <body>
-<div class="hero"><h1>📣 معاينة: بلاغات صوت في وثيق</h1><p>هذه صفحة معاينة منفصلة لا تمسّ وثيق. تقرأ نفس جلسة دخولك (نفس النطاق) وتعرض التلفيات/الحوادث/السلف الموثّقة من تطبيق صوت.</p></div>
+<div class="hero"><h1>معاينة: بلاغات صوت في وثيق</h1><p>هذه صفحة معاينة منفصلة لا تمسّ وثيق. تقرأ نفس جلسة دخولك (نفس النطاق) وتعرض التلفيات/الحوادث/السلف الموثّقة من تطبيق صوت.</p></div>
 <div class="note">• تظهر الزرّ العائم <b>«📣 بلاغات صوت»</b> أسفل الشاشة — اضغطه لعرض القائمة.<br>• إن كانت فارغة فالبيانات لم تُرفع بعد؛ ارفع بلاغ <b>تلفيات/حوادث/سلفة</b> من تطبيق الموظف وسيظهر هنا فورًا.<br>• بعد موافقتك أدمج نفس الزرّ داخل صفحة وثيق الحقيقية.</div>
 <script id="soot-watheeq-layer">
 /* ═══ طبقة «بلاغات صوت» — غير مدمّرة: تُحقن قبل </body> ولا تلمس أي كود أصلي.
@@ -56,7 +56,7 @@
     var ov=document.createElement('div'); ov.id='svOv';
     ov.innerHTML=''
       +'<div id="svCard">'
-      +'  <div id="svHead"><div><h3>📣 بلاغات صوت الموثّقة</h3><p>التلفيات والحوادث والسلف الواردة من تطبيق صوت</p></div><button id="svClose">✕</button></div>'
+      +'  <div id="svHead"><div><h3>بلاغات صوت الموثّقة</h3><p>التلفيات والحوادث والسلف الواردة من تطبيق صوت</p></div><button id="svClose">✕</button></div>'
       +'  <div id="svKpis"></div>'
       +'  <div id="svTools"><input id="svSearch" placeholder="ابحث… (الرقم/الموظف/المشروع/اللوحة)"><select id="svType"><option value="">كل الأنواع</option><option value="soot_damage">تلفيات</option><option value="soot_accident">حوادث</option><option value="soot_advance">سلف</option><option value="soot_other">أخرى</option></select></div>'
       +'  <div id="svBody"><div class="svmsg">اضغط لتحميل البلاغات…</div></div>'
@@ -95,7 +95,7 @@
       var h='<table class="svtbl"><thead><tr><th>النوع</th><th>الرقم</th><th>الموظف</th><th>المشروع</th><th>اللوحة</th><th>المبلغ</th><th>الوصف</th><th>المرفقات</th><th>التاريخ</th></tr></thead><tbody>';
       rows.forEach(function(d){
         var ph=Array.isArray(d.photos)?d.photos:[];
-        var pcell=ph.length?('<a class="svimg" href="'+esc(ph[0])+'" target="_blank" rel="noopener">📷 '+ph.length+'</a>'):'—';
+        var pcell=ph.length?('<a class="svimg" href="'+esc(ph[0])+'" target="_blank" rel="noopener">'+ph.length+'</a>'):'—';
         h+='<tr>'
           +'<td><span class="svpill">'+ICON[d.__coll]+' '+esc(TYPE[d.__coll]||'—')+'</span></td>'
           +'<td>'+esc(d.code||'—')+'</td>'

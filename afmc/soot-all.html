@@ -168,9 +168,9 @@ body{font-family:-apple-system,"Segoe UI",system-ui,"Noto Kufi Arabic","Tajawal"
       </div>
       <div class="acts">
         <span class="who" id="meName"></span>
-        <button class="btn ghost" id="logBtn">📋 السجل</button>
+        <button class="btn ghost" id="logBtn">السجل</button>
         <button class="btn gold" id="exportBtn">⬇ تصدير Excel</button>
-        <button class="btn ghost" id="refreshBtn">↻ تحديث</button>
+        <button class="btn ghost" id="refreshBtn">تحديث</button>
         <button class="btn ghost" id="logoutBtn">خروج</button>
       </div>
     </div>
@@ -367,12 +367,12 @@ body{font-family:-apple-system,"Segoe UI",system-ui,"Noto Kufi Arabic","Tajawal"
     var d=DATA.find(function(x){return x.id===sel;});
     if(!d){ $('panel').innerHTML='<div class="empty"><div class="big">🗂</div>اختر شكوى من القائمة لعرض كل بياناتها ومسارها والمحادثة.</div>'; return; }
     var p=PRIO[d.priority]||PRIO.med; var pend=pendingOf(d);
-    var photos=(d.photos&&d.photos.length)?'<div class="sect"><h4>📷 المرفقات ('+d.photos.length+')</h4><div class="ph-row">'+
+    var photos=(d.photos&&d.photos.length)?'<div class="sect"><h4>المرفقات ('+d.photos.length+')</h4><div class="ph-row">'+
       d.photos.map(function(u){return '<img src="'+esc(u)+'" data-u="'+esc(u)+'">';}).join('')+'</div></div>':'';
     var evs=DETAIL.events||[], msgs=DETAIL.msgs||[], wats=DETAIL.watchers||[];
     var EK={created:'📝',commented:'💬',routed:'🔀',escalated:'⬆',resolved:'✅',reopened:'↩'};
     var emp=DETAIL.emp||{}, vs=DETAIL.vehicles||[];
-    var empSec='<div class="sect"><h4>👤 بيانات الموظف</h4><div class="ph-row" style="gap:6px">'+
+    var empSec='<div class="sect"><h4>بيانات الموظف</h4><div class="ph-row" style="gap:6px">'+
       '<span class="chip">الاسم: '+esc(d.emp_name||'—')+'</span>'+
       '<span class="chip">🆔 '+esc(d.emp_iqama||'—')+'</span>'+
       (emp.phone?'<span class="chip">📞 '+esc(emp.phone)+'</span>':'')+
@@ -384,7 +384,7 @@ body{font-family:-apple-system,"Segoe UI",system-ui,"Noto Kufi Arabic","Tajawal"
         :'<div style="font-size:11.5px;color:var(--muted);margin-top:2px">لا توجد مركبة مُسندة له حاليًا.</div>')+
       '</div>';
     var parties=DETAIL.parties||[];
-    var partiesSec='<div class="sect"><h4>🤝 الأطراف المُشارَكة'+(parties.length?' ('+parties.length+')':'')+'</h4>'+
+    var partiesSec='<div class="sect"><h4>الأطراف المُشارَكة'+(parties.length?' ('+parties.length+')':'')+'</h4>'+
       (parties.length?'<div class="ph-row" style="gap:6px">'+parties.map(function(pt){
         var ic=pt.kind==='dept'?(DEPTICON[pt.dept_code]||'🗂'):'👤';
         return '<span class="party">'+ic+' '+esc(pt.label||pt.dept_code||pt.profile_id||'')+'</span>';
@@ -412,7 +412,7 @@ body{font-family:-apple-system,"Segoe UI",system-ui,"Noto Kufi Arabic","Tajawal"
         '</div>'+ (d.description?'<div style="margin-top:9px;font-size:12.5px;line-height:1.6">'+esc(d.description)+'</div>':'') +'</div>'+
         empSec+
         photos+
-        '<div class="sect"><h4>🔀 مسار الشكوى</h4><div class="route">'+
+        '<div class="sect"><h4>مسار الشكوى</h4><div class="route">'+
           (evs.length?evs.map(function(e){ return '<div class="rnode"><div class="ic">'+(EK[e.kind]||'•')+'</div>'+
             '<div class="tx"><div class="t">'+esc(e.note||e.kind)+'</div>'+
             '<div class="d">'+esc(e.actor_name||'')+(e.actor_kind?' · '+esc(e.actor_kind):'')+'</div>'+
@@ -420,9 +420,9 @@ body{font-family:-apple-system,"Segoe UI",system-ui,"Noto Kufi Arabic","Tajawal"
             :'<div style="color:var(--muted);font-size:12px">لا أحداث.</div>')+
         '</div></div>'+
         partiesSec+
-        (wats.length?'<div class="sect"><h4>👁 المتابعون ('+wats.length+')</h4><div class="ph-row" style="gap:6px">'+
+        (wats.length?'<div class="sect"><h4>المتابعون ('+wats.length+')</h4><div class="ph-row" style="gap:6px">'+
           wats.map(function(w){return '<span class="chip">'+esc(w.watcher_ref||w.watcher_kind||'')+'</span>';}).join('')+'</div></div>':'')+
-        '<div class="sect"><h4>💬 المحادثة</h4>'+
+        '<div class="sect"><h4>المحادثة</h4>'+
           (msgs.length?msgs.map(function(m){ var emp=m.author_kind==='employee';
             return '<div class="msg '+(emp?'emp':'me')+'"><div class="a">'+initials(m.author_name||(emp?'م':'أ'))+'</div>'+
               '<div class="bu"><div class="wn">'+esc(m.author_name||(emp?'الموظف':'المسؤول'))+'<span>'+fmt(m.created_at)+'</span></div>'+
@@ -433,8 +433,8 @@ body{font-family:-apple-system,"Segoe UI",system-ui,"Noto Kufi Arabic","Tajawal"
       '<div class="pacts">'+
         (d.status!=='done'&&!pend?'<button class="btn gold" data-act="esc">⬆ تصعيد</button><button class="btn ghost" data-act="resolve">✓ تم الحل</button>':'')+
         (d.status!=='done'&&pend?'<div class="chip" style="flex:1;justify-content:center;padding:10px">⏳ بانتظار تأكيد الموظف لإغلاق الشكوى — '+autoIn(d)+'</div>':'')+
-        (d.status==='done'?'<button class="btn ghost" data-act="reopen">↩ إعادة فتح الشكوى</button>':'')+
-        (isAdmin?'<button class="btn del" data-act="delete">🗑 حذف الشكوى</button>':'')+
+        (d.status==='done'?'<button class="btn ghost" data-act="reopen">إعادة فتح الشكوى</button>':'')+
+        (isAdmin?'<button class="btn del" data-act="delete">حذف الشكوى</button>':'')+
       '</div>'+
       (d.status!=='done'?'<div class="reply"><input id="rin" placeholder="اكتب ردّك للموظف…"><button class="s" data-act="reply">➤</button></div>':'');
     Array.prototype.forEach.call($('panel').querySelectorAll('[data-act]'),function(b){ b.onclick=function(){ act(b.getAttribute('data-act')); }; });
@@ -645,11 +645,11 @@ body{font-family:-apple-system,"Segoe UI",system-ui,"Noto Kufi Arabic","Tajawal"
     var app=$('app'); if(!app || $('sxTabs')) return;
     var chead=app.querySelector('.chead');
     var tabs=document.createElement('div'); tabs.id='sxTabs';
-    tabs.innerHTML='<button class="sxtab on" data-x="comp">📨 كل الشكاوى</button>'+
-      '<button class="sxtab" data-x="cour">🛵 المناديب على رأس العمل</button>'+
-      '<button class="sxtab" data-x="req">💵 السلف وتحديث البيانات</button>'+
+    tabs.innerHTML='<button class="sxtab on" data-x="comp">كل الشكاوى</button>'+
+      '<button class="sxtab" data-x="cour">المناديب على رأس العمل</button>'+
+      '<button class="sxtab" data-x="req">السلف وتحديث البيانات</button>'+
       '<span class="sxsp"></span>'+
-      '<button class="sxbc" id="sxBcBtn">✉️ رسالة موجّهة</button>';
+      '<button class="sxbc" id="sxBcBtn">رسالة موجّهة</button>';
     if(chead && chead.nextSibling) app.insertBefore(tabs, chead.nextSibling); else app.insertBefore(tabs, app.firstChild);
 
     var cour=document.createElement('div'); cour.id='sxCour';
@@ -725,7 +725,7 @@ body{font-family:-apple-system,"Segoe UI",system-ui,"Noto Kufi Arabic","Tajawal"
       CUR_PROJ=projs.slice().sort(function(a,b){return ((dd[b]?1:0)-(dd[a]?1:0)) || (cnt0(b)-cnt0(a));})[0]||null;
     }
     $('sxProjs').innerHTML = projs.length>1 ? projs.map(function(p){ var n=ROSTER.filter(function(r){return r.project===p;}).length;
-      return '<button class="sxchip'+(p===CUR_PROJ?' on':'')+'" data-p="'+esc(p)+'">📁 '+esc(p)+' ('+AR(n)+')</button>'; }).join('') : '';
+      return '<button class="sxchip'+(p===CUR_PROJ?' on':'')+'" data-p="'+esc(p)+'">'+esc(p)+' ('+AR(n)+')</button>'; }).join('') : '';
     $('sxProjs').querySelectorAll('[data-p]').forEach(function(b){ b.onclick=function(){ CUR_PROJ=b.dataset.p; LEVEL=null; renderCouriers(); }; });
     var rows=ROSTER.filter(function(r){return r.project===CUR_PROJ;});
     var cnt=function(l){return rows.filter(function(r){return r.level===l;}).length;};
@@ -752,7 +752,7 @@ body{font-family:-apple-system,"Segoe UI",system-ui,"Noto Kufi Arabic","Tajawal"
       return '<tr><td class="nm">'+esc(r.name)+(r.captain_id?'<div class="sub">كابتن '+esc(r.captain_id)+'</div>':'')+'</td><td class="sub" style="direction:ltr">'+esc(r.iqama)+'</td>'+
         '<td>'+st+'</td><td>'+veh+'</td><td>'+hrs+'</td>'+
         '<td>'+AR(r.orders||0)+'</td><td>'+app+'</td><td>'+w+'</td>'+
-        '<td><button class="sxbtn" data-ded="'+esc(r.iqama)+'" style="margin-inline-end:6px">خصم</button><button class="sxbtn" data-pin="'+esc(r.iqama)+'" style="margin-inline-end:6px">&#128273; رمز</button><button class="sxbtn" data-warn="'+esc(r.iqama)+'" data-cid="'+esc(r.captain_id||'')+'" data-nm="'+esc(r.name)+'" data-pr="'+esc(r.project)+'">⚠ إنذار</button></td></tr>';
+        '<td><button class="sxbtn" data-ded="'+esc(r.iqama)+'" style="margin-inline-end:6px">خصم</button><button class="sxbtn" data-pin="'+esc(r.iqama)+'" style="margin-inline-end:6px">&#128273; رمز</button><button class="sxbtn" data-warn="'+esc(r.iqama)+'" data-cid="'+esc(r.captain_id||'')+'" data-nm="'+esc(r.name)+'" data-pr="'+esc(r.project)+'">إنذار</button></td></tr>';
     }).join('') || '<tr><td colspan="9" style="padding:20px;text-align:center;color:#8a97a0">'+((q||af||LEVEL)?'لا توجد نتائج مطابقة للبحث.':'لا يوجد مناديب في مشاريعك.')+'</td></tr>';
     var d=RES&&RES.dates&&CUR_PROJ?RES.dates[CUR_PROJ]:null;
     $('sxNote').innerHTML='المعروض <b>'+AR(shown.length)+'</b> من '+AR(rows.length)+' · يظهر لكل مستخدم مناديب مشاريعه فقط. الحضور من ملف الدوام'+(d?(' — آخر يوم مرفوع <b>'+esc(d)+'</b>'):' (لا يوجد ملف دوام لهذا المشروع)')+'، والمركبة من التسليمات المفتوحة في الأسطول.';
@@ -796,9 +796,9 @@ body{font-family:-apple-system,"Segoe UI",system-ui,"Noto Kufi Arabic","Tajawal"
     if(!CAPS) return;
     var q=nz(($('sxRQ')||{}).value), showD=(CAPS.role==='admin'||CAPS.role==='manager') && !q, adv=ADV.filter(function(x){return reqMatch(x,q);}), upd=UPD.filter(function(x){return reqMatch(x,q);});
     (function(){
-      var h='<h4 class="sxh">💵 السلف المعلّقة ('+AR(adv.length)+')</h4>'+(adv.length?adv.map(function(x){return card('adv',x,CAPS.approve_advances,'💵 '+AR(+x.amount)+' ريال',x.reason?('السبب: '+x.reason):'');}).join(''):'<div class="sxnote">لا توجد سلف معلّقة.</div>');
-      h+='<h4 class="sxh">✎ طلبات تحديث البيانات ('+AR(upd.length)+')</h4>'+(upd.length?upd.map(function(x){ if(x.field==='platform_id') return cardId(x); return card('upd',x,(x.can_approve!=null?x.can_approve:CAPS.approve_updates),'✎ '+(x.field_label||'تحديث بيانات'),'الحالية: '+(x.old_value||'—')+'  ←  الجديدة: '+x.new_value);}).join(''):'<div class="sxnote">لا توجد طلبات معلّقة.</div>');
-      if(showD) h+='<h4 class="sxh">👥 أقسام المستخدمين (التوظيف / المالية)</h4><div id="sxDepts" class="sxnote">جارٍ التحميل…</div>';
+      var h='<h4 class="sxh">السلف المعلّقة ('+AR(adv.length)+')</h4>'+(adv.length?adv.map(function(x){return card('adv',x,CAPS.approve_advances,'💵 '+AR(+x.amount)+' ريال',x.reason?('السبب: '+x.reason):'');}).join(''):'<div class="sxnote">لا توجد سلف معلّقة.</div>');
+      h+='<h4 class="sxh">طلبات تحديث البيانات ('+AR(upd.length)+')</h4>'+(upd.length?upd.map(function(x){ if(x.field==='platform_id') return cardId(x); return card('upd',x,(x.can_approve!=null?x.can_approve:CAPS.approve_updates),'✎ '+(x.field_label||'تحديث بيانات'),'الحالية: '+(x.old_value||'—')+'  ←  الجديدة: '+x.new_value);}).join(''):'<div class="sxnote">لا توجد طلبات معلّقة.</div>');
+      if(showD) h+='<h4 class="sxh">أقسام المستخدمين (التوظيف / المالية)</h4><div id="sxDepts" class="sxnote">جارٍ التحميل…</div>';
       $('sxReqBody').innerHTML=h;
       $('sxReqBody').querySelectorAll('[data-act]').forEach(function(b){ b.onclick=function(){ decide(b.dataset.kind,b.dataset.id,b.dataset.act==='yes',b.dataset.can==='1',b); }; });
       if(showD) loadDepts();
@@ -871,7 +871,7 @@ body{font-family:-apple-system,"Segoe UI",system-ui,"Noto Kufi Arabic","Tajawal"
 
   /* إنذار (ميزة ٤) */
   function openWarn(iqama,cid,name,proj){
-    $('sxDlg').innerHTML='<h3>⚠ إصدار إنذار</h3><p class="h">'+esc(name)+' · إقامة '+esc(iqama)+(cid?(' · كابتن '+esc(cid)):'')+'</p>'+
+    $('sxDlg').innerHTML='<h3>إصدار إنذار</h3><p class="h">'+esc(name)+' · إقامة '+esc(iqama)+(cid?(' · كابتن '+esc(cid)):'')+'</p>'+
       '<div class="sxfield"><label>سبب الإنذار</label><textarea id="sxWReason" placeholder="مثال: غياب متكرر بدون إذن / تأخّر متكرر / مخالفة سلوك"></textarea></div>'+
       '<div class="sxmsg" id="sxWMsg"></div>'+
       '<div class="sxact"><button class="sxbtn gray" id="sxWCancel">إلغاء</button><button class="sxbtn pri" id="sxWSend">إصدار الإنذار</button></div>';
@@ -892,7 +892,7 @@ body{font-family:-apple-system,"Segoe UI",system-ui,"Noto Kufi Arabic","Tajawal"
 
   /* رسالة موجّهة (ميزة ٢) */
   function openBroadcast(){
-    $('sxDlg').innerHTML='<h3>✉️ رسالة موجّهة للمناديب</h3><p class="h">تظهر للمندوب كتنبيه بصوت عالي وشاشة كاملة، وما تنقفل إلا لما يأكد قراءتها. اترك أي فلتر فارغاً = الكل.</p>'+
+    $('sxDlg').innerHTML='<h3>رسالة موجّهة للمناديب</h3><p class="h">تظهر للمندوب كتنبيه بصوت عالي وشاشة كاملة، وما تنقفل إلا لما يأكد قراءتها. اترك أي فلتر فارغاً = الكل.</p>'+
       '<div class="sxfield"><label>العنوان</label><input id="sxBTitle" placeholder="عنوان مختصر"></div>'+
       '<div class="sxfield"><label>نص الرسالة</label><textarea id="sxBBody" placeholder="اكتب الرسالة…"></textarea></div>'+
       '<div class="sxrow">'+
@@ -928,6 +928,6 @@ body{font-family:-apple-system,"Segoe UI",system-ui,"Noto Kufi Arabic","Tajawal"
 })();
 </script>
 
-<script src="motion.js?v=20261231180000" defer></script>
+<script src="motion.js?v=20261231183000" defer></script>
 </body>
 </html>
