@@ -100,12 +100,21 @@ async function kmBoardInPage(today, days, firstWait, cities, strict) {
       var end = Date.now() + maxMs, last = null, since = 0;
       while (Date.now() < end) {
         await wait(400);
-        var c = cap.slice(n0).filter(match(key)), cu = c.length ? c[c.length - 1] : null;
+        var c = cap.slice(n0).filter(match(key)).filter(function (z) { return body(z) !== null; }), cu = c.length ? c[c.length - 1] : null;
         if (cu !== last) { last = cu; since = Date.now(); } else if (cu && Date.now() - since >= 3000) break;
       }
-      if (!last) return null;
-      var r = JSON.parse(last.r); if (r.code !== 0) throw new Error('code ' + r.code);
-      return (r.data && r.data.body) || [];
+      return last ? body(last) : null;
+    };
+    /* صفوف الردّ، أو null للردّ الفاشل. البوابة ترجع خطأ (code -1) حين تكون قائمة المناديب فارغة —
+       أي لا أحد عمل في تلك المدينة ذلك اليوم — فنعدّه يوماً فارغاً لا فشلاً. */
+    var body = function (z) {
+      if (z.__rows !== undefined) return z.__rows;
+      var out = null;
+      try { var r = JSON.parse(z.r);
+        if (r.code === 0) out = (r.data && r.data.body) || [];
+        else { var b = JSON.parse(z.b).customParams; out = (b.rider_id_list && b.rider_id_list.length) ? null : []; }
+      } catch (e) { out = null; }
+      z.__rows = out; return out;
     };
     var num = function (v) { if (v == null || v === '' || v === 'null' || v === '--') return null; var n = Number(v); return isFinite(n) ? n : null; };
     var pct = function (v) { var n = num(v); return n == null ? null : Math.round(n * 10000) / 100; };
@@ -203,7 +212,7 @@ async function kmBoardInPage(today, days, firstWait, cities, strict) {
           if (!(ins()[0].value === want && ins()[1].value === want)) { out.errors[day] = 'تعذّر ضبط التاريخ (' + ins()[0].value + ' → ' + ins()[1].value + ')'; break; }
         }
         var rows = await settle(key, n0, 25000);
-        if (!rows) { var all = cap.filter(match(key)); rows = all.length ? ((JSON.parse(all[all.length - 1].r).data || {}).body || []) : null; }
+        if (!rows) { var all = cap.filter(match(key)).filter(function (z) { return body(z) !== null; }); rows = all.length ? body(all[all.length - 1]) : null; }
         if (rows) {
           var g = await allCities(key, rows);
           if (g.stop) return { cityFail: true, dbg: dbg };
