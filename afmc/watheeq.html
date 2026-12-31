@@ -2566,7 +2566,7 @@ boot();
   }
   function lastEditLine(rec){
     if(!rec || !rec._editedBy) return '';
-    return '<div class="wfi-lastedit">📝 آخر تعديل بواسطة <b>'+esc(rec._editedBy)+'</b>'+(rec._editedAt?(' — '+esc(fmtTime(rec._editedAt))):'')+'</div>';
+    return '<div class="wfi-lastedit">آخر تعديل بواسطة <b>'+esc(rec._editedBy)+'</b>'+(rec._editedAt?(' — '+esc(fmtTime(rec._editedAt))):'')+'</div>';
   }
   function injectLastEditInto(containerSel, rec){
     try{
@@ -3275,7 +3275,7 @@ boot();
       }
       var atMgr = !!(window.__wfMgrPending && window.__wfMgrPending[nid]);   /* v53 */
       existing.setAttribute('data-pending', pending ? '1' : '0');
-      existing.textContent = atMgr ? '⏳ عند المدير للاعتماد' : pending ? '✅ عند الأسطول' : (wfCanManage() ? '🚗 طلب تفويض' : '🚗 طلب مركبة');
+      existing.textContent = atMgr ? 'عند المدير للاعتماد' : pending ? 'عند الأسطول' : (wfCanManage() ? 'طلب تفويض' : 'طلب مركبة');
       existing.classList.toggle('wf-reqbtn-on', pending);
     });
   }
@@ -3633,7 +3633,7 @@ boot();
       var meta=card.querySelector('.meta');
       if(e.on_kafala){
         card.classList.add('wf-kafala');
-        if(meta && !meta.querySelector('.wf-kaf-badge')){ var b=document.createElement('span'); b.className='wf-kaf-badge'; b.textContent='🛡 كفالة'; meta.appendChild(b); }
+        if(meta && !meta.querySelector('.wf-kaf-badge')){ var b=document.createElement('span'); b.className='wf-kaf-badge'; b.textContent='كفالة'; meta.appendChild(b); }
       } else {
         card.classList.remove('wf-kafala');
         var ex=meta&&meta.querySelector('.wf-kaf-badge'); if(ex) ex.remove();
@@ -3643,7 +3643,7 @@ boot();
   function wfAddKafalaFilter(){
     if(APP!=='watheeq') return;
     var bar=document.querySelector('#view-emp .toolbar'); if(!bar||document.getElementById('wfKafFilter')) return;
-    var btn=document.createElement('button'); btn.id='wfKafFilter'; btn.className='wf-adm-btn'; btn.innerHTML='🛡 الكفالة فقط';
+    var btn=document.createElement('button'); btn.id='wfKafFilter'; btn.className='wf-adm-btn'; btn.innerHTML='الكفالة فقط';
     btn.addEventListener('click',function(){
       var host=document.getElementById('empCards'); if(!host) return;
       var on=host.classList.toggle('wf-only-kafala');
@@ -9928,7 +9928,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
       (e && e.vehicles || []).forEach(function(v){ var d = String(v.date_receive || '').slice(0, 10); if (/^\d{4}-\d{2}-\d{2}$/.test(d) && (!first || d < first)) first = d; });
       return first ? { d: first, src: 'fleet' } : null;
     }
-    function joinLabel(sd){ return sd ? '📅 مباشرة: ' + sd.d + (sd.src === 'fleet' ? ' <span style="opacity:.7">(أول تفويض)</span>' : '') : '📅 مباشرة: —'; }
+    function joinLabel(sd){ return sd ? 'مباشرة: ' + sd.d + (sd.src === 'fleet' ? ' <span style="opacity:.7">(أول تفويض)</span>' : '') : 'مباشرة: —'; }
     var AFX_NOID = null;   /* v106: مجموعة إقامات «بلا معرّف منصة» لوسم الكروت */
     function decorateJoin(){
       var host = document.getElementById('empCards'); if (!host) return;
@@ -9951,7 +9951,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
               meta.appendChild(badge);
             } else if (AFX_NOID) {
               var bad = AFX_NOID.has(normId(e.iqama));
-              badge.textContent = bad ? '⚠ بلا معرّف' : '✓ معرّف';
+              badge.textContent = bad ? 'بلا معرّف' : 'معرّف';
               badge.style.cssText = bad ? 'background:#fdf2f0;color:#a3372b;font-weight:700' : 'background:#e4efed;color:#0a4644;font-weight:700';
               meta.appendChild(badge);
             }
@@ -12429,6 +12429,6 @@ body.wx-card-open #wx4Pill{ display:none !important; }
   patch(); setInterval(patch, 3000);
 })();
 </script>
-<script src="motion.js?v=20261231190000" defer></script>
+<script src="motion.js?v=20261231193000" defer></script>
 </body>
 </html>
