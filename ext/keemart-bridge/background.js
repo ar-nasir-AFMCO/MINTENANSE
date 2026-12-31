@@ -65,7 +65,7 @@ async function board(p) {
   var run = async function (firstWait) {
     tab = await waitLoaded(tab.id);
     if (String(tab.url || '').indexOf(PORTAL + 'jimu/') !== 0) throw new Error('سجّل الدخول في بوابة كيمارت ثم أعد المحاولة');
-    var res = await chrome.scripting.executeScript({ target: { tabId: tab.id }, world: 'MAIN', func: kmBoardInPage, args: [today, days, firstWait] });
+    var res = await chrome.scripting.executeScript({ target: { tabId: tab.id }, world: 'MAIN', func: kmBoardInPage, args: [today, days, firstWait, p.cities || null] });
     return res && res[0] && res[0].result;
   };
   try {
@@ -85,7 +85,7 @@ async function board(p) {
 }
 
 /* يعمل داخل صفحة لوحة الأداء: يقرأ ما التقطه board-hook.js من ردود الصفحة نفسها، ويختار التاريخ من تقويم الصفحة. */
-async function kmBoardInPage(today, days, firstWait) {
+async function kmBoardInPage(today, days, firstWait, cities) {
   try {
     var cap = window.__afmcKmCap; if (!cap) return { error: 'لوحة الأداء: الالتقاط غير مفعّل — أعد تحميل الإضافة' };
     var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
@@ -125,17 +125,60 @@ async function kmBoardInPage(today, days, firstWait) {
           valid_order_min: r2(x.online_delivery_total_interval) };
       });
     };
+    /* v1.3.0: اللوحة تعرض مدينة واحدة في كل مرة وتفتح على أول مدينة في القائمة — فكان يُسحب مناديب مدينة واحدة فقط.
+       الآن نمرّ على مدن المورّد كلها لكل يوم: نختار المدينة من قائمة الصفحة نفسها ونلتقط ردّها. */
+    var CITIES = (cities && cities.length) ? cities : ['Riyadh', 'Makkah', 'Jeddah', 'Dammam', 'Al Kharj', 'Al Taif', 'Al Khobar'];
+    var curCity = function () { var x = document.querySelector('.ant-select-single .ant-select-selection-item'); return x ? (x.getAttribute('title') || x.innerText || '').trim() : ''; };
+    var dropdown = function () { var a = Array.prototype.slice.call(document.querySelectorAll('.ant-select-dropdown')).filter(function (d) { return d.offsetWidth > 0; }); return a.length ? a[0] : null; };
+    var pick = async function (city) {
+      var box = document.querySelector('.ant-select-single'); if (!box) return false;
+      var dd = dropdown();
+      if (!dd) { box.querySelector('.ant-select-selector').dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+        for (var i = 0; i < 10 && !dd; i++) { await wait(200); dd = dropdown(); } }
+      if (!dd) return false;
+      var holder = dd.querySelector('.ant-tree-list-holder'); if (!holder) return false;
+      var find = function () { var ns = dd.querySelectorAll('.ant-tree-treenode');
+        for (var k = 0; k < ns.length; k++) { var t = ns[k].querySelector('.ant-tree-title'); if (((t || ns[k]).innerText || '').trim() === city) return ns[k]; } return null; };
+      var node = null, last = -1; holder.scrollTop = 0; await wait(300);
+      for (var y = 0; y < 8000; y += 120) {          /* القائمة تحمّل عناصرها مع التمرير: خطوات صغيرة وانتظار كافٍ */
+        node = find(); if (node) break;
+        holder.scrollTop = y; await wait(280);
+        node = find(); if (node) break;
+        if (holder.scrollTop === last && y > 0) break; last = holder.scrollTop;
+      }
+      var btn = function (re) { var b = dd.querySelectorAll('button'); for (var k = 0; k < b.length; k++) if (re.test(b[k].innerText)) return b[k]; return null; };
+      if (!node) { var c = btn(/Cancel/); if (c) c.click(); return false; }
+      var w = node.querySelector('.ant-tree-node-content-wrapper'); if (!w) return false;
+      w.click(); await wait(350);
+      var ok = btn(/Confirm/); if (!ok) return false;
+      ok.click(); return true;
+    };
+    var allCities = async function (key, rows0) {      /* rows0 = ردّ المدينة المعروضة الآن */
+      var all = (rows0 || []).slice(), miss = [], start = curCity();
+      for (var ci = 0; ci < CITIES.length; ci++) {
+        var city = CITIES[ci]; if (city === start) continue;
+        var n0 = cap.length, picked = await pick(city);
+        if (!picked) { miss.push(city); continue; }
+        var rr = await settle(key, n0, 20000);
+        if (rr) all = all.concat(rr); else miss.push(city);
+      }
+      return { rows: all, miss: miss };
+    };
     var out = { days: {}, errors: {} };
     for (var endIns = Date.now() + 20000; ins().length < 2 && Date.now() < endIns;) await wait(400);          /* الصفحة تبني نفسها */
     if (ins().length < 2) return { noFirst: true, vis: 'no picker' };
     /* اليوم: الصفحة تفتح عليه تلقائياً — يُؤخذ من ردّها الأول */
     var tKey = today.split('-').join(''), first = await settle(tKey, 0, (firstWait || 35) * 1000);
     if (!first) return { noFirst: true, vis: document.visibilityState };
-    if (days.indexOf(today) >= 0) { if (first) out.days[today] = map(today, first); else out.errors[today] = 'لم يصل ردّ اليوم'; }
+    if (days.indexOf(today) >= 0) {
+      var g0 = await allCities(tKey, first);
+      out.days[today] = map(today, g0.rows);
+      if (g0.miss.length) out.errors[today] = 'مدن لم تُسحب: ' + g0.miss.join(', ');
+    }
     /* الأيام الأقدم: تنازلياً، باختيار اليوم مرتين من تقويم الصفحة (بداية ثم نهاية) */
     for (var i = 0; i < days.length; i++) {
       var day = days[i]; if (day === today) continue;
-      if (Date.now() - t0 > 150000) { out.errors[day] = 'time budget'; break; }
+      if (Date.now() - t0 > 125000) break;          /* اليوم الواحد ≈ ٨٠ ثانية (٧ مدن) — الباقي يُسحب في الدورة التالية */
       try {
         var p = day.split('-'), want = p[2] + ' ' + MON[+p[1] - 1] + ' ' + p[0], key = p.join(''), n0 = cap.length;
         var q = 'td.ant-picker-cell-in-view[title="' + day + '"]', cell = function () { var a = document.querySelectorAll(q); return a.length ? a[0] : null; };
@@ -153,7 +196,11 @@ async function kmBoardInPage(today, days, firstWait) {
         }
         var rows = await settle(key, n0, 25000);
         if (!rows) { var all = cap.filter(match(key)); rows = all.length ? ((JSON.parse(all[all.length - 1].r).data || {}).body || []) : null; }
-        if (rows) out.days[day] = map(day, rows); else out.errors[day] = 'لم يصل ردّ';
+        if (rows) {
+          var g = await allCities(key, rows);
+          out.days[day] = map(day, g.rows);
+          if (g.miss.length) out.errors[day] = 'مدن لم تُسحب: ' + g.miss.join(', ');
+        } else out.errors[day] = 'لم يصل ردّ';
       } catch (e) { out.errors[day] = String((e && e.message) || e); }
     }
     return out;
