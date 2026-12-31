@@ -1592,7 +1592,7 @@ boot();
       +'<div class="wf-field">'+chk('ef-has_contract','العقد',e.has_contract)+'</div>'
       +'</div>';
     q('#wfModal').innerHTML=
-      '<div class="wf-head"><div class="nm">'+(isNew?'➕ إضافة موظف جديد':'✏️ تعديل بيانات الموظف')+'</div>'
+      '<div class="wf-head"><div class="nm">'+(isNew?'➕ إضافة موظف جديد':'تعديل بيانات الموظف')+'</div>'
       +'<div class="x" onclick="closeEmployeeForm()">✕</div></div>'
       +'<div class="wf-body">'+body+'</div>'
       +'<div class="wf-foot"><button class="btn ghost" onclick="closeEmployeeForm()">إلغاء</button>'
@@ -1640,7 +1640,7 @@ boot();
     var hrow=document.querySelector('#view-emp .h-row');
     if(hrow && !document.querySelector('#wxAddEmp')){
       var b=document.createElement('button');
-      b.id='wxAddEmp'; b.className='btn'; b.textContent='➕ موظف جديد';
+      b.id='wxAddEmp'; b.className='btn'; b.textContent='موظف جديد';
       b.style.marginInlineStart='auto';
       b.onclick=window.openAddEmployee;
       hrow.style.display='flex'; hrow.style.alignItems='center'; hrow.style.gap='12px';
@@ -1659,7 +1659,7 @@ boot();
     if(dm && !document.getElementById('wxResetBtn')){
       var sep=document.createElement('div'); sep.className='sep';
       var b=document.createElement('button'); b.id='wxResetBtn';
-      b.innerHTML='🔄 إعادة تعيين للبيانات الأصلية';
+      b.innerHTML='إعادة تعيين للبيانات الأصلية';
       b.onclick=function(){ if(confirm('سيتم استبدال البيانات المحفوظة في المتصفح بالبيانات الأصلية الكاملة في الملف. متابعة؟')) wxResetData(); };
       dm.appendChild(sep); dm.appendChild(b);
     }
@@ -1915,7 +1915,7 @@ boot();
     if(!document.body){ return setTimeout(mountUI,300); }
     var btn=document.createElement('button');
     btn.className='wfi-btn'; btn.id='wfiBtn';
-    btn.innerHTML='⚙️ الصلاحيات والتكامل';
+    btn.innerHTML='الصلاحيات والتكامل';
     btn.onclick=openPanel;
     document.body.appendChild(btn);
 
@@ -2591,7 +2591,7 @@ boot();
         document.body.style.paddingTop='34px';
       }
       var parts=[]; if(u.project) parts.push('مشروع: '+u.project); if(u.section) parts.push('قسم: '+u.section);
-      ex.innerHTML='🔒 نطاق محدود — معروض لك فقط ('+parts.join(' / ')+')';
+      ex.innerHTML='نطاق محدود — معروض لك فقط ('+parts.join(' / ')+')';
     }catch(e){}
   }
 
@@ -2848,7 +2848,7 @@ boot();
   function updateOnlineBadge(){
     getOnline().then(function(list){
       var b=document.getElementById('wfiBtn'); if(!b) return;
-      var base='⚙️ الصلاحيات والتكامل';
+      var base='الصلاحيات والتكامل';
       b.innerHTML=base+(list.length?(' <span style="background:#1d6b45;color:#fff;border-radius:999px;padding:1px 7px;font-size:11px"><i class=ai-on></i> '+list.length+'</span>'):'');
     }).catch(function(){});
   }
@@ -3106,7 +3106,7 @@ boot();
     var btn = document.createElement('button');
     btn.setAttribute('data-view', 'wf_payroll');
     btn.id = 'wfPayrollTab';
-    btn.textContent = '⚙️ إجراءات إدارية';
+    btn.textContent = 'إجراءات إدارية';
     btn.style.display = 'none';
     nav.appendChild(btn);
     btn.onclick = function(){ if(!wfIsAdmin()) return; try{ window.go('wf_payroll'); }catch(_){} };
@@ -3233,7 +3233,7 @@ boot();
         });
         try{ cloudPost(_wfReqKey, list); }catch(_){}
         _wfPendingReq[nid] = true;
-        try{ toast(wfCanManage() ? '🚗 أُرسل طلب التفويض إلى الأسطول' : '🚗 أُرسل الطلب إلى المدير للاعتماد'); }catch(_){}   /* v53 */
+        try{ toast(wfCanManage() ? '🚗 أُرسل طلب التفويض إلى الأسطول' : 'أُرسل الطلب إلى المدير للاعتماد'); }catch(_){}   /* v53 */
         wfDecorateCards();
       }).catch(function(){ try{ toast('تعذّر إرسال الطلب — تأكد من الاتصال'); }catch(_){} });
     }catch(e2){}
@@ -3367,7 +3367,7 @@ boot();
         if(pending.length !== raw.length){ try{ cloudPost(_wfReqKey, pending); }catch(_){} }
         var pill = document.getElementById('wfReqPill');
         if(pill){
-          if(pending.length){ pill.style.display = 'inline-flex'; pill.innerHTML = '🔔 طلبات تفويض (' + pending.length + ')'; }
+          if(pending.length){ pill.style.display = 'inline-flex'; pill.innerHTML = 'طلبات تفويض (' + pending.length + ')'; }
           else { pill.style.display = 'none'; var pn = document.getElementById('wfReqPanel'); if(pn) pn.style.display = 'none'; }
         }
         var pn2 = document.getElementById('wfReqPanel');
@@ -3379,7 +3379,7 @@ boot();
   function wfBuildFleetReqWidget(){
     if(document.getElementById('wfReqPill') || !document.body) return;
     wfReqStyles();
-    var pill = document.createElement('button'); pill.id = 'wfReqPill'; pill.innerHTML = '🔔 طلبات تفويض';
+    var pill = document.createElement('button'); pill.id = 'wfReqPill'; pill.innerHTML = 'طلبات تفويض';
     document.body.appendChild(pill);
     var panel = document.createElement('div'); panel.id = 'wfReqPanel'; panel.style.display = 'none';
     document.body.appendChild(panel);
@@ -3712,7 +3712,7 @@ boot();
     if(navigator.share){ navigator.share({title:'بيانات المركبة '+v.plate, text:txt}).catch(function(){ wfCopyText(txt); }); }
     else wfCopyText(txt);
   }
-  function wfCopyText(t){ try{ navigator.clipboard.writeText(t); wfToast('📋 تم نسخ بيانات المركبة'); }catch(_){ wfToast('انسخ يدويًا'); } }
+  function wfCopyText(t){ try{ navigator.clipboard.writeText(t); wfToast('تم نسخ بيانات المركبة'); }catch(_){ wfToast('انسخ يدويًا'); } }
   function wfDecorateVehicleCards(){
     if(APP!=='fleetos') return;
     var cards=document.querySelectorAll('.vcard');
@@ -3818,7 +3818,7 @@ boot();
         }).join('')
       +'</tbody></table>'
       +'<div style="font-size:12px;color:#6b7674;margin-top:10px">التسوية النهائية للسلف تتم تلقائيًا عند رفع ملف استخراج رواتب المشروع.</div>';
-    var ui=wfOverlay('🧾 السلف والتعميد', body, 760);
+    var ui=wfOverlay('السلف والتعميد', body, 760);
     ui.body.querySelector('#wfAdvExport').onclick=function(){ window.exportAdvances(); };
     ui.body.querySelector('#wfAdvHasr').onclick=function(){ ui.close(); if(window.wxAdvList) window.wxAdvList(); };
     ui.body.querySelectorAll('[data-aa]').forEach(function(b){
@@ -3931,7 +3931,7 @@ boot();
       +'<code>bonusPerDay, bonusPerOrder</code> = من العقد · <code>reqHours, reqOrders, reqDays</code> = المطلوب من العقد<br>'
       +'اتركها فارغة لاستخدام المعادلة الافتراضية: الأساسي + الأيام×بونص اليوم + الطلبات×بونص الطلب.</div>'
       +'<button class="wf-prim" id="wfcSave">حفظ العقد</button>';
-    var ui=wfOverlay('📄 عقد المشروع — '+wfEsc(proj), body, 620);
+    var ui=wfOverlay('عقد المشروع — '+wfEsc(proj), body, 620);
     ui.body.querySelector('#wfcSave').onclick=function(){
       var g=function(id){ var el=ui.body.querySelector('#'+id); return el?el.value:''; };
       wfSaveContract(proj, {
@@ -4007,7 +4007,7 @@ boot();
       + prepared.map(function(p){ return '<tr'+(p.matched?'':' style="background:#fdf8ef"')+'><td>'+wfEsc(p.name)+(p.matched?'':' <span style="color:#95570f;font-size:11px">(غير مطابق)</span>')+'</td><td>'+wfFmt(p.m.hours)+'</td><td>'+wfFmt(p.m.orders)+'</td><td>'+wfFmt(p.m.days)+'</td><td>'+wfFmt(p.gross)+'</td><td>'+wfFmt(p.outAdv)+'</td><td><b>'+wfFmt(p.net)+'</b></td></tr>'; }).join('')
       +'</tbody></table>'
       +'<div style="margin-top:14px;display:flex;gap:8px"><button class="wf-prim" id="wfPayCommit">اعتماد وتطبيق الرواتب + تسوية السلف</button></div>';
-    var ui=wfOverlay('⬆ استخراج رواتب — '+wfEsc(proj), body, 820);
+    var ui=wfOverlay('استخراج رواتب — '+wfEsc(proj), body, 820);
     ui.body.querySelector('#wfPayCommit').onclick=function(){ wfPayrollCommit(proj, prepared); ui.close(); };
   }
   window.__wfPay = { contractFor: function(p){ return wfContractFor(p); }, calc: function(c,m){ return wfCalcSalary(c,m); }, loadCfg: function(cb){ wfLoadCfg(cb); }, advList: function(e){ return wfAdvList(e); }, editContract: function(p){ wfOpenContractEditor(p); } };  /* AFMC Cloud: رواتب من الحضور */
@@ -4040,9 +4040,9 @@ boot();
       var h3=card.querySelector('h3'); if(!h3) return;
       var proj=h3.textContent.replace(/^📁\s*/,'').trim(); if(!proj) return;
       var box=document.createElement('div'); box.className='wf-proj-actions';
-      var b1=document.createElement('button'); b1.className='wf-mini'; b1.innerHTML='📄 عقد';
+      var b1=document.createElement('button'); b1.className='wf-mini'; b1.innerHTML='عقد';
       b1.addEventListener('click',function(ev){ ev.stopPropagation(); wfOpenContractEditor(proj); });
-      var b2=document.createElement('button'); b2.className='wf-mini'; b2.innerHTML='⬆ استخراج رواتب';
+      var b2=document.createElement('button'); b2.className='wf-mini'; b2.innerHTML='استخراج رواتب';
       b2.addEventListener('click',function(ev){ ev.stopPropagation(); wfPayrollPick(proj); });
       box.appendChild(b1); box.appendChild(b2); card.appendChild(box);
     });
@@ -4052,7 +4052,7 @@ boot();
   function wfAddAdvAdminButton(){
     if(APP!=='watheeq' || !wfIsAdmin()) return;
     var bar=document.querySelector('#view-emp .toolbar'); if(!bar||document.getElementById('wfAdvAdminBtn')) return;
-    var b=document.createElement('button'); b.id='wfAdvAdminBtn'; b.className='wf-adm-btn'; b.innerHTML='🧾 السلف والتعميد';
+    var b=document.createElement('button'); b.id='wfAdvAdminBtn'; b.className='wf-adm-btn'; b.innerHTML='السلف والتعميد';
     b.addEventListener('click', wfOpenAdvAdmin); bar.appendChild(b);
   }
 
@@ -4465,7 +4465,7 @@ boot();
       +fld('wxp-source','المصدر','text',p.source||'إدخال يدوي')
       +'<div class="wf-field full"><label>ملاحظة</label><textarea id="wxp-note">'+E(p.note||'')+'</textarea></div>'
       +'</div>';
-    openWx3((pi==null?'➕ إضافة فترة راتب':'✏️ تعديل الفترة المالية'), body,
+    openWx3((pi==null?'➕ إضافة فترة راتب':'تعديل الفترة المالية'), body,
       '<button class="btn ghost" onclick="closeWx3()">إلغاء</button><button class="btn" onclick="wx3SavePeriod()">حفظ</button>');
     ['wxp-base','wxp-bonus','wxp-advance','wxp-accident','wxp-deduction'].forEach(function(id){
       var el=document.getElementById(id); if(el) el.addEventListener('input', autoNet);
@@ -4501,7 +4501,7 @@ boot();
   function openCurPeriodForm(idx){
     _pIdx=idx;
     var e=state.employees[idx];
-    openWx3('📅 فترة الكرت المستورد',
+    openWx3('فترة الكرت المستورد',
       '<p style="font-size:13px;color:var(--muted);margin-bottom:10px">حدّد الشهر الذي يخصّه الكرت المالي المستورد حالياً. يُستخدم عند أرشفته تلقائياً بعد استيراد ملف رواتب جديد.</p>'
       +'<div class="wf-grid">'+fld('wxc-period','الفترة (شهر/سنة)','month',curPeriod(e))+'</div>',
       '<button class="btn ghost" onclick="closeWx3()">إلغاء</button><button class="btn" onclick="wx3SaveCurPeriod()">حفظ</button>');
@@ -4577,7 +4577,7 @@ boot();
           old.period=per; old._archived=true; old.archived_at=new Date().toISOString();
           e.finance_periods.push(old); n++;
         });
-        if(n){ persist(); T('📦 أُرشِف '+n+' كرت مالي سابق ضمن التاريخ المالي'); }
+        if(n){ persist(); T('أُرشِف '+n+' كرت مالي سابق ضمن التاريخ المالي'); }
       }catch(e){}
       return r;
     };
@@ -4713,7 +4713,7 @@ boot();
     if(foot && _editing!=null && isAdmin() && !foot.querySelector('#wx3DelEmp')){
       var b=document.createElement('button');
       b.id='wx3DelEmp'; b.className='btn ghost'; b.style.marginInlineEnd='auto';
-      b.style.color='var(--bad)'; b.textContent='🗑️ حذف الموظف';
+      b.style.color='var(--bad)'; b.textContent='حذف الموظف';
       b.onclick=function(){
         var idx=_editing, emp=state.employees[idx];
         try{ closeEmployeeForm(); }catch(_){}
@@ -4772,7 +4772,7 @@ boot();
     var hrow=document.querySelector('#view-emp .h-row');
     if(!hrow || document.getElementById('wxAddEmp')) return;
     var b=document.createElement('button');
-    b.id='wxAddEmp'; b.className='btn'; b.textContent='➕ موظف جديد';
+    b.id='wxAddEmp'; b.className='btn'; b.textContent='موظف جديد';
     b.style.marginInlineStart='auto';
     b.onclick=function(){ window.openAddEmployee(); };
     hrow.style.display='flex'; hrow.style.alignItems='center'; hrow.style.gap='12px';
@@ -4809,7 +4809,7 @@ boot();
     var dm=document.getElementById('dataMenu');
     if(dm && !document.getElementById('wx3ExpFin')){
       var b=document.createElement('button');
-      b.id='wx3ExpFin'; b.innerHTML='📊 تصدير التاريخ المالي (كل السنوات)';
+      b.id='wx3ExpFin'; b.innerHTML='تصدير التاريخ المالي (كل السنوات)';
       b.onclick=window.wx3ExportAllFinance;
       dm.appendChild(b);
     }
@@ -4986,7 +4986,7 @@ boot();
   }
 
   function writeNow(userGesture){
-    if(!_h){ setPill('', 'محفوظ في المتصفح فقط', '🔗 اربط ملفاً على الجهاز'); return Promise.resolve(false); }
+    if(!_h){ setPill('', 'محفوظ في المتصفح فقط', 'اربط ملفاً على الجهاز'); return Promise.resolve(false); }
     if(_writing) return Promise.resolve(false);
     _writing=true; setPill('warn','جارٍ الحفظ في الملف…');
     return perm(_h, !!userGesture).then(function(ok){
@@ -5020,8 +5020,8 @@ boot();
     .catch(function(){ /* ألغى المستخدم */ });
   }
   window.wx4LinkFile=function(){ try{ closeMenus(); }catch(e){} linkFile(); };
-  window.wx4SaveNow=function(){ try{ closeMenus(); }catch(e){} if(_h) writeNow(true).then(function(ok){ if(ok) T('💾 تم الحفظ على الجهاز'); }); else linkFile(); };
-  window.wx4Unlink=function(){ _h=null; idbDel(FS_KEY); try{ localStorage.removeItem('wx4_file_name'); }catch(e){} setPill('','محفوظ في المتصفح فقط','🔗 اربط ملفاً على الجهاز'); };
+  window.wx4SaveNow=function(){ try{ closeMenus(); }catch(e){} if(_h) writeNow(true).then(function(ok){ if(ok) T('تم الحفظ على الجهاز'); }); else linkFile(); };
+  window.wx4Unlink=function(){ _h=null; idbDel(FS_KEY); try{ localStorage.removeItem('wx4_file_name'); }catch(e){} setPill('','محفوظ في المتصفح فقط','اربط ملفاً على الجهاز'); };
 
   function downloadBackup(){
     var b=new Blob([JSON.stringify(snapshot(),null,1)],{type:'application/json'});
@@ -5043,7 +5043,7 @@ boot();
         var o=null; try{ o=JSON.parse(rd.result); }catch(e){}
         if(!o || !Array.isArray(o.employees||(o.employees=o.employees))){ if(!o||!Array.isArray(o.employees)){ T('ملف غير صالح'); return; } }
         var n=o.employees.length;
-        ask('📂 استرجاع من ملف الجهاز',
+        ask('استرجاع من ملف الجهاز',
           'سيتم استبدال البيانات الحالية (<b>'+((state.employees||[]).length)+'</b> موظف) ببيانات الملف (<b>'+n+'</b> موظف)'
           +(o.acl?'، مع استرجاع المستخدمين والصلاحيات':'')+'. متابعة؟',
           function(){
@@ -5332,7 +5332,7 @@ boot();
     try{ closeMenus(); }catch(e){}
     if(!isAdmin()){ T('رفع ملفات المركبات متاح للموظف الاداري فقط'); return; }
     _files=[]; _parsed=null;
-    openWx4('🚗 رفع ملفات المركبات (JSON)',
+    openWx4('رفع ملفات المركبات (JSON)',
       '<div class="wx4-drop" id="wx4Drop"><div class="ic"><i class=ai-folder></i></div>'
       +'<div class="t">اسحب ملفات المركبات هنا أو اضغط للاختيار</div>'
       +'<div class="s">يقبل ملف Fleet OS (JSON) أو ملف سجلات تفويض — ويمكن اختيار عدة ملفات معاً</div></div>'
@@ -5484,15 +5484,15 @@ boot();
     if(!document.getElementById('wx4Veh')){
       var sep=document.createElement('div'); sep.className='sep'; sep.id='wx4Sep1';
       var b0=document.createElement('button'); b0.id='wx4Veh';
-      b0.innerHTML='🚗 رفع ملفات المركبات (JSON)';
+      b0.innerHTML='رفع ملفات المركبات (JSON)';
       b0.onclick=window.wx4OpenVehImport;
       dm.appendChild(sep); dm.appendChild(b0);
     }
     if(!document.getElementById('wx4Link')){
       var sep2=document.createElement('div'); sep2.className='sep';
-      var b1=document.createElement('button'); b1.id='wx4Link'; b1.innerHTML='🔗 ربط ملف الحفظ على الجهاز'; b1.onclick=window.wx4LinkFile;
-      var b2=document.createElement('button'); b2.id='wx4Save'; b2.innerHTML='💾 حفظ الآن على الجهاز'; b2.onclick=window.wx4SaveNow;
-      var b3=document.createElement('button'); b3.id='wx4Rest'; b3.innerHTML='📂 استرجاع من ملف الجهاز'; b3.onclick=window.wx4Restore;
+      var b1=document.createElement('button'); b1.id='wx4Link'; b1.innerHTML='ربط ملف الحفظ على الجهاز'; b1.onclick=window.wx4LinkFile;
+      var b2=document.createElement('button'); b2.id='wx4Save'; b2.innerHTML='حفظ الآن على الجهاز'; b2.onclick=window.wx4SaveNow;
+      var b3=document.createElement('button'); b3.id='wx4Rest'; b3.innerHTML='استرجاع من ملف الجهاز'; b3.onclick=window.wx4Restore;
       dm.appendChild(sep2); dm.appendChild(b1); dm.appendChild(b2); dm.appendChild(b3);
     }
   }
@@ -5501,7 +5501,7 @@ boot();
     var bar=document.querySelector('#view-emp .toolbar');
     if(!bar || document.getElementById('wx4VehBtn')) return;
     var b=document.createElement('button');
-    b.id='wx4VehBtn'; b.className='btn ghost'; b.textContent='🚗 رفع ملف المركبات';
+    b.id='wx4VehBtn'; b.className='btn ghost'; b.textContent='رفع ملف المركبات';
     b.onclick=window.wx4OpenVehImport;
     bar.appendChild(b);
   }
@@ -5532,7 +5532,7 @@ boot();
   /* الإقلاع */
   function boot(){
     mountPill();
-    setPill('','محفوظ في المتصفح فقط','🔗 اربط ملفاً على الجهاز');
+    setPill('','محفوظ في المتصفح فقط','اربط ملفاً على الجهاز');
     idbGet(FS_KEY).then(function(h){
       if(!h) return;
       _h=h;
@@ -5768,7 +5768,7 @@ boot();
       empSel='<div class="wf-field full"><label>الموظف</label><input id="wx5c-emp" list="wx5EmpList" placeholder="اكتب الاسم أو رقم الإقامة…">'
         +'<datalist id="wx5EmpList">'+(state.employees||[]).map(function(x){ return '<option value="'+E((x.name_ar||x.name_en||'')+' — '+(x.iqama||''))+'">'; }).join('')+'</datalist></div>';
     }
-    openWx5('📦 تسليم عهدة',
+    openWx5('تسليم عهدة',
       '<div class="wf-grid">'+empSel
       +'<div class="wf-field"><label>الصنف</label><select id="wx5c-item">'
         +opts.map(function(o){return '<option>'+E(o)+'</option>';}).join('')
@@ -5804,7 +5804,7 @@ boot();
     cList(e).push({ id:uid(), item:item, value:val, date_out:g('wx5c-date')||today(),
                     date_in:'', status:'held', note:g('wx5c-note'), applied:false });
     save(); closeWx5(); refresh();
-    T('📦 تم تسجيل العهدة');
+    T('تم تسجيل العهدة');
   };
   window.wx5Return=function(iq,id){
     var e=byIqama(iq); if(!e) return;
@@ -5856,7 +5856,7 @@ boot();
     var anchor=document.getElementById('view-proj');
     if(!nav || !anchor || !anchor.parentNode) return;
     var b=document.createElement('button');
-    b.setAttribute('data-view','wx5_custody'); b.id='wx5Tab'; b.textContent='📦 العهد';
+    b.setAttribute('data-view','wx5_custody'); b.id='wx5Tab'; b.textContent='العهد';
     b.onclick=function(){ try{ window.go('wx5_custody'); }catch(e){} };
     nav.appendChild(b);
     var sec=document.createElement('section');
@@ -5981,7 +5981,7 @@ boot();
     var e=state.employees[idx]; if(!e) return;
     var d=new Date(); var nx=new Date(d.getFullYear(), d.getMonth(), 1);   /* v144: نفس الشهر — لا ترحيل */
     var nper=nx.getFullYear()+'-'+('0'+(nx.getMonth()+1)).slice(-2);
-    openWx5('➕ سلفة لـ '+E(e.name_ar||e.iqama),
+    openWx5('سلفة لـ '+E(e.name_ar||e.iqama),
       '<div class="wf-grid">'
       +'<div class="wf-field"><label>المبلغ (ريال)</label><input id="wx5a-amt" type="number" min="0" placeholder="0"></div>'
       +'<div class="wf-field"><label>تاريخ الصرف</label><input id="wx5a-date" type="date" value="'+today()+'"></div>'
@@ -6008,7 +6008,7 @@ boot();
     try{ renderDash(); }catch(err){}
     try{ if(state.current!=null) openModal(state.current,'fin'); }catch(err){}
     refresh();
-    T((g('wx5a-st')||'disbursed')==='disbursed' ? '💸 تمت إضافة السلفة — تُخصم من أول راتب يُعمّد' : '💸 تمت إضافة السلفة — معلّقة حتى يسجل صرفها');
+    T((g('wx5a-st')||'disbursed')==='disbursed' ? '💸 تمت إضافة السلفة — تُخصم من أول راتب يُعمّد' : 'تمت إضافة السلفة — معلّقة حتى يسجل صرفها');
   };
   window.wx5SetAdv=function(idx, ai, st){
     if(!isAdmin()){ T('التعديل متاح للموظف الاداري فقط'); return; }
@@ -6579,7 +6579,7 @@ boot();
       +(CT ? ('<b>'+E(CT.name||('عقد '+proj))+'</b> — '+E(window.wxContract.summary(CT)))
            : '<span style="color:var(--warn)">لا يوجد عقد لهذا المشروع — راتب الموظف = صافي الملف كما هو (هامش صفر)</span>')+'</div>'
       +(proj? '<button class="wx7-btn'+(CT?'':' none')+'" onclick="wxContract.edit(\''+E(proj)+'\', wx6Render)">'
-             +(CT?'✏️ تعديل العقد':'➕ إنشاء عقد للمشروع')+'</button>' : '')
+             +(CT?'✏️ تعديل العقد':'إنشاء عقد للمشروع')+'</button>' : '')
       +'</div>'
       +'<div class="wx6-tiles money">'
       +'<div><b>'+F(salT)+'</b><span>إجمالي رواتب العقد</span></div>'
@@ -6661,7 +6661,7 @@ boot();
       +'<div class="wf-field"><label>المشروع</label><input id="wx6n-pr" value="'+E(proj)+'"></div>'
       +'<div class="wf-field"><label>captain_id</label><input value="'+E(c.cid||'')+'" readonly></div>'
       +'</div><div class="wx6-mut" style="margin-top:8px">يُنشأ الكرت بحالة «راتب فقط» ويُربط بـ captain_id تلقائياً.</div>';
-    openW('➕ كرت موظف جديد من ملف الرواتب', body,
+    openW('كرت موظف جديد من ملف الرواتب', body,
       '<button class="btn ghost" onclick="wx6CloseW()">إلغاء</button><button class="btn" onclick="wx6SaveNew(\''+E(key)+'\')">إنشاء</button>');
   }
   window.wx6SaveNew=function(key){
@@ -6949,7 +6949,7 @@ boot();
   function menu(){
     var dm=document.getElementById('dataMenu'); if(!dm || document.getElementById('wx6Menu')) return;
     var sep=document.createElement('div'); sep.className='sep';
-    var b=document.createElement('button'); b.id='wx6Menu'; b.innerHTML='🧾 استخراج رواتب المشاريع';
+    var b=document.createElement('button'); b.id='wx6Menu'; b.innerHTML='استخراج رواتب المشاريع';
     b.onclick=function(){
       try{ closeMenus(); }catch(e){}
       if(!isAdmin()){ T('متاح للموظف الاداري فقط'); return; }
@@ -7256,7 +7256,7 @@ boot();
         +'<div class="wf-field"><label>أساس الهدف</label><select id="ct-basis">'
           +Object.keys(BASIS).map(function(k){ return '<option value="'+k+'"'+((ct.target_basis||'day')===k?' selected':'')+'>'+BASIS[k]+'</option>'; }).join('')
         +'</select></div>'
-        +fld('ct-bpo','🎁 بونص الطلب بعد الهدف (ريال/طلب)',ct.bonus_per_order,'number')
+        +fld('ct-bpo','بونص الطلب بعد الهدف (ريال/طلب)',ct.bonus_per_order,'number')
         +fld('ct-ppo','⛔ خصم الطلب الناقص عن الهدف (ريال/طلب)',ct.penalty_per_order,'number','0 = بلا خصم')
         +fld('ct-dmh','الحد الأدنى لساعات اليوم (اختياري)',ct.day_min_hours,'number','0 = أي يوم فيه عمل')
         +'<div class="wf-field full"><div class="wx7-note">الراتب = (أيام العمل × قيمة اليوم) + (الطلبات الزائدة × بونص الطلب) − (الطلبات الناقصة عن الهدف × خصم الطلب). '
@@ -7264,11 +7264,11 @@ boot();
         +'ومع «الهدف على الفترة» يُقارَن إجمالي الطلبات بالهدف مرة واحدة.</div></div>';
     }
     if(m==='monthly'){
-      h+=fld('ct-msal','💰 الراتب الشهري (ريال)',ct.monthly_salary,'number')
-        +fld('ct-fdays','📅 عدد أيام الدوام للراتب الكامل',ct.full_days,'number','مثال: 26')
-        +fld('ct-dmh2','⏱️ هدف ساعات اليوم (يوم الدوام)',ct.day_min_hours,'number','مثال: 12')
-        +fld('ct-tgtm','🎯 هدف الطلبات (للفترة)',ct.target_orders,'number','مثال: 650')
-        +fld('ct-bpom','🎁 بونص الطلب بعد الهدف (اختياري)',ct.bonus_per_order,'number','0 = بلا بونص')
+      h+=fld('ct-msal','الراتب الشهري (ريال)',ct.monthly_salary,'number')
+        +fld('ct-fdays','عدد أيام الدوام للراتب الكامل',ct.full_days,'number','مثال: 26')
+        +fld('ct-dmh2','هدف ساعات اليوم (يوم الدوام)',ct.day_min_hours,'number','مثال: 12')
+        +fld('ct-tgtm','هدف الطلبات (للفترة)',ct.target_orders,'number','مثال: 650')
+        +fld('ct-bpom','بونص الطلب بعد الهدف (اختياري)',ct.bonus_per_order,'number','0 = بلا بونص')
         +fld('ct-ppom','⛔ خصم الطلب الناقص عن الهدف (اختياري)',ct.penalty_per_order,'number','0 = بلا خصم')
         +'<div class="wf-field"><label>احتساب الراتب</label><select id="ct-prorate">'
           +'<option value="1"'+(ct.prorate!==false?' selected':'')+'>متناسب مع أيام الدوام المكتملة</option>'
@@ -7449,7 +7449,7 @@ boot();
   window.wx7Save=function(){
     var ct=read(); ct.updatedAt=new Date().toISOString();
     put(_proj, ct);
-    closeWx7(); T('📜 تم حفظ عقد '+_proj);
+    closeWx7(); T('تم حفظ عقد '+_proj);
     try{ renderProj(); }catch(e){}
     try{ cards(); }catch(e){}
     if(_after) try{ _after(); }catch(e){}
@@ -7473,7 +7473,7 @@ boot();
       var ct=get(p);
       var d=document.createElement('div'); d.className='wx7-c';
       d.innerHTML='<div class="t">📜 '+(ct?('<b>'+E(ct.name||('عقد '+p))+'</b><br>'+E(summary(ct))):'<span style="color:var(--warn)">لا يوجد عقد — الراتب من الملف كما هو</span>')+'</div>'
-        +'<button class="wx7-btn'+(ct?'':' none')+'">'+(ct?'✏️ تعديل العقد':'➕ إنشاء عقد')+'</button>';
+        +'<button class="wx7-btn'+(ct?'':' none')+'">'+(ct?'✏️ تعديل العقد':'إنشاء عقد')+'</button>';
       d.querySelector('button').onclick=function(ev){ ev.stopPropagation(); edit(p); };
       d.onclick=function(ev){ ev.stopPropagation(); };
       card.appendChild(d);
@@ -7508,7 +7508,7 @@ boot();
         var ct=get(p);
         return '<div class="wx7-row"><span class="nm">'+E(p)+'</span>'
           +'<span class="ds">'+(ct?E(summary(ct)):'<span style="color:var(--warn)">لا يوجد عقد — يُحتسب الراتب من صافي الملف كما هو</span>')+'</span>'
-          +'<span class="sp"><button class="wx7-btn'+(ct?'':' none')+'" data-p="'+E(p)+'">'+(ct?'✏️ تعديل':'➕ إنشاء عقد')+'</button></span></div>';
+          +'<span class="sp"><button class="wx7-btn'+(ct?'':' none')+'" data-p="'+E(p)+'">'+(ct?'✏️ تعديل':'إنشاء عقد')+'</button></span></div>';
       }).join(''):'<div class="wx6-mut">لا توجد مشاريع بعد.</div>')
       +'</div>';
     Array.prototype.forEach.call(b.querySelectorAll('[data-p]'), function(btn){
@@ -7657,7 +7657,7 @@ boot();
         var dt=new DataTransfer(); dt.items.add(f);
         input.files=dt.files;
         input.dispatchEvent(new Event('change', {bubbles:true}));
-        T('📥 ملف مركبات Fleet OS — جارٍ التحليل للمراجعة قبل التعميد');
+        T('ملف مركبات Fleet OS — جارٍ التحليل للمراجعة قبل التعميد');
         /* انتظر قراءة الملف ثم اعرض المعاينة (زر «تحليل الملفات») تلقائياً */
         var t2=0;
         (function analyze(){
@@ -7821,7 +7821,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
       return;
     }
     /* بديل: تنزيل الملف ثم فتح واتساب بالرسالة */
-    openW('💾 مشاركة نسخة كاملة عبر واتساب',
+    openW('مشاركة نسخة كاملة عبر واتساب',
       '<div style="font-size:14px;line-height:1.95">جهازك لا يدعم إرفاق الملف مباشرة في المشاركة.<br>'
       +'سيتم <b>تنزيل ملف البيانات</b> على الجهاز، ثم فتح واتساب برسالة جاهزة — أرفق الملف المنزَّل يدوياً في المحادثة.</div>'
       +'<div class="wx6-mut" style="margin-top:10px;white-space:pre-line;border:1px dashed var(--line);border-radius:12px;padding:10px 12px">'+E(cap)+'</div>',
@@ -7855,7 +7855,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
     var today=new Date().toISOString().slice(0,10);
     var projOpts='<option value="">— اختر —</option>'+projectList().map(function(p){
       return '<option'+(p===e.project?' selected':'')+'>'+E(p)+'</option>'; }).join('');
-    openW('➕ إضافة مركبة لـ '+E(e.name_ar||e.iqama),
+    openW('إضافة مركبة لـ '+E(e.name_ar||e.iqama),
       '<div class="wf-grid">'
       +'<div class="wf-field"><label>رقم اللوحة *</label><input id="wv-plate" placeholder="مثال: 1234ABC"></div>'
       +'<div class="wf-field"><label>نوع المركبة</label><input id="wv-type" placeholder="Toyota - Yaris"></div>'
@@ -7905,7 +7905,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
     save();
     closeW();
     try{ openModal(state.current,'veh'); }catch(e2){}
-    T('🚗 تمت إضافة المركبة');
+    T('تمت إضافة المركبة');
   };
 
   function injectAddVeh(){
@@ -7913,7 +7913,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
     if(!pane || document.getElementById('wxAddVeh') || state.current==null) return;
     if(!isAdmin()) return;
     var b=document.createElement('button');
-    b.id='wxAddVeh'; b.className='btn sm'; b.textContent='➕ إضافة مركبة';
+    b.id='wxAddVeh'; b.className='btn sm'; b.textContent='إضافة مركبة';
     b.onclick=window.wx10AddVeh;
     pane.insertBefore(b, pane.firstChild);
   }
@@ -7943,7 +7943,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
     var bar=view.querySelector('.toolbar');
     if(bar && !document.getElementById('wxSideBtn')){
       var btn=document.createElement('button');
-      btn.id='wxSideBtn'; btn.className='btn ghost'; btn.textContent='🗂️ تجميع بالمشاريع';
+      btn.id='wxSideBtn'; btn.className='btn ghost'; btn.textContent='تجميع بالمشاريع';
       btn.onclick=window.wx10ToggleSide;
       bar.appendChild(btn);
     }
@@ -7991,7 +7991,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
   function injectMenu(){
     var dm=document.getElementById('dataMenu'); if(!dm || document.getElementById('wx10Wa')) return;
     var sep=document.createElement('div'); sep.className='sep';
-    var b=document.createElement('button'); b.id='wx10Wa'; b.innerHTML='💾 مشاركة نسخة كاملة (كل البيانات)'; b.onclick=window.wx10Share;
+    var b=document.createElement('button'); b.id='wx10Wa'; b.innerHTML='مشاركة نسخة كاملة (كل البيانات)'; b.onclick=window.wx10Share;
     dm.appendChild(sep); dm.appendChild(b);
   }
 
@@ -8123,7 +8123,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
        المشاركة الأصلية للجهاز خيار داخل الحوار (لمن يريد إرفاق الملف عبر التطبيقات). */
     var nativeBtn = (typeof navigator!=='undefined' && navigator.share) ?
       '<button class="btn ghost" onclick="wx11Native()">تطبيقات الجهاز</button>' : '';
-    openW('📱 مشاركة الموظف',
+    openW('مشاركة الموظف',
       '<div class="wx11-pre" id="wx11Txt">'+E(text)+'</div>'
       +'<div class="wx6-mut" style="margin-top:8px">بيانات أساسية فقط (بدون سجل مالي أو مركبات).<br>'
       +'«واتساب» يرسل الملخّص · «ملف الموظف» ينزّل ملفاً قابلاً للاستيراد في وثيق.</div>',
@@ -8791,7 +8791,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
     chip.className = s;
     chip.title = err || '';
     chip.innerHTML = '<span class="dot"></span>'
-      + (s === 'sync' ? 'جارٍ المزامنة…' : s === 'off' ? 'غير متصل — سيُعاد المحاولة' : ('☁️ متصل' + (lastSync ? ' · ' + lastSync.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' }) : '')))
+      + (s === 'sync' ? 'جارٍ المزامنة…' : s === 'off' ? 'غير متصل — سيُعاد المحاولة' : ('متصل' + (lastSync ? ' · ' + lastSync.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' }) : '')))
       + (issuesCount ? ' <span class="cnt">' + issuesCount + '</span>' : '');
   }
   var menu = null;
@@ -8839,7 +8839,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
         + rows.map(function(r){ return '<tr><td><b>' + esc(r.entity_key) + '</b></td><td>' + esc(r.message) + '</td><td style="white-space:nowrap">' + new Date(r.created_at).toLocaleDateString('ar-SA') + '</td>'
           + (canResolve ? '<td><button class="btn" data-id="' + r.id + '">تم</button></td>' : '') + '</tr>'; }).join('') + '</table>'
         : '<div style="padding:30px;text-align:center"><i class=ai-check></i> لا توجد ملاحظات — كل البيانات متوافقة مع قواعد العمل.</div>';
-      var m = modal('📋 ملاحظات المزامنة (' + rows.length + ')', html);
+      var m = modal('ملاحظات المزامنة (' + rows.length + ')', html);
       m.querySelectorAll('button[data-id]').forEach(function(b){
         b.onclick = function(){ api('PATCH', 'sync_issues?id=eq.' + b.getAttribute('data-id'), { resolved_at: nowIso() }, { Prefer: 'return=minimal' })
           .then(function(){ b.closest('tr').remove(); issuesCount = Math.max(0, issuesCount - 1); setChip('ok'); }); };
@@ -8869,7 +8869,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
             + '<td><input class="a" type="checkbox"' + (u.approved ? ' checked' : '') + (u.id === (sess && sess.user_id) ? ' disabled' : '') + '></td>'
             + '<td><button class="btn">حفظ</button></td></tr>';
         }).join('') + '</table><div style="margin-top:8px;color:#6b7674;font-size:12px">المشاريع المتاحة: ' + esc(projs.join('، ')) + '</div>';
-      var m = modal('👥 المستخدمون والصلاحيات', html);
+      var m = modal('المستخدمون والصلاحيات', html);
       m.querySelectorAll('tr[data-id] .btn').forEach(function(b){
         b.onclick = function(){
           var tr = b.closest('tr'), id = tr.getAttribute('data-id');
@@ -8951,7 +8951,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
           var empty = !r || !r.length, localN = (COLLS[0].list() || []).length;
           if (empty && localN && !window.WF_CLOUD && (me.role === 'admin' || me.role === 'manager')) {
             if (confirm('قاعدة البيانات لا تحتوي أي ' + COLLS[0].label + ' بعد.\nرفع ' + localN + ' ' + COLLS[0].label + ' الموجودين على هذا الجهاز الآن؟')) {
-              note('⬆️ جارٍ رفع البيانات…', 'amber');
+              note('جارٍ رفع البيانات…', 'amber');
               return pushAll(true).then(function(){ pushKv(); note('✅ تم رفع البيانات إلى القاعدة'); });
             }
           } else if (firstRun) { return pushAll(); }
@@ -9124,10 +9124,10 @@ body.wx-card-open #wx4Pill{ display:none !important; }
   var FUEL_FORMS = {
     'new':  { lbl:'🆕 استلام جديد', btn:'استلام جديد - NEW RECEIPT', old:false, nw:true,
               notes:[] },
-    'rep':  { lbl:'🔄 استلام بديل', btn:'استلام بديل - REPLACEMENT', old:true, nw:true,
+    'rep':  { lbl:'استلام بديل', btn:'استلام بديل - REPLACEMENT', old:true, nw:true,
               notes:['حادث - ACCIDENT','صيانة - MAINTENANCE',
                      'استلام السيارة الاصلية - RECEIVE THE ORIGINAL CAR'] },
-    'stop': { lbl:'⏸ إيقاف سيارة', btn:'أيقاف سيارة - STOP CAR', old:true, nw:false,
+    'stop': { lbl:'إيقاف سيارة', btn:'أيقاف سيارة - STOP CAR', old:true, nw:false,
               notes:['توقف عن العمل - STOP WORKING','اجازة - VACATION'] }
   };
   var FUEL_ORDER = ['new', 'rep', 'stop'];
@@ -9378,7 +9378,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
     if (all) all.onclick = function(){
       var t = (root.querySelector('#fxRowText') || {}).textContent || '';
       if (!t.trim()) return note('لا بيانات', 'amber');
-      try { navigator.clipboard.writeText(t); note('📋 نُسخ صفّ الوقود كاملاً', 'green'); }
+      try { navigator.clipboard.writeText(t); note('نُسخ صفّ الوقود كاملاً', 'green'); }
       catch(_){ note('انسخه يدوياً', 'amber'); }
     };
   }
@@ -9637,7 +9637,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
           api('GET', 'employees?select=id&iqama=eq.' + encodeURIComponent(normId(e.iqama))).then(function(r){
             if (!r || !r[0]) throw new Error('الموظف غير موجود في القاعدة');
             return rpc('emp_fix_request', { p_employee: r[0].id, p_changes: ch, p_reason: why });
-          }).then(function(){ note('📝 وصل الطلب للمدير', 'green'); paintFix(e, pane, canEdit); })
+          }).then(function(){ note('وصل الطلب للمدير', 'green'); paintFix(e, pane, canEdit); })
             .catch(function(err){ b.disabled = false; note(idErr(err), 'red'); });
         };
       }).catch(function(){ drop(); });
@@ -9946,7 +9946,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
             var stopped = (e.employment_status === 'salary_only');
             var badge = document.createElement('span'); badge.className = 'chip afx-idbadge';
             if (stopped) {
-              badge.textContent = '⏸ متوقف';
+              badge.textContent = 'متوقف';
               badge.style.cssText = 'background:#f4f2ed;color:#6b7674;font-weight:700';
               meta.appendChild(badge);
             } else if (AFX_NOID) {
@@ -10012,9 +10012,9 @@ body.wx-card-open #wx4Pill{ display:none !important; }
       n.style.cssText = 'margin:8px 0;padding:9px 11px;border:1px solid #f2ddb5;background:#fdf8ef;'
         + 'border-radius:9px;color:#95570f;font-size:12.5px;line-height:1.7';
       n.textContent = lockAll
-        ? '🔒 هذا الموظف معتمد — الاسم والمشروع يُصحَّحان بطلب يعتمده المدير (تبويب «المنصّة» في ملفه)، '
+        ? 'هذا الموظف معتمد — الاسم والمشروع يُصحَّحان بطلب يعتمده المدير (تبويب «المنصّة» في ملفه)، '
           + 'ورقم الإقامة من مدير النظام وحده. بقيّة الحقول مفتوحة وتُحفظ عادي.'
-        : '🔒 رقم الإقامة يُعدَّل من مدير النظام وحده — لأنه مفتاح الربط مع الحضور والسكن والمعرّفات. '
+        : 'رقم الإقامة يُعدَّل من مدير النظام وحده — لأنه مفتاح الربط مع الحضور والسكن والمعرّفات. '
           + 'بقيّة الحقول مفتوحة لك، وكل تعديل يُسجَّل في «الملاحظات» باسمك.';
       var host = first.closest('.wf-form') || first.parentNode.parentNode || mdl;
       host.insertBefore(n, host.firstChild);
@@ -10184,7 +10184,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
         + '<div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap"><input id="asgQ" placeholder="بحث باللوحة أو النوع أو المنطقة" style="flex:1;min-width:180px;padding:8px;border:1px solid #ccc;border-radius:8px">'
         + '<label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" id="asgAll"> كل المشاريع</label></div>'
         + '<div id="asgList" style="max-height:55vh;overflow:auto"></div>';
-      var m = modal('🚗 إسناد مركبة لطلب التفويض', html);
+      var m = modal('إسناد مركبة لطلب التفويض', html);
       var box = m.querySelector('#asgList');
       function render(){
         var q = (m.querySelector('#asgQ').value || '').trim().toUpperCase(), all = m.querySelector('#asgAll').checked;
@@ -10410,7 +10410,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
           CACHE = list || [];
           var pill = document.getElementById('wfDuPill'), panel = document.getElementById('wfDuPanel');
           if (pill){
-            if (CACHE.length){ pill.style.display = 'inline-flex'; pill.innerHTML = '✎ طلبات تحديث بيانات (' + CACHE.length + ')'; }
+            if (CACHE.length){ pill.style.display = 'inline-flex'; pill.innerHTML = 'طلبات تحديث بيانات (' + CACHE.length + ')'; }
             else { pill.style.display = 'none'; if (panel) panel.style.display = 'none'; }
           }
           if (panel && panel.style.display !== 'none') render(CACHE);
@@ -10419,7 +10419,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
     function build(){
       if (document.getElementById('wfDuPill') || !document.body) return;
       css();
-      var pill = document.createElement('button'); pill.id = 'wfDuPill'; pill.innerHTML = '✎ طلبات تحديث بيانات';
+      var pill = document.createElement('button'); pill.id = 'wfDuPill'; pill.innerHTML = 'طلبات تحديث بيانات';
       document.body.appendChild(pill);
       var panel = document.createElement('div'); panel.id = 'wfDuPanel'; panel.style.display = 'none';
       document.body.appendChild(panel);
@@ -11163,7 +11163,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
   function act(a, target, data, why, label){
     if (isMgr()) return RUN[a](target, data, why).then(function(){ materialize(); render(); T('✅ نُفّذ وسُجّل بسببه'); });
     if (pendFor(target)) return Promise.reject(new Error('يوجد طلب معلّق على هذا السجل'));
-    return A.request(a, target, data, why, label).then(function(){ render(); T('📨 أُرسل الطلب للمدير للتعميد'); });
+    return A.request(a, target, data, why, label).then(function(){ render(); T('أُرسل الطلب للمدير للتعميد'); });
   }
   function decide(id, ok){
     var r = A.D.mv[id]; if (!r || r.status !== 'pending' || !isMgr()) return;
@@ -11224,7 +11224,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
   function mvLabel(m){ return (MVL[m.type] || [m.type])[0] + ' ' + m.qty + ' × ' + m.item_name + ' — ' + (m.emp_name || m.iq || ''); }
   function retEditModal(m){
     var st = { to: m.type === 'lost' ? m.from : m.cond, lost: m.type === 'lost' };
-    whyModal('✏️ تعديل ' + mvLabel(m), 'يُلغى الاستلام المسجّل ويُسجَّل من جديد بالحالة الصحيحة، ويُعاد حساب الخصم في الكرت المالي.', false,
+    whyModal('تعديل ' + mvLabel(m), 'يُلغى الاستلام المسجّل ويُسجَّل من جديد بالحالة الصحيحة، ويُعاد حساب الخصم في الكرت المالي.', false,
       function(why){ if (!st.lost && m.type === 'ret' && st.to === m.cond) throw new Error('اختر حالة مختلفة عن المسجّلة'); return act('ret_edit', m.id, { to: st.to, lost: st.lost }, why, mvLabel(m)); },
       function(box){
         function draw(){ box.innerHTML = '<label>الحالة الصحيحة عند الاستلام (كانت عند الموظف ' + A.condTxt(m.from) + ')</label><div class="afc-chips">' + [100, 75, 50, 25, 0].map(function(c){ return '<button type="button" class="afc-chip ' + (!st.lost && st.to === c ? 'on' : '') + '" data-c="' + c + '"' + (c > m.from ? ' disabled' : '') + '>' + A.condTxt(c) + '</button>'; }).join('')
@@ -11235,7 +11235,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
   }
   function useQtyModal(m){
     var inp;
-    whyModal('✏️ تعديل كمية ' + mvLabel(m), 'يُلغى التسليم المسجّل ويُسجَّل بالكمية الصحيحة وبنفس السعر والتاريخ، ويُعاد حساب خصمه.', false,
+    whyModal('تعديل كمية ' + mvLabel(m), 'يُلغى التسليم المسجّل ويُسجَّل بالكمية الصحيحة وبنفس السعر والتاريخ، ويُعاد حساب خصمه.', false,
       function(why){ return act('use_qty', m.id, { qty: Number(inp.value) }, why, mvLabel(m)); },
       function(box){ box.innerHTML = '<label>الكمية الصحيحة (المسجّلة ' + m.qty + ' · المتاح في المخزن ' + A.avail(m.item, m.wh, m.cond) + ')</label><input type="number" min="1" value="' + m.qty + '">'; inp = box.querySelector('input'); });
   }
@@ -11303,7 +11303,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
       it = JSON.parse(JSON.stringify(it)); (it.leg = it.leg || {})[a.name] = n; jobs.push(it);
     }
     jobs.reduce(function(p, it){ return p.then(function(){ return A.saveItem(it); }); }, Promise.resolve())
-      .then(function(){ render(); T(unlink ? 'فُكّ الربط' : '📋 رُحّل ' + n + ' × ' + a.name + ' إلى «عند الموظفين»'); }).catch(function(x){ T('⚠️ ' + x.message); });
+      .then(function(){ render(); T(unlink ? 'فُكّ الربط' : 'رُحّل ' + n + ' × ' + a.name + ' إلى «عند الموظفين»'); }).catch(function(x){ T('⚠️ ' + x.message); });
   }
   /* v140: ترحيل العهد القديمة — كل سجل قديم مربوط بصنف يصير حركة تسليم (out) بنفس القيمة والتاريخ ويخصم من المخزن؛
      ما لا رصيد له يأخذ رصيدا افتتاحيا (open)؛ السجل القديم ينقل الى custody_migrated ولا يحذف؛ اعادة التشغيل آمنة. */
@@ -11455,17 +11455,17 @@ body.wx-card-open #wx4Pill{ display:none !important; }
     on('[data-afcinve]', 'click', function(b){ invModal(b.getAttribute('data-afcinve')); });
     on('[data-afcinvd]', 'click', function(b){ var inv = A.D.inv[b.getAttribute('data-afcinvd')]; if (!inv) return;
       var e = A.invCheck(inv.id, []); if (e) return T('⚠️ ' + e);
-      whyModal('🗑️ حذف الفاتورة ' + inv.no, 'تُعكس كمياتها من المخزن وتُنقل الفاتورة كاملة إلى الأرشيف.', true, function(why){ return act('inv_del', inv.id, null, why, 'فاتورة ' + inv.no + ' — ' + inv.supplier); }); });
-    on('[data-afcsync]', 'click', function(b){ A.syncInvoice(b.getAttribute('data-afcsync')).then(function(){ render(); T('🔄 اكتمل إدخال الفاتورة للمخزن'); }).catch(function(x){ T('⚠️ ' + x.message); }); });
+      whyModal('حذف الفاتورة ' + inv.no, 'تُعكس كمياتها من المخزن وتُنقل الفاتورة كاملة إلى الأرشيف.', true, function(why){ return act('inv_del', inv.id, null, why, 'فاتورة ' + inv.no + ' — ' + inv.supplier); }); });
+    on('[data-afcsync]', 'click', function(b){ A.syncInvoice(b.getAttribute('data-afcsync')).then(function(){ render(); T('اكتمل إدخال الفاتورة للمخزن'); }).catch(function(x){ T('⚠️ ' + x.message); }); });
     on('[data-afcok]', 'click', function(b){ b.disabled = true; decide(b.getAttribute('data-afcok'), true); });
     on('[data-afcno]', 'click', function(b){ b.disabled = true; decide(b.getAttribute('data-afcno'), false); });
     on('[data-afcmve]', 'click', function(b){ var m = A.D.mv[b.getAttribute('data-afcmve')]; if (!m) return; if (m.kind === 'use') useQtyModal(m); else openFor(m.iq, 'edit'); });
     on('[data-afcrte]', 'click', function(b){ var m = A.D.mv[b.getAttribute('data-afcrte')]; if (m) retEditModal(m); });
     on('[data-afcrtd]', 'click', function(b){ var m = A.D.mv[b.getAttribute('data-afcrtd')]; if (!m) return;
-      whyModal('🗑️ حذف ' + mvLabel(m), 'ترجع القطعة إلى عهدة الموظف بحالتها قبل الاستلام، وتخرج من المخزن، ويُلغى خصمها من الكرت المالي.', true, function(why){ return act('ret_del', m.id, null, why, mvLabel(m)); }); });
+      whyModal('حذف ' + mvLabel(m), 'ترجع القطعة إلى عهدة الموظف بحالتها قبل الاستلام، وتخرج من المخزن، ويُلغى خصمها من الكرت المالي.', true, function(why){ return act('ret_del', m.id, null, why, mvLabel(m)); }); });
     on('[data-afcwx]', 'click', function(b){ wxModal(b.getAttribute('data-afcwx')); });
     on('[data-afcmvd]', 'click', function(b){ var m = A.D.mv[b.getAttribute('data-afcmvd')]; if (!m) return;
-      whyModal('🗑️ حذف تسليم: ' + m.qty + ' × ' + m.item_name + ' — ' + (m.emp_name || m.iq), m.kind === 'use' ? 'ترجع الكمية للمخزن ويُلغى خصمها من الكرت المالي.' : 'ترجع القطع التي ما زالت عند الموظف للمخزن بحالتها، بلا خصم.', true,
+      whyModal('حذف تسليم: ' + m.qty + ' × ' + m.item_name + ' — ' + (m.emp_name || m.iq), m.kind === 'use' ? 'ترجع الكمية للمخزن ويُلغى خصمها من الكرت المالي.' : 'ترجع القطع التي ما زالت عند الموظف للمخزن بحالتها، بلا خصم.', true,
         function(why){ return act('mv_cancel', m.id, null, why, 'تسليم ' + m.qty + ' × ' + m.item_name + ' — ' + (m.emp_name || m.iq)); }); });
     if ((x = document.getElementById('afcLgMig'))) x.onclick = function(){ if (isMgr()) legMigModal(); };
     on('[data-afclgs]', 'click', function(b){ legSave(+b.getAttribute('data-afclgs'), false); });
@@ -11489,7 +11489,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
     var e = empBy(S.emp); if (!e) return; var iq = nid(e.iqama), keys = Object.keys(S.sel); busy(true);
     Promise.all(keys.map(function(k){ return A.uploadPhotos(iq, S.sel[k].files.map(function(f){ return f.file; })); }))
       .then(function(ph){ return A.handover({ iq: iq, name: empName(e), wh: whOf(e), src: 'وثيق' }, keys.map(function(k, i){ return { item: k, qty: S.sel[k].qty, cond: S.sel[k].cond, photos: ph[i] }; })); })
-      .then(function(){ done('📦 تم التسليم من وثيق'); }).catch(fail);
+      .then(function(){ done('تم التسليم من وثيق'); }).catch(fail);
   }
   function doRet(){
     var e = empBy(S.emp); if (!e) return; var iq = nid(e.iqama), keys = Object.keys(S.ret); busy(true);
@@ -11501,7 +11501,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
     var e = empBy(S.emp); if (!e) return; var iq = nid(e.iqama); busy(true);
     try {
       A.edit({ iq: iq, name: empName(e) }, Object.keys(S.ed).map(function(k){ var a = S.ed[k]; return { uid: k, k: a.k, to: a.to, to_name: a.k === 'xfer' ? empName(empBy(a.to)) : '', reason: a.reason.trim() }; }))
-        .then(function(){ done('✏️ اعتُمد التعديل وسُجّل بسببه'); }).catch(fail);
+        .then(function(){ done('اعتُمد التعديل وسُجّل بسببه'); }).catch(fail);
     } catch(x){ fail(x); }
   }
 
@@ -11517,7 +11517,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
   var EMO = { 'معدات': '📦', 'سلامة': '⛑️', 'أجهزة': '📱', 'أدوات': '🧰', 'زي': '👕' };
   function itemModal(id){
     var it = id ? JSON.parse(JSON.stringify(A.item(id))) : { name: '', cat: 'معدات', kind: 'ret', by: 'f', emp: '', min: 5 };
-    var m = modal(id ? '✏️ تعديل صنف' : '➕ صنف جديد',
+    var m = modal(id ? '✏️ تعديل صنف' : 'صنف جديد',
       '<div class="afc-note">' + (id ? 'تغيير سعر الموظف يُطبَّق على التسليم القادم فقط، ولا يغيّر عهداً أو خصومات سابقة.' : 'أصناف «الأسطول» تظهر في التأكيد الأخير لتسليم المركبة واستلامها، وأصناف «وثيق» في عمليات العهدة هنا.') + '</div>'
       + '<div class="wf-grid"><div class="wf-field"><label>اسم الصنف</label><input id="afcIN" value="' + E(it.name) + '"></div>'
       + '<div class="wf-field"><label>الفئة</label><select id="afcIC">' + Object.keys(EMO).map(function(c){ return '<option' + (c === it.cat ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></div>'
@@ -11552,7 +11552,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
     var old = id ? A.D.inv[id] : null, whs = Object.keys(A.WH_NAMES).concat(whList()).filter(function(v, i, a){ return a.indexOf(v) === i; });
     var I = old ? { sup: old.supplier, no: old.no, date: old.date, vat: !!old.vat, file: null, why: '', lines: (old.lines || []).map(function(l){ return { name: (A.item(l.item) || {}).name || '', wh: A.lwh(old, l), qty: l.qty, price: l.price }; }) }
                 : { sup: '', no: '', date: A.today(), vat: true, file: null, why: '', lines: [{ name: '', wh: S.wh || 'RIYADH', qty: 1, price: '' }] };
-    var m = modal(old ? '✏️ تعديل الفاتورة ' + E(old.no) : '🧾 فاتورة شراء', '', '<span class="afc-sm afc-muted">' + (old ? (isMgr() ? 'يُسجَّل التعديل بسببه' : 'يُنفَّذ بعد تعميد المدير') : 'تدخل الكميات المخزن مباشرة بتاريخ الفاتورة') + '</span><button class="btn" id="afcVS">' + (old ? (isMgr() ? 'حفظ التعديل' : 'إرسال للمدير للتعميد') : 'حفظ وإدخال للمخزن') + '</button>');
+    var m = modal(old ? 'تعديل الفاتورة ' + E(old.no) : 'فاتورة شراء', '', '<span class="afc-sm afc-muted">' + (old ? (isMgr() ? 'يُسجَّل التعديل بسببه' : 'يُنفَّذ بعد تعميد المدير') : 'تدخل الكميات المخزن مباشرة بتاريخ الفاتورة') + '</span><button class="btn" id="afcVS">' + (old ? (isMgr() ? 'حفظ التعديل' : 'إرسال للمدير للتعميد') : 'حفظ وإدخال للمخزن') + '</button>');
     m.style.maxWidth = '820px';
     /* صنف جديد مكرر في أكثر من بند: يكفي إدخال سعره مرة واحدة */
     function twin(i){ var n = norm(I.lines[i].name); for (var k = 0; k < I.lines.length; k++) if (k !== i && norm(I.lines[k].name) === n && Number(I.lines[k].emp) > 0) return I.lines[k]; return null; }
@@ -11606,12 +11606,12 @@ body.wx-card-open #wx4Pill{ display:none !important; }
           return act('inv_edit', old.id, data, String(I.why).trim(), 'فاتورة ' + old.no + ' — ' + old.supplier); }
         var up = (I.file && window.WF_STORE) ? (function(){ var p = 'custody/invoices/' + Date.now().toString(36) + '-' + String(I.file.name || 'f').replace(/[^\w.\-]/g, '_'); return WF_STORE.upload(p, I.file).then(function(){ return p; }).catch(function(){ T('⚠️ تعذّر رفع المرفق — ستُحفظ الفاتورة بدونه'); return null; }); })() : Promise.resolve(null);
         return up.then(function(path){ return A.saveInvoice({ no: no, supplier: sup, date: I.date, vat: !!I.vat, lines: lines, file: path }); })
-          .then(function(inv){ S.io[inv.id] = true; render(); T('🧾 حُفظت الفاتورة ' + inv.no + ' ودخلت المخزن'); });
+          .then(function(inv){ S.io[inv.id] = true; render(); T('حُفظت الفاتورة ' + inv.no + ' ودخلت المخزن'); });
       }).then(closeM).catch(function(x){ b.disabled = false; b.textContent = lbl; render(); T('⚠️ ' + (x && x.message || 'تعذّر الحفظ')); });
     };
   }
   function photoModal(mv){
-    if (!mv) return; var m = modal('📷 صور: ' + E(mv.item_name) + ' — ' + E(mv.emp_name || ''), '<div class="afc-ph" id="afcPH">جارٍ التحميل…</div>', '<button class="btn ghost" id="afcPX">إغلاق</button>');
+    if (!mv) return; var m = modal('صور: ' + E(mv.item_name) + ' — ' + E(mv.emp_name || ''), '<div class="afc-ph" id="afcPH">جارٍ التحميل…</div>', '<button class="btn ghost" id="afcPX">إغلاق</button>');
     m.querySelector('#afcPX').onclick = closeM;
     Promise.all((mv.photos || []).map(function(p){ return WF_STORE.sign(p).catch(function(){ return ''; }); })).then(function(urls){
       m.querySelector('#afcPH').innerHTML = urls.filter(Boolean).map(function(u){ return '<a href="' + u + '" target="_blank"><img src="' + u + '" style="width:150px;height:150px"></a>'; }).join('') || 'تعذّر تحميل الصور';
@@ -11653,7 +11653,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
       if (!canView()) return T('للمدراء والمالية فقط');
       if (linked(id)) { T('سجل مرتبط بالمخزن — احذف تسليمه من «سجل الحركات»'); try { go('wx5_custody'); } catch(e){} return; }
       var e = empBy(iq), c = e && (e.custody || []).filter(function(x){ return x && x.id === id; })[0]; if (!c) return;
-      whyModal('🗑️ حذف العهدة «' + c.item + '» — ' + empName(e), 'يُنقل السجل كاملاً إلى أرشيف المحذوفات.', true, function(why){ return act('leg_del', id, { iq: nid(iq), id: id }, why, 'عهدة «' + c.item + '» — ' + empName(e)); });
+      whyModal('حذف العهدة «' + c.item + '» — ' + empName(e), 'يُنقل السجل كاملاً إلى أرشيف المحذوفات.', true, function(why){ return act('leg_del', id, { iq: nid(iq), id: id }, why, 'عهدة «' + c.item + '» — ' + empName(e)); });
     });
     wrap('wx5AddCustody', function(o, idx){
       if (idx != null && emps()[idx]) return openFor(emps()[idx].iqama, 'out');
@@ -11828,7 +11828,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
       + (kind === 'paid' ? 'صُرفت' : 'اعتُمدت') + '</th><th>المصدر / السبب</th><th></th></tr></thead><tbody>'
       + L.map(function(x){ var a = x.a, e = x.e, act = '';
           if (canPay()) {
-            if (kind === 'wait') act = a.status !== 'approved' ? '<span style="color:var(--muted)">بانتظار التعميد</span>' : a.sa_id ? btn(a.sa_id, 'pay', 'ok', '💵 تم الصرف') + btn(a.sa_id, 'void', 'bad', 'إلغاء')
+            if (kind === 'wait') act = a.status !== 'approved' ? '<span style="color:var(--muted)">بانتظار التعميد</span>' : a.sa_id ? btn(a.sa_id, 'pay', 'ok', 'تم الصرف') + btn(a.sa_id, 'void', 'bad', 'إلغاء')
               : '<button class="wx5-mini ok" onclick="wxAdvPaidLocal(' + (state.employees || []).indexOf(e) + ',' + advs(e).indexOf(a) + ')">تم الصرف</button>';
             else if (kind === 'paid') act = (a.sa_id && a.paid_srv) ? btn(a.sa_id, 'reopen', '', '↩ تراجع عن الصرف') : '';
             else act = btn(a.sa_id, 'reopen', '', '↩ إرجاعها معلّقة');
@@ -12429,6 +12429,6 @@ body.wx-card-open #wx4Pill{ display:none !important; }
   patch(); setInterval(patch, 3000);
 })();
 </script>
-<script src="motion.js?v=20261231193000" defer></script>
+<script src="motion.js?v=20261231200000" defer></script>
 </body>
 </html>

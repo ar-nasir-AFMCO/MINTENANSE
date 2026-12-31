@@ -989,7 +989,7 @@ function kmFreshness(){
   if (!/bridge/.test(location.hash) || !window.opener) return;
   var ORIGIN='https://courier-keemart.mykeeta.com', KINDS=['attendance','board','branch','riders'], got=0, days=0;
   function say(t){ var bn=document.getElementById('kmBanner'); if(bn){ bn.className='banner'; bn.textContent=t; } }
-  say('⚙️ وضع الجسر: بانتظار البيانات من بوابة كيمارت… لا تقفل هذه النافذة.');
+  say('وضع الجسر: بانتظار البيانات من بوابة كيمارت… لا تقفل هذه النافذة.');
   window.addEventListener('message', function(e){
     if (e.origin!==ORIGIN) return;
     var m=e.data||{};
@@ -997,7 +997,7 @@ function kmFreshness(){
     if (m.type!=='km-push' || !Array.isArray(m.rows) || KINDS.indexOf(m.kind)<0) return;
     sbRpc('keemart_upsert', { p_kind:m.kind, p_rows:m.rows }).then(function(r){
       got += (r && r.rows) || 0; days++;
-      say('⚙️ وضع الجسر: حُفظ '+(m.tag||'')+' — المجموع '+got.toLocaleString('ar-EG')+' صف');
+      say('وضع الجسر: حُفظ '+(m.tag||'')+' — المجموع '+got.toLocaleString('ar-EG')+' صف');
       e.source.postMessage({type:'km-ack', tag:m.tag, ok:true, rows:(r&&r.rows)||0}, ORIGIN);
     }).catch(function(err){
       e.source.postMessage({type:'km-ack', tag:m.tag, ok:false, err:String(err&&err.message||err)}, ORIGIN);
@@ -1620,6 +1620,6 @@ document.getElementById('clr').addEventListener('click', function(){
 render();
 
 </script>
-<script src="motion.js?v=20261231193000" defer></script>
+<script src="motion.js?v=20261231200000" defer></script>
 </body>
 </html>

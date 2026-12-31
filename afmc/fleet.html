@@ -1575,7 +1575,7 @@ function persist(){
 }
 function updateSaveLabel(){
   const el=document.getElementById('save-label');
-  if(el) el.textContent='💾 محفوظ '+new Date().toLocaleTimeString('ar-SA');
+  if(el) el.textContent='محفوظ '+new Date().toLocaleTimeString('ar-SA');
 }
 
 function logEv(type,plate,data){
@@ -1600,7 +1600,7 @@ function spSync(el){
 }
 document.addEventListener('click',function(e){ var dd=document.getElementById('spDD'); if(dd && !dd.contains(e.target)) dd.classList.remove('open'); });
 /* ── مشاركة المركبة / السجل / السائق (مرتبطة برقم الإقامة) ── */
-function fosCopy(t){ try{ navigator.clipboard.writeText(t); if(window.showToast)showToast('📋 تم النسخ للمشاركة','green'); }catch(_){ if(window.showToast)showToast('انسخ يدويًا','amber'); } }
+function fosCopy(t){ try{ navigator.clipboard.writeText(t); if(window.showToast)showToast('تم النسخ للمشاركة','green'); }catch(_){ if(window.showToast)showToast('انسخ يدويًا','amber'); } }
 function fosShare(text,title){ try{ if(navigator.share){ navigator.share({title:title||'Fleet OS',text:text}).catch(function(){ fosCopy(text); }); return; } }catch(_){} fosCopy(text); }
 function _fosClean(x){ return String(x==null?'':x).replace(/\.0$/,''); }
 function fosShareVehicle(plate){
@@ -1713,7 +1713,7 @@ function applyFilters(){
   if(hasDateFilter){
     const typeLabel={receive:'الاستلام',deliver:'التسليم',any:'أي تاريخ'}[fDateType];
     infoEl.style.display='block';
-    infoEl.textContent=`🔍 ${filtered.length} مركبة · فلتر ${typeLabel}: ${dateFrom||'…'} → ${dateTo||'اليوم'}`;
+    infoEl.textContent=`${filtered.length} مركبة · فلتر ${typeLabel}: ${dateFrom||'…'} → ${dateTo||'اليوم'}`;
   } else {
     infoEl.style.display='none';
   }
@@ -1913,7 +1913,7 @@ function cardHTML(v){
 // ═══════════ RENDER TABLE ═══════════
 function renderTable(){
   const tb=document.getElementById('tableBody');
-  const SL={assigned:'✅ مُسند',available:'🔵 متاح',workshop:'🔧 ورشة',stopped:'⏸ متوقف'};
+  const SL={assigned:'✅ مُسند',available:'متاح',workshop:'ورشة',stopped:'متوقف'};
   if(!filtered.length){tb.innerHTML=`<tr><td colspan="11"><div class="empty"><div class="empty-ic"><i class=ai-search></i></div>لا نتائج</div></td></tr>`;return;}
   tb.innerHTML=filtered.map(v=>{
     const d=v.current_driver;
@@ -1953,7 +1953,7 @@ function openPanel(plate, tab=0){
 }
 function renderPanelHeader(v){
   document.getElementById('ph-plate').textContent=v.plate;
-  document.getElementById('ph-sub').textContent=`${v.vehicle_type} · ${v.rental_office} · ${v.sheet==='CAR'?'🚗 سيارة':'🏍 دباب'}`;
+  document.getElementById('ph-sub').textContent=`${v.vehicle_type} · ${v.rental_office} · ${v.sheet==='CAR'?'🚗 سيارة':'دباب'}`;
   const sb=SB[v.vehicle_status];
   document.getElementById('ph-tags').innerHTML=`
     <span class="tag">${v.fuel.trim()||'—'}</span>
@@ -2019,7 +2019,7 @@ function buildOverview(v){
     <div class="psect-title">تفاصيل المركبة</div>
     <div class="kv-grid">
       <div class="kv"><div class="kv-l">اللوحة</div><div class="kv-v mono" style="font-size:16px;letter-spacing:2px">${v.plate}</div></div>
-      <div class="kv"><div class="kv-l">النوع</div><div class="kv-v">${v.sheet==='CAR'?'🚗 سيارة':'🏍 دباب'}</div></div>
+      <div class="kv"><div class="kv-l">النوع</div><div class="kv-v">${v.sheet==='CAR'?'🚗 سيارة':'دباب'}</div></div>
       <div class="kv"><div class="kv-l">الطراز</div><div class="kv-v">${v.vehicle_type||'—'}</div></div>
       <div class="kv"><div class="kv-l">الوقود</div><div class="kv-v">${v.fuel||'—'}</div></div>
       <div class="kv"><div class="kv-l">مكتب الإيجار</div><div class="kv-v">${v.rental_office||'—'}</div></div>
@@ -2171,7 +2171,7 @@ function buildHistoryPanel(v){
             <div class="tl-info">
               <div class="tl-head">
                 ${h.name_ar||h.name_en||'سائق'}
-                <span class="tl-status ${isA?'tls-active':'tls-stopped'}">${isA?'✅ نشط':'⏸ انتهى'}</span>
+                <span class="tl-status ${isA?'tls-active':'tls-stopped'}">${isA?'✅ نشط':'انتهى'}</span>
                 <button class="btn" style="margin-right:auto;padding:2px 8px;font-size:11px" onclick="openDriverEdit('${v.plate}',${hi})">تعديل</button>
                 <button class="fos-share" title="مشاركة السجل" onclick="event.stopPropagation();fosShareRecord('${v.plate}',${hi})">السجل</button>
                 <button class="fos-share fos-drv" title="مشاركة بيانات السائق" onclick="event.stopPropagation();fosShareDriver('${v.plate}',${hi})">السائق</button>
@@ -2399,7 +2399,7 @@ async function submitAssign(plate){
   v.project=nd.project;v.area=nd.area;
   logEv('driver_assign',plate,{name_ar:nd.name_ar,iq,date:nd.date_receive});
   persist();applyFilters();refreshPanel();
-  showToast(`🔒 تم قفل الملف وتخصيص ${nd.name_ar} للمركبة ${plate}`,'green');
+  showToast(`تم قفل الملف وتخصيص ${nd.name_ar} للمركبة ${plate}`,'green');
   // Open WhatsApp with full driver details
   sendDriverWhatsApp(plate, nd);
 }
@@ -2437,7 +2437,7 @@ async function sendWorkshop(plate){
   v.vehicle_status='workshop';v.workshop_date=today();v.workshop_notes=note||'';
   logEv('workshop_enter',plate,{date:today(),notes:note});
   persist();applyFilters();
-  showToast('🔧 تم إرسال المركبة للورشة','amber');
+  showToast('تم إرسال المركبة للورشة','amber');
   sendUpdateEmail(plate,'دخول الورشة',`التاريخ: ${today()}\nملاحظات: ${note||'—'}`);
 }
 async function exitWorkshop(plate){
@@ -2459,7 +2459,7 @@ async function setAvailable(plate){
   v.vehicle_status='available';
   logEv('status_change',plate,{status:'available'});
   persist();applyFilters();
-  showToast('🔵 المركبة متاحة في المكتب','green');
+  showToast('المركبة متاحة في المكتب','green');
 }
 async function changeStatus(plate,newStatus){
   const v=vehicles.find(x=>x.plate===plate);
@@ -2543,7 +2543,7 @@ document.addEventListener('click',function(e){
 function updateWorkshopNotes(plate){
   const v=vehicles.find(x=>x.plate===plate);
   const notes=document.getElementById('ws-notes-upd')?.value||'';
-  if(v){v.workshop_notes=notes;persist();showToast('💾 تم حفظ الملاحظات','green');}
+  if(v){v.workshop_notes=notes;persist();showToast('تم حفظ الملاحظات','green');}
 }
 
 // ═══════════ ADD VEHICLE ═══════════
@@ -2937,7 +2937,7 @@ async function saveOfficeEdit(name){
     typeRates:collectTypeRates(document.getElementById('oep')),
   };
   saveOffices();renderOfficeMgr();
-  showToast('💾 تم حفظ بيانات المكتب','green');
+  showToast('تم حفظ بيانات المكتب','green');
 }
 
 function newOfficeForm(){
@@ -3123,8 +3123,8 @@ function updateTabBadges(v){
   const acc=(v.accidents||[]).length;
   const tDmg=document.getElementById('ptab-dmg');
   const tAcc=document.getElementById('ptab-acc');
-  if(tDmg)tDmg.innerHTML=`🔨 التلفيات${dmg?` <span class="ptab-badge">${dmg}</span>`:''}`;
-  if(tAcc)tAcc.innerHTML=`💥 الحوادث${acc?` <span class="ptab-badge" style="background:var(--amber-l)">${acc}</span>`:''}`;
+  if(tDmg)tDmg.innerHTML=`التلفيات${dmg?` <span class="ptab-badge">${dmg}</span>`:''}`;
+  if(tAcc)tAcc.innerHTML=`الحوادث${acc?` <span class="ptab-badge" style="background:var(--amber-l)">${acc}</span>`:''}`;
 }
 
 // ── DAMAGES PANEL ──
@@ -3145,7 +3145,7 @@ function buildDamagesPanel(v){
       <div class="incident-card">
         <div class="incident-card-head">
           <div style="display:flex;align-items:center;gap:8px">
-            <span class="incident-badge ${d.status==='completed'?'incident-badge-ok':''}">${d.status==='completed'?'✅ مُصلح':'🔨 تلف'}</span>
+            <span class="incident-badge ${d.status==='completed'?'incident-badge-ok':''}">${d.status==='completed'?'✅ مُصلح':'تلف'}</span>
             <span style="font-size:12px;font-weight:600;color:var(--t1)">${d.date||'—'}</span>
           </div>
           <div style="display:flex;gap:6px">
@@ -3250,7 +3250,7 @@ function submitDamage(plate){
   logEv('damage_add',plate,{date:d.date,desc:d.description,iqama});
   persist();
   const warnMsg=iqama&&iqDmgs.total>0?` — ⚠️ رقم الإقامة ${iqama} له ${iqDmgs.total} تلف سابق`:'';
-  showToast(`🔨 تم تسجيل التلف${warnMsg}`,'amber');
+  showToast(`تم تسجيل التلف${warnMsg}`,'amber');
   sendUpdateEmail(plate,'تسجيل تلف',`التاريخ: ${d.date}\nالوصف: ${d.description}\nالتكلفة: ${d.cost||0} ر.س\nرقم الإقامة: ${iqama||'—'}`);
   document.getElementById('damage-form-wrap').innerHTML='';
   refreshPanel();
@@ -3262,7 +3262,7 @@ function deleteDamage(plate,idx){
   if(!confirm('هل تريد حذف سجل التلف؟'))return;
   v.damages.splice(idx,1);
   persist();refreshPanel();
-  showToast('🗑 تم حذف سجل التلف','amber');
+  showToast('تم حذف سجل التلف','amber');
 }
 
 // ── ACCIDENTS PANEL ──
@@ -3277,7 +3277,7 @@ function buildAccidentsPanel(v){
       <div class="incident-card">
         <div class="incident-card-head">
           <div style="display:flex;align-items:center;gap:8px">
-            <span class="incident-badge incident-badge-acc ${a.status==='closed'?'incident-badge-ok':''}">${a.status==='closed'?'✅ مغلق':'💥 حادثة'}</span>
+            <span class="incident-badge incident-badge-acc ${a.status==='closed'?'incident-badge-ok':''}">${a.status==='closed'?'✅ مغلق':'حادثة'}</span>
             <span style="font-size:12px;font-weight:600;color:var(--t1)">${a.date||'—'}</span>
             ${a.location?`<span style="font-size:11px;color:var(--t3)"><i class=ai-pin></i> ${a.location}</span>`:''}
           </div>
@@ -3375,7 +3375,7 @@ function submitAccident(plate){
   v.accidents.push(a);
   logEv('accident_add',plate,{date:a.date,desc:a.description});
   persist();
-  showToast('💥 تم تسجيل الحادثة','amber');
+  showToast('تم تسجيل الحادثة','amber');
   sendUpdateEmail(plate,'تسجيل حادثة',`التاريخ: ${a.date}\nالموقع: ${a.location||'—'}\nالوصف: ${a.description}\nالتكلفة: ${a.cost||0} ر.س\nرقم البلاغ: ${a.police_report||'—'}`);
   document.getElementById('accident-form-wrap').innerHTML='';
   refreshPanel();
@@ -3387,7 +3387,7 @@ function deleteAccident(plate,idx){
   if(!confirm('هل تريد حذف سجل الحادثة؟'))return;
   v.accidents.splice(idx,1);
   persist();refreshPanel();
-  showToast('🗑 تم حذف سجل الحادثة','amber');
+  showToast('تم حذف سجل الحادثة','amber');
 }
 
 // ── STOLEN VEHICLE ──
@@ -3567,11 +3567,11 @@ async function restoreFileHandle(){
     if(perm==='granted'){
       _fsFileHandle=h;
       updateSaveStatus();
-      showToast('🔗 تم استعادة ملف الحفظ: '+h.name,'green');
+      showToast('تم استعادة ملف الحفظ: '+h.name,'green');
     } else {
       // الإذن منتهٍ — نطلبه عند أول تفاعل للمستخدم
       window._pendingHandle = h;
-      showToast('🔑 انقر على "💾 الحفظ" لإعادة تفعيل الحفظ التلقائي','amber');
+      showToast('انقر على "الحفظ" لإعادة تفعيل الحفظ التلقائي','amber');
     }
   }catch(e){ idbClearHandle(); }
 }
@@ -3720,12 +3720,12 @@ function openDataManager(){
           </div>
           <div style="font-size:12px;color:var(--t2);margin-bottom:10px">
             ${hasHandle
-              ?`📄 الملف: <strong>${fname}</strong><br><span style="font-size:11px;color:var(--t3)">يحفظ تلقائياً عند كل تغيير + يتذكر الملف بين الجلسات</span>`
+              ?`الملف: <strong>${fname}</strong><br><span style="font-size:11px;color:var(--t3)">يحفظ تلقائياً عند كل تغيير + يتذكر الملف بين الجلسات</span>`
               :`<span style="color:var(--t3)">اختر ملفاً لتفعيل الحفظ التلقائي المستمر.<br>الآن: البيانات محفوظة في ذاكرة المتصفح فقط.</span>`}
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button class="btn btn-${hasHandle?'green':'amber'}" onclick="setupSaveFolder();document.getElementById('${mid}').remove()">${hasHandle?'🔄 تغيير الملف':'📁 إعداد ملف الحفظ'}</button>
-            ${hasHandle?`<button class="btn btn-green" onclick="_writeToHandle().then(ok=>ok&&showToast('💾 تم الحفظ','green'));document.getElementById('${mid}').remove()">💾 حفظ الآن</button>`:''}
+            <button class="btn btn-${hasHandle?'green':'amber'}" onclick="setupSaveFolder();document.getElementById('${mid}').remove()">${hasHandle?'🔄 تغيير الملف':'إعداد ملف الحفظ'}</button>
+            ${hasHandle?`<button class="btn btn-green" onclick="_writeToHandle().then(ok=>ok&&showToast('تم الحفظ','green'));document.getElementById('${mid}').remove()">💾 حفظ الآن</button>`:''}
           </div>
         </div>
 
@@ -3918,7 +3918,7 @@ function updateFolderBtn(){
     btn.className='btn btn-green';
     btn.title='انقر لتغيير ملف الحفظ';
   }else{
-    btn.textContent='📁 إعداد ملف الحفظ';
+    btn.textContent='إعداد ملف الحفظ';
     btn.className='btn btn-amber';
     btn.title='اختر ملف الحفظ التلقائي';
   }
@@ -3958,7 +3958,7 @@ function filterSupervisors(){
   fStatus='';document.querySelectorAll('.sp').forEach(s=>s.classList.remove('active'));
   const allPill=document.querySelector('.sp-all');if(allPill)allPill.classList.add('active');
   applyFilters();
-  showToast('🛠 عرض مركبات مشروع المشرفين والصيانة','green');
+  showToast('عرض مركبات مشروع المشرفين والصيانة','green');
 }
 
 // ═══════════ القوائم القابلة للتوسعة (مناطق/مدن/مشاريع/أنواع المركبات) ═══════════
@@ -4090,7 +4090,7 @@ async function saveVehicleEdit(plate){
   v.project=document.getElementById('ev-pr').value;
   v.area=document.getElementById('ev-area').value;
   persist();applyFilters();refreshPanel();
-  showToast(`💾 تم تحديث بيانات المركبة ${plate}`,'green');
+  showToast(`تم تحديث بيانات المركبة ${plate}`,'green');
 }
 
 // ═══════════ مدير القوائم (مناطق/مدن/مشاريع/أنواع/مكاتب) ═══════════
@@ -4098,7 +4098,7 @@ function openListsManager(){
   currentPlate='__LISTS__';
   document.getElementById('panelOverlay').classList.add('open');
   const p=document.getElementById('panel');p.style.display='flex';
-  document.getElementById('ph-plate').textContent='⚙️ إدارة القوائم';
+  document.getElementById('ph-plate').textContent='إدارة القوائم';
   document.getElementById('ph-sub').textContent='المناطق · المدن · المشاريع · أنواع المركبات · المكاتب';
   document.getElementById('ph-tags').innerHTML='';
   document.querySelectorAll('#panelTabs .ptab').forEach(t=>{t.style.display='none';});
@@ -4255,7 +4255,7 @@ function openDriverPicker(plate){
           <div style="font-weight:700;font-size:14px">اختر سائقاً من السجل</div>
           <div style="font-size:11px;color:var(--t3)">${db.length} سائق محفوظ في قاعدة البيانات</div>
         </div>
-        <input id="${mid}_s" placeholder="🔍 بحث باسم أو إقامة أو جوال..."
+        <input id="${mid}_s" placeholder="بحث باسم أو إقامة أو جوال..."
           style="padding:6px 10px;background:var(--bg3);border:1px solid var(--b1);border-radius:8px;color:var(--t1);font-family:inherit;font-size:12px;outline:none;width:220px"
           oninput="(function(v){
             document.querySelectorAll('#${mid} tbody tr').forEach(r=>{
@@ -4709,7 +4709,7 @@ async function confirmDriverEdit(plate, idx){
   const md=document.getElementById('driverEditModal'); if(md) md.remove();
   if(typeof refreshPanel==='function') refreshPanel();
   applyFilters();
-  showToast('💾 تم حفظ بيانات السائق','green');
+  showToast('تم حفظ بيانات السائق','green');
 }
 
 // ───── (3) بيانات الوقود في كل التقارير ─────
@@ -4762,7 +4762,7 @@ async function handleDriverPhoto(input, hiddenId, wrapId){
     const pv=document.getElementById(hiddenId+'-preview');
     if(pv) pv.innerHTML=`<div class="photo-preview" style="max-width:200px;margin-top:4px"><img src="${r.dataUrl}" onclick="showLightbox('${r.dataUrl}')" title="انقر للتكبير" style="max-width:100%;max-height:120px;border-radius:6px"></div>`;
     _upZoneDone(wrapId,'تم رفع الصورة');
-    showToast('📷 تم إرفاق الصورة','green');
+    showToast('تم إرفاق الصورة','green');
   }catch(e){ showToast('⚠️ تعذّر قراءة الصورة','red'); }
 }
 async function handleDamageInvoice(input){
@@ -4792,7 +4792,7 @@ async function handleAccidentFile(input){
       ? `<div class="pdf-preview" style="margin-top:4px"><i class=ai-file></i> <a href="${r.dataUrl}" download="${r.name}">${r.name}</a></div>`
       : `<div class="photo-preview" style="max-width:200px;margin-top:4px"><img src="${r.dataUrl}" onclick="showLightbox('${r.dataUrl}')" title="انقر للتكبير" style="max-width:100%;max-height:120px;border-radius:6px"></div>`;
     _upZoneDone('uz-acc-wrap','تم رفع الملف');
-    showToast('📎 تم إرفاق ملف الحادثة','green');
+    showToast('تم إرفاق ملف الحادثة','green');
   }catch(e){ showToast('⚠️ تعذّر قراءة الملف','red'); }
 }
 
@@ -4983,7 +4983,7 @@ async function handleAccidentFile(input){
     if(!document.body){ return setTimeout(mountUI,300); }
     var btn=document.createElement('button');
     btn.className='wfi-btn'; btn.id='wfiBtn';
-    btn.innerHTML='⚙️ الصلاحيات والتكامل';
+    btn.innerHTML='الصلاحيات والتكامل';
     btn.onclick=openPanel;
     document.body.appendChild(btn);
 
@@ -5696,7 +5696,7 @@ async function handleAccidentFile(input){
         document.body.style.paddingTop='34px';
       }
       var parts=[]; if(u.project) parts.push('مشروع: '+u.project); if(u.section) parts.push('قسم: '+u.section);
-      ex.innerHTML='🔒 نطاق محدود — معروض لك فقط ('+parts.join(' / ')+')';
+      ex.innerHTML='نطاق محدود — معروض لك فقط ('+parts.join(' / ')+')';
     }catch(e){}
   }
 
@@ -5942,7 +5942,7 @@ async function handleAccidentFile(input){
   function updateOnlineBadge(){
     getOnline().then(function(list){
       var b=document.getElementById('wfiBtn'); if(!b) return;
-      var base='⚙️ الصلاحيات والتكامل';
+      var base='الصلاحيات والتكامل';
       b.innerHTML=base+(list.length?(' <span style="background:#1d6b45;color:#fff;border-radius:999px;padding:1px 7px;font-size:11px"><i class=ai-on></i> '+list.length+'</span>'):'');
     }).catch(function(){});
   }
@@ -6166,7 +6166,7 @@ async function handleAccidentFile(input){
     var btn = document.createElement('button');
     btn.setAttribute('data-view', 'wf_payroll');
     btn.id = 'wfPayrollTab';
-    btn.textContent = '📑 ملفات الرواتب';
+    btn.textContent = 'ملفات الرواتب';
     btn.style.display = 'none';
     nav.appendChild(btn);
     btn.onclick = function(){ if(!wfIsAdmin()) return; try{ window.go('wf_payroll'); }catch(_){} };
@@ -6293,7 +6293,7 @@ async function handleAccidentFile(input){
         });
         try{ cloudPost(_wfReqKey, list); }catch(_){}
         _wfPendingReq[nid] = true;
-        try{ toast('🚗 تم إرسال طلب تفويض مركبة إلى الأسطول'); }catch(_){}
+        try{ toast('تم إرسال طلب تفويض مركبة إلى الأسطول'); }catch(_){}
         wfDecorateCards();
       }).catch(function(){ try{ toast('تعذّر إرسال الطلب — تأكد من الاتصال'); }catch(_){} });
     }catch(e2){}
@@ -6323,7 +6323,7 @@ async function handleAccidentFile(input){
         meta.appendChild(b); existing = b;
       }
       existing.setAttribute('data-pending', pending ? '1' : '0');
-      existing.textContent = pending ? '✅ تم طلب التفويض' : '🚗 طلب تفويض';
+      existing.textContent = pending ? '✅ تم طلب التفويض' : 'طلب تفويض';
       existing.classList.toggle('wf-reqbtn-on', pending);
     });
   }
@@ -6412,7 +6412,7 @@ async function handleAccidentFile(input){
         /* AFMC Cloud: لا حذف صامت للطلبات — القاعدة ترفض الطلب بسبب واضح في الصندوق الموحّد */
         var pill = document.getElementById('wfReqPill');
         if(pill){
-          if(pending.length){ pill.style.display = 'inline-flex'; pill.innerHTML = '🔔 طلبات تفويض (' + pending.length + ')'; }
+          if(pending.length){ pill.style.display = 'inline-flex'; pill.innerHTML = 'طلبات تفويض (' + pending.length + ')'; }
           else { pill.style.display = 'none'; var pn = document.getElementById('wfReqPanel'); if(pn) pn.style.display = 'none'; }
         }
         var pn2 = document.getElementById('wfReqPanel');
@@ -6424,7 +6424,7 @@ async function handleAccidentFile(input){
   function wfBuildFleetReqWidget(){
     if(document.getElementById('wfReqPill') || !document.body) return;
     wfReqStyles();
-    var pill = document.createElement('button'); pill.id = 'wfReqPill'; pill.innerHTML = '🔔 طلبات تفويض';
+    var pill = document.createElement('button'); pill.id = 'wfReqPill'; pill.innerHTML = 'طلبات تفويض';
     document.body.appendChild(pill);
     var panel = document.createElement('div'); panel.id = 'wfReqPanel'; panel.style.display = 'none';
     document.body.appendChild(panel);
@@ -6623,7 +6623,7 @@ async function handleAccidentFile(input){
       var meta=card.querySelector('.meta');
       if(e.on_kafala){
         card.classList.add('wf-kafala');
-        if(meta && !meta.querySelector('.wf-kaf-badge')){ var b=document.createElement('span'); b.className='wf-kaf-badge'; b.textContent='🛡 كفالة'; meta.appendChild(b); }
+        if(meta && !meta.querySelector('.wf-kaf-badge')){ var b=document.createElement('span'); b.className='wf-kaf-badge'; b.textContent='كفالة'; meta.appendChild(b); }
       } else {
         card.classList.remove('wf-kafala');
         var ex=meta&&meta.querySelector('.wf-kaf-badge'); if(ex) ex.remove();
@@ -6633,7 +6633,7 @@ async function handleAccidentFile(input){
   function wfAddKafalaFilter(){
     if(APP!=='watheeq') return;
     var bar=document.querySelector('#view-emp .toolbar'); if(!bar||document.getElementById('wfKafFilter')) return;
-    var btn=document.createElement('button'); btn.id='wfKafFilter'; btn.className='wf-adm-btn'; btn.innerHTML='🛡 الكفالة فقط';
+    var btn=document.createElement('button'); btn.id='wfKafFilter'; btn.className='wf-adm-btn'; btn.innerHTML='الكفالة فقط';
     btn.addEventListener('click',function(){
       var host=document.getElementById('empCards'); if(!host) return;
       var on=host.classList.toggle('wf-only-kafala');
@@ -6702,7 +6702,7 @@ async function handleAccidentFile(input){
     if(navigator.share){ navigator.share({title:'بيانات المركبة '+v.plate, text:txt}).catch(function(){ wfCopyText(txt); }); }
     else wfCopyText(txt);
   }
-  function wfCopyText(t){ try{ navigator.clipboard.writeText(t); wfToast('📋 تم نسخ بيانات المركبة'); }catch(_){ wfToast('انسخ يدويًا'); } }
+  function wfCopyText(t){ try{ navigator.clipboard.writeText(t); wfToast('تم نسخ بيانات المركبة'); }catch(_){ wfToast('انسخ يدويًا'); } }
   function wfDecorateVehicleCards(){
     if(APP!=='fleetos') return;
     var cards=document.querySelectorAll('.vcard');
@@ -6807,7 +6807,7 @@ async function handleAccidentFile(input){
         }).join('')
       +'</tbody></table>'
       +'<div style="font-size:12px;color:#6b7674;margin-top:10px">التسوية النهائية للسلف تتم تلقائيًا عند رفع ملف استخراج رواتب المشروع.</div>';
-    var ui=wfOverlay('🧾 السلف والتعميد', body, 760);
+    var ui=wfOverlay('السلف والتعميد', body, 760);
     ui.body.querySelector('#wfAdvExport').onclick=function(){ window.exportAdvances(); };
     ui.body.querySelectorAll('[data-aa]').forEach(function(b){
       b.addEventListener('click',function(){
@@ -6926,7 +6926,7 @@ async function handleAccidentFile(input){
       +'<code>bonusPerDay, bonusPerOrder</code> = من العقد · <code>reqHours, reqOrders, reqDays</code> = المطلوب من العقد<br>'
       +'اتركها فارغة لاستخدام المعادلة الافتراضية: الأساسي + الأيام×بونص اليوم + الطلبات×بونص الطلب.</div>'
       +'<button class="wf-prim" id="wfcSave">حفظ العقد</button>';
-    var ui=wfOverlay('📄 عقد المشروع — '+wfEsc(proj), body, 620);
+    var ui=wfOverlay('عقد المشروع — '+wfEsc(proj), body, 620);
     ui.body.querySelector('#wfcSave').onclick=function(){
       var g=function(id){ var el=ui.body.querySelector('#'+id); return el?el.value:''; };
       wfSaveContract(proj, {
@@ -7002,7 +7002,7 @@ async function handleAccidentFile(input){
       + prepared.map(function(p){ return '<tr'+(p.matched?'':' style="background:#fdf8ef"')+'><td>'+wfEsc(p.name)+(p.matched?'':' <span style="color:#95570f;font-size:11px">(غير مطابق)</span>')+'</td><td>'+wfFmt(p.m.hours)+'</td><td>'+wfFmt(p.m.orders)+'</td><td>'+wfFmt(p.m.days)+'</td><td>'+wfFmt(p.gross)+'</td><td>'+wfFmt(p.outAdv)+'</td><td><b>'+wfFmt(p.net)+'</b></td></tr>'; }).join('')
       +'</tbody></table>'
       +'<div style="margin-top:14px;display:flex;gap:8px"><button class="wf-prim" id="wfPayCommit">اعتماد وتطبيق الرواتب + تسوية السلف</button></div>';
-    var ui=wfOverlay('⬆ استخراج رواتب — '+wfEsc(proj), body, 820);
+    var ui=wfOverlay('استخراج رواتب — '+wfEsc(proj), body, 820);
     ui.body.querySelector('#wfPayCommit').onclick=function(){ wfPayrollCommit(proj, prepared); ui.close(); };
   }
   function wfPayrollCommit(proj, prepared){
@@ -7034,9 +7034,9 @@ async function handleAccidentFile(input){
       var h3=card.querySelector('h3'); if(!h3) return;
       var proj=h3.textContent.replace(/^📁\s*/,'').trim(); if(!proj) return;
       var box=document.createElement('div'); box.className='wf-proj-actions';
-      var b1=document.createElement('button'); b1.className='wf-mini'; b1.innerHTML='📄 عقد';
+      var b1=document.createElement('button'); b1.className='wf-mini'; b1.innerHTML='عقد';
       b1.addEventListener('click',function(ev){ ev.stopPropagation(); wfOpenContractEditor(proj); });
-      var b2=document.createElement('button'); b2.className='wf-mini'; b2.innerHTML='⬆ استخراج رواتب';
+      var b2=document.createElement('button'); b2.className='wf-mini'; b2.innerHTML='استخراج رواتب';
       b2.addEventListener('click',function(ev){ ev.stopPropagation(); wfPayrollPick(proj); });
       box.appendChild(b1); box.appendChild(b2); card.appendChild(box);
     });
@@ -7046,7 +7046,7 @@ async function handleAccidentFile(input){
   function wfAddAdvAdminButton(){
     if(APP!=='watheeq' || !wfIsAdmin()) return;
     var bar=document.querySelector('#view-emp .toolbar'); if(!bar||document.getElementById('wfAdvAdminBtn')) return;
-    var b=document.createElement('button'); b.id='wfAdvAdminBtn'; b.className='wf-adm-btn'; b.innerHTML='🧾 السلف والتعميد';
+    var b=document.createElement('button'); b.id='wfAdvAdminBtn'; b.className='wf-adm-btn'; b.innerHTML='السلف والتعميد';
     b.addEventListener('click', wfOpenAdvAdmin); bar.appendChild(b);
   }
 
@@ -7738,7 +7738,7 @@ async function handleAccidentFile(input){
     chip.className = s;
     chip.title = err || '';
     chip.innerHTML = '<span class="dot"></span>'
-      + (s === 'sync' ? 'جارٍ المزامنة…' : s === 'off' ? 'غير متصل — سيُعاد المحاولة' : ('☁️ متصل' + (lastSync ? ' · ' + lastSync.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' }) : '')))
+      + (s === 'sync' ? 'جارٍ المزامنة…' : s === 'off' ? 'غير متصل — سيُعاد المحاولة' : ('متصل' + (lastSync ? ' · ' + lastSync.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' }) : '')))
       + (issuesCount ? ' <span class="cnt">' + issuesCount + '</span>' : '');
   }
   var menu = null;
@@ -7786,7 +7786,7 @@ async function handleAccidentFile(input){
         + rows.map(function(r){ return '<tr><td><b>' + esc(r.entity_key) + '</b></td><td>' + esc(r.message) + '</td><td style="white-space:nowrap">' + new Date(r.created_at).toLocaleDateString('ar-SA') + '</td>'
           + (canResolve ? '<td><button class="btn" data-id="' + r.id + '">تم</button></td>' : '') + '</tr>'; }).join('') + '</table>'
         : '<div style="padding:30px;text-align:center"><i class=ai-check></i> لا توجد ملاحظات — كل البيانات متوافقة مع قواعد العمل.</div>';
-      var m = modal('📋 ملاحظات المزامنة (' + rows.length + ')', html);
+      var m = modal('ملاحظات المزامنة (' + rows.length + ')', html);
       m.querySelectorAll('button[data-id]').forEach(function(b){
         b.onclick = function(){ api('PATCH', 'sync_issues?id=eq.' + b.getAttribute('data-id'), { resolved_at: nowIso() }, { Prefer: 'return=minimal' })
           .then(function(){ b.closest('tr').remove(); issuesCount = Math.max(0, issuesCount - 1); setChip('ok'); }); };
@@ -7816,7 +7816,7 @@ async function handleAccidentFile(input){
             + '<td><input class="a" type="checkbox"' + (u.approved ? ' checked' : '') + (u.id === (sess && sess.user_id) ? ' disabled' : '') + '></td>'
             + '<td><button class="btn">حفظ</button></td></tr>';
         }).join('') + '</table><div style="margin-top:8px;color:#6b7674;font-size:12px">المشاريع المتاحة: ' + esc(projs.join('، ')) + '</div>';
-      var m = modal('👥 المستخدمون والصلاحيات', html);
+      var m = modal('المستخدمون والصلاحيات', html);
       m.querySelectorAll('tr[data-id] .btn').forEach(function(b){
         b.onclick = function(){
           var tr = b.closest('tr'), id = tr.getAttribute('data-id');
@@ -7898,7 +7898,7 @@ async function handleAccidentFile(input){
           var empty = !r || !r.length, localN = (COLLS[0].list() || []).length;
           if (empty && localN && !window.WF_CLOUD && (me.role === 'admin' || me.role === 'manager')) {
             if (confirm('قاعدة البيانات لا تحتوي أي ' + COLLS[0].label + ' بعد.\nرفع ' + localN + ' ' + COLLS[0].label + ' الموجودين على هذا الجهاز الآن؟')) {
-              note('⬆️ جارٍ رفع البيانات…', 'amber');
+              note('جارٍ رفع البيانات…', 'amber');
               return pushAll(true).then(function(){ pushKv(); note('✅ تم رفع البيانات إلى القاعدة'); });
             }
           } else if (firstRun) { return pushAll(); }
@@ -8071,10 +8071,10 @@ async function handleAccidentFile(input){
   var FUEL_FORMS = {
     'new':  { lbl:'🆕 استلام جديد', btn:'استلام جديد - NEW RECEIPT', old:false, nw:true,
               notes:[] },
-    'rep':  { lbl:'🔄 استلام بديل', btn:'استلام بديل - REPLACEMENT', old:true, nw:true,
+    'rep':  { lbl:'استلام بديل', btn:'استلام بديل - REPLACEMENT', old:true, nw:true,
               notes:['حادث - ACCIDENT','صيانة - MAINTENANCE',
                      'استلام السيارة الاصلية - RECEIVE THE ORIGINAL CAR'] },
-    'stop': { lbl:'⏸ إيقاف سيارة', btn:'أيقاف سيارة - STOP CAR', old:true, nw:false,
+    'stop': { lbl:'إيقاف سيارة', btn:'أيقاف سيارة - STOP CAR', old:true, nw:false,
               notes:['توقف عن العمل - STOP WORKING','اجازة - VACATION'] }
   };
   var FUEL_ORDER = ['new', 'rep', 'stop'];
@@ -8325,7 +8325,7 @@ async function handleAccidentFile(input){
     if (all) all.onclick = function(){
       var t = (root.querySelector('#fxRowText') || {}).textContent || '';
       if (!t.trim()) return note('لا بيانات', 'amber');
-      try { navigator.clipboard.writeText(t); note('📋 نُسخ صفّ الوقود كاملاً', 'green'); }
+      try { navigator.clipboard.writeText(t); note('نُسخ صفّ الوقود كاملاً', 'green'); }
       catch(_){ note('انسخه يدوياً', 'amber'); }
     };
   }
@@ -8584,7 +8584,7 @@ async function handleAccidentFile(input){
           api('GET', 'employees?select=id&iqama=eq.' + encodeURIComponent(normId(e.iqama))).then(function(r){
             if (!r || !r[0]) throw new Error('الموظف غير موجود في القاعدة');
             return rpc('emp_fix_request', { p_employee: r[0].id, p_changes: ch, p_reason: why });
-          }).then(function(){ note('📝 وصل الطلب للمدير', 'green'); paintFix(e, pane, canEdit); })
+          }).then(function(){ note('وصل الطلب للمدير', 'green'); paintFix(e, pane, canEdit); })
             .catch(function(err){ b.disabled = false; note(idErr(err), 'red'); });
         };
       }).catch(function(){ drop(); });
@@ -8875,7 +8875,7 @@ async function handleAccidentFile(input){
       (e && e.vehicles || []).forEach(function(v){ var d = String(v.date_receive || '').slice(0, 10); if (/^\d{4}-\d{2}-\d{2}$/.test(d) && (!first || d < first)) first = d; });
       return first ? { d: first, src: 'fleet' } : null;
     }
-    function joinLabel(sd){ return sd ? '📅 مباشرة: ' + sd.d + (sd.src === 'fleet' ? ' <span style="opacity:.7">(أول تفويض)</span>' : '') : '📅 مباشرة: —'; }
+    function joinLabel(sd){ return sd ? 'مباشرة: ' + sd.d + (sd.src === 'fleet' ? ' <span style="opacity:.7">(أول تفويض)</span>' : '') : 'مباشرة: —'; }
     var AFX_NOID = null;   /* v106: مجموعة إقامات «بلا معرّف منصة» لوسم الكروت */
     function decorateJoin(){
       var host = document.getElementById('empCards'); if (!host) return;
@@ -8951,9 +8951,9 @@ async function handleAccidentFile(input){
       n.style.cssText = 'margin:8px 0;padding:9px 11px;border:1px solid #f2ddb5;background:#fdf8ef;'
         + 'border-radius:9px;color:#95570f;font-size:12.5px;line-height:1.7';
       n.textContent = lockAll
-        ? '🔒 هذا الموظف معتمد — الاسم والمشروع يُصحَّحان بطلب يعتمده المدير (تبويب «المنصّة» في ملفه)، '
+        ? 'هذا الموظف معتمد — الاسم والمشروع يُصحَّحان بطلب يعتمده المدير (تبويب «المنصّة» في ملفه)، '
           + 'ورقم الإقامة من مدير النظام وحده. بقيّة الحقول مفتوحة وتُحفظ عادي.'
-        : '🔒 رقم الإقامة يُعدَّل من مدير النظام وحده — لأنه مفتاح الربط مع الحضور والسكن والمعرّفات. '
+        : 'رقم الإقامة يُعدَّل من مدير النظام وحده — لأنه مفتاح الربط مع الحضور والسكن والمعرّفات. '
           + 'بقيّة الحقول مفتوحة لك، وكل تعديل يُسجَّل في «الملاحظات» باسمك.';
       var host = first.closest('.wf-form') || first.parentNode.parentNode || mdl;
       host.insertBefore(n, host.firstChild);
@@ -9123,7 +9123,7 @@ async function handleAccidentFile(input){
         + '<div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap"><input id="asgQ" placeholder="بحث باللوحة أو النوع أو المنطقة" style="flex:1;min-width:180px;padding:8px;border:1px solid #ccc;border-radius:8px">'
         + '<label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" id="asgAll"> كل المشاريع</label></div>'
         + '<div id="asgList" style="max-height:55vh;overflow:auto"></div>';
-      var m = modal('🚗 إسناد مركبة لطلب التفويض', html);
+      var m = modal('إسناد مركبة لطلب التفويض', html);
       var box = m.querySelector('#asgList');
       function render(){
         var q = (m.querySelector('#asgQ').value || '').trim().toUpperCase(), all = m.querySelector('#asgAll').checked;
@@ -9815,7 +9815,7 @@ async function handleAccidentFile(input){
       commit().then(function(){
         if (ok) { ok.disabled = false; ok.textContent = lbl; }
         var n = Object.keys(C.sel).length + Object.keys(C.ret).length; C = null; var o = document.getElementById('afcCf'); if (o) o.remove();
-        if (n) msg('📦 سُجّلت العهدة (' + n + ' صنف) — تظهر في وثيق والكرت المالي', 'green');
+        if (n) msg('سُجّلت العهدة (' + n + ' صنف) — تظهر في وثيق والكرت المالي', 'green');
         origDo.call(self, true);
       }).catch(function(e){
         C.busy = false; if (ok) { ok.disabled = false; ok.textContent = lbl; }
@@ -9845,7 +9845,7 @@ async function handleAccidentFile(input){
       if (!C || C.busy) return; if (!Object.keys(C.sel).length && !Object.keys(C.ret).length) return msg('اختر قطعة واحدة على الأقل', 'amber');
       var bad = invalid(); if (bad) { C.tried = true; draw(); return msg('⚠️ ' + bad, 'amber'); }
       var b = this; C.busy = true; b.disabled = true; b.textContent = '…';
-      commit().then(function(){ closeOv(); msg('📦 تم — تظهر في وثيق والكرت المالي', 'green'); })
+      commit().then(function(){ closeOv(); msg('تم — تظهر في وثيق والكرت المالي', 'green'); })
         .catch(function(e){ C.busy = false; b.disabled = false; b.textContent = 'اعتماد'; msg('⚠️ ' + e.message, 'red'); });
     };
   };
@@ -9870,6 +9870,6 @@ async function handleAccidentFile(input){
 })();
 </script>
 
-<script src="motion.js?v=20261231193000" defer></script>
+<script src="motion.js?v=20261231200000" defer></script>
 </body>
 </html>
