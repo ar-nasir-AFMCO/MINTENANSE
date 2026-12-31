@@ -1399,7 +1399,7 @@ select.role{padding:7px 9px;border:1px solid var(--line);border-radius:9px;backg
 <script>
 (function(){
   'use strict';
-  var BUILD = "20261231200000";
+  var BUILD = "20261231203000";
   var SB_URL = 'https://coueubvyaokyycqpmirs.supabase.co';
   var SB_KEY = 'sb_publishable_OmxwJmaYvjGhC5S-VcjwHQ_atz1gleF';
   var SKEY = 'wfsb_session';
@@ -2626,8 +2626,44 @@ function api(method, path, body, headers){
         return ch.then(function(){ var s = note.join(' | '); return rpc('keemart_sync_mark', { p_ok: s.indexOf('ERR') < 0, p_note: s }).then(function(){ return s; }); });
       }).catch(function(){ return null; }).then(function(r){ busy = false; return r; });
     }
-    window.__kmSync = tick;
-    setTimeout(tick, 25000); setInterval(tick, 20 * 60 * 1000);
+    /* تعويض الفجوات: خطة القاعدة تطلب آخر ١٠ أيام فقط، فلو توقف السحب أكثر من ذلك بقيت أيام بلا دوام للأبد
+       (حصل في ٥–١٣ ديسمبر ٢٠٢٦). عند الفتح ثم كل ٦ ساعات: أي يوم خلال ٤٥ يوماً لم يكتمل سحب دوامه
+       يُسحب من البوابة ويُحفظ بنفس مسار السحب العادي — ١٤ يوماً في المرة كحدّ أقصى. */
+    var healAt = 0, staleAt = 0;
+    function dayOf(ms){ return new Date(ms + 3 * 3600000).toISOString().slice(0, 10); }   /* تاريخ الرياض */
+    function heal(){
+      if (busy || !sess || !there() || Date.now() - healAt < 6 * 3600000) return Promise.resolve(null);
+      busy = true; healAt = Date.now();
+      var now = Date.now(), from = dayOf(now - 45 * 864e5), stop = dayOf(now - 10 * 864e5);
+      return api('GET', 'keemart_sync_days?select=work_date,pulled_at&kind=eq.attendance&work_date=gte.' + from + '&work_date=lt.' + stop + '&order=work_date.asc&limit=1000')
+        .then(function(rows){
+          var done = {}, miss = [];
+          (rows || []).forEach(function(r){       /* مكتمل = سُحب بعد الساعة ٦ صباح اليوم التالي بتوقيت الرياض */
+            var end = Date.parse(r.work_date + 'T00:00:00Z') + 864e5 + 3 * 3600000;
+            if (r.pulled_at && Date.parse(r.pulled_at) >= end) done[r.work_date] = 1; });
+          for (var t = Date.parse(from + 'T00:00:00Z'); ; t += 864e5) {
+            var d = new Date(t).toISOString().slice(0, 10); if (d >= stop) break; if (!done[d]) miss.push(d); }
+          miss = miss.slice(-14);
+          if (!miss.length) return null;
+          return ext('pull', { days: miss }).then(function(data){ return saveKind('attendance', miss, data); })
+            .then(function(n){ return rpc('keemart_sync_mark', { p_ok: true, p_note: 'heal ' + miss.length + 'd / ' + n + ' rows' }).then(function(){ return 'heal ' + miss.length + 'd'; }); });
+        }).catch(function(){ return null; }).then(function(r){ busy = false; return r; });
+    }
+    /* تنبيه لمدير النظام لو توقف السحب ٣ ساعات أو أكثر — بدل أن يتوقف بصمت */
+    function stale(){
+      if (!sess || !can('admin') || Date.now() - staleAt < 6 * 3600000) return;
+      api('GET', 'keemart_sync_state?select=last_ok&limit=1').then(function(r){
+        var t = r && r[0] && r[0].last_ok ? Date.parse(r[0].last_ok) : 0, h = (Date.now() - t) / 36e5;
+        if (h < 3) return;
+        staleAt = Date.now();
+        toast('سحب دوام كيمارت متوقف منذ ' + (t ? Math.round(h) + ' ساعة' : 'مدة غير معروفة') +
+          (there() ? ' — تأكد أنك مسجّل الدخول في بوابة كيمارت' : ' — هذا المتصفح بلا إضافة الجسر'), 12000);
+      }).catch(function(){});
+    }
+    function round(force){ return tick(force).then(function(r){ return heal().then(function(h){ return h ? (r ? r + ' | ' + h : h) : r; }); }); }
+    window.__kmSync = round; window.__kmHeal = function(){ healAt = 0; return heal(); };
+    setTimeout(round, 25000); setInterval(round, 20 * 60 * 1000);
+    setTimeout(stale, 60000); setInterval(stale, 60 * 60 * 1000);
   })();
 
   function smPull(){
@@ -5374,6 +5410,6 @@ function go(t){TAB=t; NJROOT.querySelector('.filters').style.display=(t==='lnk'?
 };
 
 </script>
-<script src="motion.js?v=20261231200000" defer></script>
+<script src="motion.js?v=20261231203000" defer></script>
 </body>
 </html>
