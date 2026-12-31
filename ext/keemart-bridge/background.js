@@ -132,30 +132,32 @@ async function kmBoardInPage(today, days, firstWait, cities, strict) {
        الآن نمرّ على مدن المورّد كلها لكل يوم: نختار المدينة من قائمة الصفحة نفسها ونلتقط ردّها. */
     var dbg = [];
     var CITIES = (cities && cities.length) ? cities : ['Riyadh', 'Makkah', 'Jeddah', 'Dammam', 'Al Kharj', 'Al Taif', 'Al Khobar'];
-    var curCity = function () { var x = document.querySelector('.ant-select-single .ant-select-selection-item'); return x ? (x.getAttribute('title') || x.innerText || '').trim() : ''; };
-    var dropdown = function () { var a = Array.prototype.slice.call(document.querySelectorAll('.ant-select-dropdown')).filter(function (d) { return d.offsetWidth > 0; }); return a.length ? a[0] : null; };
-    var pick = async function (city) {
-      var box = document.querySelector('.ant-select-single'); if (!box) return 'no-box';
-      var dd = dropdown();
-      if (!dd) { box.querySelector('.ant-select-selector').dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
-        for (var i = 0; i < 10 && !dd; i++) { await wait(200); dd = dropdown(); } }
-      if (!dd) return 'no-dropdown';
-      var holder = dd.querySelector('.ant-tree-list-holder'); if (!holder) return 'no-list';
-      var find = function () { var ns = dd.querySelectorAll('.ant-tree-treenode');
-        for (var k = 0; k < ns.length; k++) { var t = ns[k].querySelector('.ant-tree-title'); if (((t || ns[k]).innerText || '').trim() === city) return ns[k]; } return null; };
-      var node = null, last = -1; holder.scrollTop = 0; await wait(300);
-      for (var y = 0; y < 8000; y += 120) {          /* القائمة تحمّل عناصرها مع التمرير: خطوات صغيرة وانتظار كافٍ */
-        node = find(); if (node) break;
-        holder.scrollTop = y; await wait(280);
-        node = find(); if (node) break;
-        if (holder.scrollTop === last && y > 0) break; last = holder.scrollTop;
+    /* v1.3.2: تبديل المدينة عبر مكوّن الصفحة نفسه (قيمته وقائمة مدنه) بدل النقر في القائمة المنسدلة —
+       القائمة لا ترسم عناصرها في تبويب مخفي، فكان البحث عن المدينة يفشل. */
+    var treeCtl = function () {
+      var box = document.querySelector('.ant-select-single'); if (!box) return null;
+      var fk = Object.keys(box).filter(function (k) { return k.indexOf('__reactFiber$') === 0 || k.indexOf('__reactInternalInstance$') === 0; })[0];
+      if (!fk) return null;
+      var f = box[fk], tree = null, comp = null;
+      for (var i = 0; f && i < 40; i++, f = f.return) {
+        var pr = f.memoizedProps || {};
+        if (!tree && Array.isArray(pr.treeData) && pr.treeData.length) tree = pr.treeData;
+        if (!comp && typeof pr.onChange === 'function' && pr.value && pr.value.cityIds && pr.levelsConfig) comp = pr;
       }
-      var btn = function (re) { var b = dd.querySelectorAll('button'); for (var k = 0; k < b.length; k++) if (re.test(b[k].innerText)) return b[k]; return null; };
-      if (!node) { var c = btn(/Cancel/); if (c) c.click(); return 'no-city'; }
-      var w = node.querySelector('.ant-tree-node-content-wrapper'); if (!w) return 'no-node';
-      w.click(); await wait(350);
-      var ok = btn(/Confirm/); if (!ok) return 'no-confirm';
-      ok.click(); return 'ok';
+      return (tree && comp) ? { tree: tree, comp: comp } : null;
+    };
+    var cityNode = function (c, test) { for (var k = 0; k < c.tree.length; k++) if (c.tree[k].levelKey === 'cityIds' && test(c.tree[k])) return c.tree[k]; return null; };
+    var curCity = function () {
+      var c = treeCtl(); if (!c) return '';
+      var id = String((c.comp.value.cityIds || [])[0] || ''), n = cityNode(c, function (x) { return String(x.id) === id; });
+      return n ? String(n.title) : '';
+    };
+    var pick = async function (city) {
+      var c = treeCtl(); if (!c) return 'no-control';
+      var n = cityNode(c, function (x) { return x.title === city; });
+      if (!n) return 'no-city';
+      c.comp.onChange({ cityIds: [String(n.id)], poiIds: ['-1'] });
+      return 'ok';
     };
     var allCities = async function (key, rows0) {      /* rows0 = ردّ المدينة المعروضة الآن */
       var all = (rows0 || []).slice(), miss = [], start = curCity();
