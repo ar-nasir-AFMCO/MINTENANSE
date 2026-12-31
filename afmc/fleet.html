@@ -1118,6 +1118,44 @@ tbody tr:hover{background:var(--s1)}
   padding:12px 14px;font-size:11.5px;line-height:2;direction:rtl;
   color:#1d6b45;white-space:pre-wrap;margin-bottom:14px;max-height:200px;overflow-y:auto;
 }
+/* ═══ أيقونات مرسومة بدل الإيموجي + خط واحد للتسميات ═══ */
+[class^="ai-"],[class*=" ai-"]{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;background:currentColor;-webkit-mask:var(--ai) center/contain no-repeat;mask:var(--ai) center/contain no-repeat}
+.ai-car{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 17v-4l2-5h12l2 5v4M4 13h16M5 17h14'/%3E%3Ccircle cx='7.5' cy='17' r='1.5'/%3E%3Ccircle cx='16.5' cy='17' r='1.5'/%3E%3C/svg%3E")}
+.ai-moto{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='16' r='3'/%3E%3Ccircle cx='18' cy='16' r='3'/%3E%3Cpath d='M6 16l4-6h5l3 6M13 10l-1-3h-2'/%3E%3C/svg%3E")}
+.ai-search{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E")}
+.ai-id{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Ccircle cx='9' cy='11' r='2'/%3E%3Cpath d='M6 16c.6-1.6 5.4-1.6 6 0M15 10h3M15 14h3'/%3E%3C/svg%3E")}
+.ai-phone{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='7' y='3' width='10' height='18' rx='2'/%3E%3Cpath d='M11 18h2'/%3E%3C/svg%3E")}
+.ai-cal{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='5' width='16' height='15' rx='2'/%3E%3Cpath d='M4 10h16M9 3v4M15 3v4'/%3E%3C/svg%3E")}
+.ai-box{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8'/%3E%3C/svg%3E")}
+.ai-bldg{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='3' width='14' height='18' rx='1'/%3E%3Cpath d='M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4'/%3E%3C/svg%3E")}
+.ai-pin{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-6-5.2-6-10a6 6 0 0112 0c0 4.8-6 10-6 10z'/%3E%3Ccircle cx='12' cy='11' r='2'/%3E%3C/svg%3E")}
+.ai-fuel{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 20V6a2 2 0 012-2h5a2 2 0 012 2v14M4 20h11M14 10h2a2 2 0 012 2v4a1.5 1.5 0 003 0V9l-2.5-2.5M7 8h5'/%3E%3C/svg%3E")}
+.ai-wrench{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 4a5 5 0 00-4.6 6.9L4 17.3 6.7 20l6.4-6.4A5 5 0 0020 9l-3 3-3-3 3-3a5 5 0 00-2-2z'/%3E%3C/svg%3E")}
+.ai-alert{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4l9 16H3zM12 10v4M12 17v.5'/%3E%3C/svg%3E")}
+.ai-hammer{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4l6 6-3 3-6-6zM12.5 8.5L4 17l3 3 8.5-8.5'/%3E%3C/svg%3E")}
+.ai-bolt{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 3l-2 6h5l-6 12 2-8H7z'/%3E%3C/svg%3E")}
+.ai-lock{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 018 0v3'/%3E%3C/svg%3E")}
+.ai-unlock{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 017.5-2'/%3E%3C/svg%3E")}
+.ai-key{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='15' r='4'/%3E%3Cpath d='M11 12l9-9M16 7l3 3M14 9l2 2'/%3E%3C/svg%3E")}
+.ai-pause{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6v12M15 6v12'/%3E%3C/svg%3E")}
+.ai-swap{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9h14l-3-3M20 15H6l3 3'/%3E%3C/svg%3E")}
+.ai-check{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.ai-circle{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='7'/%3E%3C/svg%3E")}
+.ai-list{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='4' width='12' height='17' rx='2'/%3E%3Cpath d='M9 9h6M9 13h6M9 17h4'/%3E%3C/svg%3E")}
+.ai-user{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 20c1.5-4 14.5-4 16 0'/%3E%3C/svg%3E")}
+.ai-edit{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3'/%3E%3C/svg%3E")}
+.ai-trash{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v6M14 11v6'/%3E%3C/svg%3E")}
+.ai-save{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6'/%3E%3C/svg%3E")}
+.ai-file{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5'/%3E%3C/svg%3E")}
+.ai-folder{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7a1 1 0 011-1h5l2 2h9a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1z'/%3E%3C/svg%3E")}
+.ai-up{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V5M7 10l5-5 5 5M5 20h14'/%3E%3C/svg%3E")}
+.ai-down{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 10l5 5 5-5M5 20h14'/%3E%3C/svg%3E")}
+.ai-pinned{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4h6l-1 6 3 3H7l3-3zM12 13v7'/%3E%3C/svg%3E")}
+.ai-receipt{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6'/%3E%3C/svg%3E")}
+.ai-on,.ai-off{width:.55em;height:.55em;border-radius:50%;-webkit-mask:none;mask:none;vertical-align:.05em;background:#1d6b45}.ai-off{background:#b7bfbd}
+.vc-sheet-icon{font-size:22px;color:var(--t2)}
+.ac-ico{font-size:15px;margin:0 auto 2px}
+.sp,.sp-trg,.dur-label,.vc-fuel-badge,.fuel-grade-badge,.brand-ver,.tl-dates,.tl-dur,.vc-match-meta,.stat-pill-n,.stat-mini-n{font-family:inherit!important;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -1130,7 +1168,7 @@ tbody tr:hover{background:var(--s1)}
 
   <!-- العلامة التجارية -->
   <div class="brand">
-    <div class="brand-badge">🚗</div>
+    <div class="brand-badge"><i class=ai-car></i></div>
     <div>
       <div class="brand-name">Fleet OS</div>
       <div class="brand-ver">v5.5&nbsp;<span id="save-label" style="color:var(--green-l)"></span></div>
@@ -1163,7 +1201,7 @@ tbody tr:hover{background:var(--s1)}
       <span class="btn-icon-only" style="display:none">+</span>
       <span class="btn-full-text">+ مركبة جديدة</span>
     </button>
-    <button class="btn btn-green" id="btn-save-now" onclick="saveToFolder()" title="حفظ الآن">💾</button>
+    <button class="btn btn-green" id="btn-save-now" onclick="saveToFolder()" title="حفظ الآن"><i class=ai-save></i></button>
   </div>
 
   <!-- قائمة المزيد -->
@@ -1240,7 +1278,7 @@ tbody tr:hover{background:var(--s1)}
       </div>
       <div class="sep"></div>
       <div class="fg">
-        <div class="fl">📅 نوع بحث التاريخ</div>
+        <div class="fl"><i class=ai-cal></i> نوع بحث التاريخ</div>
         <div class="fchips" id="dateTypeChips">
           <button class="fchip on" data-v="receive" onclick="setFC(this,'dateType')">الاستلام</button>
           <button class="fchip" data-v="deliver" onclick="setFC(this,'dateType')">التسليم</button>
@@ -1306,22 +1344,22 @@ tbody tr:hover{background:var(--s1)}
     <!-- شريط إحصائيات أفقي — يظهر على الجوال فقط -->
 <div class="stat-pills-bar" id="statPillsBar">
   <div class="stat-pill-item" onclick="smFilter('')">
-    <span>🚗</span><span class="stat-pill-n" id="spm-total">0</span><span style="color:var(--t3);font-size:10px">الكل</span>
+    <span><i class=ai-car></i></span><span class="stat-pill-n" id="spm-total">0</span><span style="color:var(--t3);font-size:10px">الكل</span>
   </div>
   <div class="stat-pill-item" onclick="smFilter('assigned')">
-    <span>🔒</span><span class="stat-pill-n" id="spm-assigned" style="color:var(--blue-l)">0</span><span style="color:var(--t3);font-size:10px">مُسند</span>
+    <span><i class=ai-lock></i></span><span class="stat-pill-n" id="spm-assigned" style="color:var(--blue-l)">0</span><span style="color:var(--t3);font-size:10px">مُسند</span>
   </div>
   <div class="stat-pill-item" onclick="smFilter('available')">
-    <span>🔑</span><span class="stat-pill-n" id="spm-available" style="color:var(--green-l)">0</span><span style="color:var(--t3);font-size:10px">متاح</span>
+    <span><i class=ai-key></i></span><span class="stat-pill-n" id="spm-available" style="color:var(--green-l)">0</span><span style="color:var(--t3);font-size:10px">متاح</span>
   </div>
   <div class="stat-pill-item" onclick="smFilter('workshop')">
-    <span>🔧</span><span class="stat-pill-n" id="spm-workshop" style="color:var(--amber-l)">0</span><span style="color:var(--t3);font-size:10px">ورشة</span>
+    <span><i class=ai-wrench></i></span><span class="stat-pill-n" id="spm-workshop" style="color:var(--amber-l)">0</span><span style="color:var(--t3);font-size:10px">ورشة</span>
   </div>
   <div class="stat-pill-item" onclick="smFilter('stopped')">
-    <span>⏸</span><span class="stat-pill-n" id="spm-stopped" style="color:var(--red-l)">0</span><span style="color:var(--t3);font-size:10px">متوقف</span>
+    <span><i class=ai-pause></i></span><span class="stat-pill-n" id="spm-stopped" style="color:var(--red-l)">0</span><span style="color:var(--t3);font-size:10px">متوقف</span>
   </div>
   <div class="stat-pill-item" onclick="smFilter('stolen')">
-    <span>🚨</span><span class="stat-pill-n" id="spm-stolen" style="color:var(--purple-l)">0</span><span style="color:var(--t3);font-size:10px">مسروق</span>
+    <span><i class=ai-alert></i></span><span class="stat-pill-n" id="spm-stolen" style="color:var(--purple-l)">0</span><span style="color:var(--t3);font-size:10px">مسروق</span>
   </div>
 </div>
 <div class="cards-wrap" id="cardsWrap">
@@ -1389,7 +1427,7 @@ tbody tr:hover{background:var(--s1)}
 <!-- ── CUSTOM CONFIRM MODAL ── -->
 <div class="cf-overlay" id="cfOverlay" style="display:none" onclick="if(event.target===this)cfDo(false)">
   <div class="cf-box">
-    <div class="cf-icon" id="cfIcon">⚠️</div>
+    <div class="cf-icon" id="cfIcon"><i class=ai-alert></i></div>
     <div class="cf-title" id="cfTitle">تأكيد الإجراء</div>
     <div class="cf-msg" id="cfMsg"></div>
     <div class="cf-btns">
@@ -1412,7 +1450,7 @@ tbody tr:hover{background:var(--s1)}
       <div style="font-size:10px;color:var(--t3);margin-top:3px">الصق رابط دعوة المجموعة — سيُفتح تلقائياً بعد التخصيص</div>
     </div>
     <div class="ff">
-      <div class="fl">📱 أرقام WhatsApp فردية (رقم في كل سطر)</div>
+      <div class="fl"><i class=ai-phone></i> أرقام WhatsApp فردية (رقم في كل سطر)</div>
       <textarea class="fta" id="cfg-wa-phone" rows="3"
         placeholder="966501234567&#10;966509876543"
         style="font-family:monospace;font-size:13px;min-height:70px;direction:ltr"></textarea>
@@ -1736,7 +1774,7 @@ const SB={
 function renderCards(){
   const g=document.getElementById('cardsGrid');
   if(!filtered.length){
-    g.innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="empty-ic">🚗</div><div>لا توجد مركبات</div></div>`;return;
+    g.innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="empty-ic"><i class=ai-car></i></div><div>لا توجد مركبات</div></div>`;return;
   }
   g.innerHTML=filtered.map(v=>cardHTML(v)).join('');
 }
@@ -1744,7 +1782,7 @@ function renderCards(){
 function cardHTML(v){
   const sb=SB[v.vehicle_status]||SB.stopped;
   const d=v.current_driver;
-  const icon=v.sheet==='CAR'?'🚗':'🏍';
+  const icon=v.sheet==='CAR'?'<i class=ai-car></i>':'<i class=ai-moto></i>';
   const initials=(d?(d.name_ar||d.name_en||''):'').slice(0,2);
   const totalDays=calcTotalDaysNum(v);
   const fillPct=Math.min(100,Math.round(totalDays/400*100));
@@ -1771,13 +1809,13 @@ function cardHTML(v){
     });
     if(matched.length){
       matchHTML=`<div class="vc-match" onclick="event.stopPropagation();openPanel('${p}',6)" title="عرض السجل الكامل">
-        <div class="vc-match-h">🔎 ${matched.length} سجل مطابق في تاريخ المركبة${matched.length>1?' — اضغط لعرض السجل الكامل':''}</div>
+        <div class="vc-match-h"><i class=ai-search></i> ${matched.length} سجل مطابق في تاريخ المركبة${matched.length>1?' — اضغط لعرض السجل الكامل':''}</div>
         ${matched.map(h=>{
           const isAct=h.status==='Active';
           return `<div class="vc-match-row">
-            <span class="vc-match-name">${isAct?'🟢':'⚪'} ${h.name_ar||h.name_en||'—'}</span>
-            <span class="vc-match-meta">🪪 ${(h.driver_id||'—').replace(/\.0$/,'')} · 📞 ${(h.mobile||'—').replace(/\.0$/,'')}</span>
-            <span class="vc-match-meta">📅 ${h.date_receive||'—'} → ${h.date_deliver||(isAct?'جارٍ':'—')} · 📦 ${h.project.trim()||'—'}</span>
+            <span class="vc-match-name">${isAct?'<i class=ai-on></i>':'<i class=ai-off></i>'} ${h.name_ar||h.name_en||'—'}</span>
+            <span class="vc-match-meta"><i class=ai-id></i> ${(h.driver_id||'—').replace(/\.0$/,'')} · <i class=ai-phone></i> ${(h.mobile||'—').replace(/\.0$/,'')}</span>
+            <span class="vc-match-meta"><i class=ai-cal></i> ${h.date_receive||'—'} → ${h.date_deliver||(isAct?'جارٍ':'—')} · <i class=ai-box></i> ${h.project.trim()||'—'}</span>
           </div>`;
         }).join('')}
       </div>`;
@@ -1796,11 +1834,11 @@ function cardHTML(v){
     </div>
     <div class="vc-meta">
       <div class="vc-type">${v.vehicle_type||'—'}</div>
-      <div class="vc-office">🏢 ${v.rental_office} &middot; ${v.project.trim()||'—'} &middot; 📍 ${v.area}</div>
+      <div class="vc-office"><i class=ai-bldg></i> ${v.rental_office} &middot; ${v.project.trim()||'—'} &middot; <i class=ai-pin></i> ${v.area}</div>
     </div>
     <div class="vc-status-bar">
       <span class="sbadge ${sb.cls}"><span class="dot"></span>${sb.label}</span>
-      ${isW&&v.workshop_date?`<span style="font-size:10px;color:var(--orange-l);font-family:'JetBrains Mono',monospace">📅 ${v.workshop_date}</span>`:''}
+      ${isW&&v.workshop_date?`<span style="font-size:10px;color:var(--orange-l);font-family:'JetBrains Mono',monospace"><i class=ai-cal></i> ${v.workshop_date}</span>`:''}
       ${!isA&&!isW?`<span style="font-size:10px;color:var(--t3)">${v.history.length} سائق سابق</span>`:''}
     </div>
     ${(()=>{
@@ -1808,7 +1846,7 @@ function cardHTML(v){
       const isDiesel = fuelType === 'DESIL' || fuelType === 'DIESEL';
       // Saudi fuel price grades SAR/L
       const grade = v.fuel_grade || (isDiesel ? 'DIESEL' : '91');
-      const gradeLabel = grade === 'DIESEL' ? '🛢 ديزل' : grade === '95' ? '⛽ بنزين 95' : '⛽ بنزين 91';
+      const gradeLabel = grade === 'DIESEL' ? '<i class=ai-fuel></i> ديزل' : grade === '95' ? '<i class=ai-fuel></i> بنزين 95' : '<i class=ai-fuel></i> بنزين 91';
       const sarPerL = grade === 'DIESEL' ? 0.69 : grade === '95' ? 2.33 : 2.18;
       const dailySAR = v.fuel_rate || 0; // now stored as SAR/day
       const weeklySAR = dailySAR * 7;
@@ -1827,14 +1865,14 @@ function cardHTML(v){
             ${dailySAR>0?`<span class="fuel-monthly" style="margin-right:8px">· ${monDisplay} ر.س/شهر</span>`:''}
           </div>
         </div>
-        <button class="fuel-rate-edit" title="تعديل تكلفة الوقود">تعديل ⛽</button>
+        <button class="fuel-rate-edit" title="تعديل تكلفة الوقود">تعديل</button>
       </div>`;
     })()}
-    ${isW?`<div class="vc-workshop-stripe">🔧 ${v.workshop_notes||'في الصيانة'}</div>`:''}
-    ${isSt?`<div class="vc-stolen-stripe">🚨 مسروق ${v.stolen_info?.date?'· '+v.stolen_info.date:''}</div>`:''}
+    ${isW?`<div class="vc-workshop-stripe"><i class=ai-wrench></i> ${v.workshop_notes||'في الصيانة'}</div>`:''}
+    ${isSt?`<div class="vc-stolen-stripe"><i class=ai-alert></i> مسروق ${v.stolen_info?.date?'· '+v.stolen_info.date:''}</div>`:''}
     ${(dmgCount||accCount)?`<div style="padding:3px 14px;display:flex;gap:6px;border-top:1px solid var(--b1)">
-      ${dmgCount?`<span style="font-size:10px;padding:2px 7px;background:var(--red-d);color:var(--red-l);border-radius:6px;border:1px solid rgba(163,55,43,.2)">🔨 ${dmgCount} تلف</span>`:''}
-      ${accCount?`<span style="font-size:10px;padding:2px 7px;background:var(--amber-d);color:var(--amber-l);border-radius:6px;border:1px solid rgba(149,87,15,.2)">💥 ${accCount} حادثة</span>`:''}
+      ${dmgCount?`<span style="font-size:10px;padding:2px 7px;background:var(--red-d);color:var(--red-l);border-radius:6px;border:1px solid rgba(163,55,43,.2)"><i class=ai-hammer></i> ${dmgCount} تلف</span>`:''}
+      ${accCount?`<span style="font-size:10px;padding:2px 7px;background:var(--amber-d);color:var(--amber-l);border-radius:6px;border:1px solid rgba(149,87,15,.2)"><i class=ai-bolt></i> ${accCount} حادثة</span>`:''}
     </div>`:''}
     ${d?`<div class="vc-driver">
       <div class="drv-av">${initials}</div>
@@ -1842,9 +1880,9 @@ function cardHTML(v){
         <div class="drv-name">${d.name_ar||d.name_en||'—'}</div>
         <div class="drv-since">منذ ${d.date_receive||'—'} · ${String(d.project||"").trim()||'—'}</div>
       </div>
-      <span class="lock-ico">🔒</span>
+      <span class="lock-ico"><i class=ai-lock></i></span>
     </div>`:
-    `<div class="no-driver">${isAv?'🔑 جاهزة للتخصيص':isW?'🔧 في الصيانة':'⏸ خارج الخدمة'}</div>`}
+    `<div class="no-driver">${isAv?'<i class=ai-key></i> جاهزة للتخصيص':isW?'<i class=ai-wrench></i> في الصيانة':'<i class=ai-pause></i> خارج الخدمة'}</div>`}
     ${totalDays>0?`<div class="vc-dur">
       <div class="dur-label"><span>إجمالي التشغيل: ${durLabel}</span><span>${firstDate}</span></div>
       <div class="dur-bar"><div class="dur-fill" style="width:${fillPct}%"></div></div>
@@ -1852,22 +1890,22 @@ function cardHTML(v){
     ${matchHTML}
     <div class="vc-actions" onclick="event.stopPropagation()">
       ${isA?`
-        <button class="ac ac-stop" title="إيقاف السائق وقفل الملف" onclick="quickStop('${p}')"><span class="ac-ico">⏸</span>إيقاف</button>
-        <button class="ac ac-reassign" title="تفويض لسائق جديد" onclick="quickReassign('${p}')"><span class="ac-ico">🔄</span>تفويض</button>
-        <button class="ac ac-workshop" title="إرسال للورشة بعد الإيقاف" onclick="quickStop('${p}',true)"><span class="ac-ico">🔧</span>ورشة</button>
+        <button class="ac ac-stop" title="إيقاف السائق وقفل الملف" onclick="quickStop('${p}')"><span class="ac-ico"><i class=ai-pause></i></span>إيقاف</button>
+        <button class="ac ac-reassign" title="تفويض لسائق جديد" onclick="quickReassign('${p}')"><span class="ac-ico"><i class=ai-swap></i></span>تفويض</button>
+        <button class="ac ac-workshop" title="إرسال للورشة بعد الإيقاف" onclick="quickStop('${p}',true)"><span class="ac-ico"><i class=ai-wrench></i></span>ورشة</button>
       `:`${isAv?`
-        <button class="ac ac-free" title="تخصيص سائق جديد" onclick="quickReassign('${p}')"><span class="ac-ico">🔑</span>تخصيص</button>
-        <button class="ac ac-workshop" title="إرسال للورشة" onclick="sendWorkshop('${p}')"><span class="ac-ico">🔧</span>ورشة</button>
+        <button class="ac ac-free" title="تخصيص سائق جديد" onclick="quickReassign('${p}')"><span class="ac-ico"><i class=ai-key></i></span>تخصيص</button>
+        <button class="ac ac-workshop" title="إرسال للورشة" onclick="sendWorkshop('${p}')"><span class="ac-ico"><i class=ai-wrench></i></span>ورشة</button>
       `:`${isW?`
-        <button class="ac ac-free" title="خروج من الورشة" onclick="exitWorkshop('${p}')"><span class="ac-ico">✅</span>خروج</button>
-        <button class="ac ac-reassign" title="تخصيص سائق مباشرة" onclick="quickReassign('${p}')"><span class="ac-ico">🔑</span>تخصيص</button>
+        <button class="ac ac-free" title="خروج من الورشة" onclick="exitWorkshop('${p}')"><span class="ac-ico"><i class=ai-check></i></span>خروج</button>
+        <button class="ac ac-reassign" title="تخصيص سائق مباشرة" onclick="quickReassign('${p}')"><span class="ac-ico"><i class=ai-key></i></span>تخصيص</button>
       `:`
-        <button class="ac ac-free" title="تعيين كمتاح" onclick="setAvailable('${p}')"><span class="ac-ico">🔵</span>متاح</button>
-        <button class="ac ac-workshop" title="إرسال للورشة" onclick="sendWorkshop('${p}')"><span class="ac-ico">🔧</span>ورشة</button>
+        <button class="ac ac-free" title="تعيين كمتاح" onclick="setAvailable('${p}')"><span class="ac-ico"><i class=ai-circle></i></span>متاح</button>
+        <button class="ac ac-workshop" title="إرسال للورشة" onclick="sendWorkshop('${p}')"><span class="ac-ico"><i class=ai-wrench></i></span>ورشة</button>
       `}`}`}
-      ${isSt?`<button class="ac" style="border-color:rgba(14,94,92,.25);color:var(--purple-l)" onclick="recoverVehicle('${p}')"><span class="ac-ico">🔓</span>استرداد</button>`:
-        isAv?`<button class="ac" style="border-color:rgba(163,55,43,.25);color:var(--red-l)" onclick="markStolen('${p}')"><span class="ac-ico">🚨</span>مسروق</button>`:''}
-      <button class="ac ac-hist" title="عرض السجل الكامل" onclick="openPanel('${p}',6)"><span class="ac-ico">📋</span><span class="hist-n">${v.history.length}</span></button>
+      ${isSt?`<button class="ac" style="border-color:rgba(14,94,92,.25);color:var(--purple-l)" onclick="recoverVehicle('${p}')"><span class="ac-ico"><i class=ai-unlock></i></span>استرداد</button>`:
+        isAv?`<button class="ac" style="border-color:rgba(163,55,43,.25);color:var(--red-l)" onclick="markStolen('${p}')"><span class="ac-ico"><i class=ai-alert></i></span>مسروق</button>`:''}
+      <button class="ac ac-hist" title="عرض السجل الكامل" onclick="openPanel('${p}',6)"><span class="ac-ico"><i class=ai-list></i></span><span class="hist-n">${v.history.length}</span></button>
     </div>
   </div>`;
 }
@@ -1876,7 +1914,7 @@ function cardHTML(v){
 function renderTable(){
   const tb=document.getElementById('tableBody');
   const SL={assigned:'✅ مُسند',available:'🔵 متاح',workshop:'🔧 ورشة',stopped:'⏸ متوقف'};
-  if(!filtered.length){tb.innerHTML=`<tr><td colspan="11"><div class="empty"><div class="empty-ic">🔍</div>لا نتائج</div></td></tr>`;return;}
+  if(!filtered.length){tb.innerHTML=`<tr><td colspan="11"><div class="empty"><div class="empty-ic"><i class=ai-search></i></div>لا نتائج</div></td></tr>`;return;}
   tb.innerHTML=filtered.map(v=>{
     const d=v.current_driver;
     const dur=calcTotalDaysNum(v);
@@ -1920,7 +1958,7 @@ function renderPanelHeader(v){
   document.getElementById('ph-tags').innerHTML=`
     <span class="tag">${v.fuel.trim()||'—'}</span>
     <span class="tag">${v.project.trim()||'بدون مشروع'}</span>
-    <span class="tag">📍 ${v.area}</span>
+    <span class="tag"><i class=ai-pin></i> ${v.area}</span>
     <span class="sbadge ${sb?.cls||''}" style="font-size:10px;display:inline-flex"><span class="dot"></span>${sb?.label||v.vehicle_status}</span>
     <button class="fos-share" title="مشاركة بيانات المركبة" onclick="event.stopPropagation();fosShareVehicle('${v.plate}')">مشاركة المركبة</button>
   `;
@@ -1999,12 +2037,12 @@ function buildOverview(v){
           <div class="cdc-name">${d.name_ar||'—'}</div>
           <div class="cdc-en">${d.name_en||''}</div>
           <div class="cdc-chips">
-            <span class="cdc-chip">📞 ${d.mobile||'—'}</span>
-            <span class="cdc-chip">🪪 ${d.driver_id||'—'}</span>
-            <span class="cdc-chip">📅 ${d.date_receive||'—'}</span>
+            <span class="cdc-chip"><i class=ai-phone></i> ${d.mobile||'—'}</span>
+            <span class="cdc-chip"><i class=ai-id></i> ${d.driver_id||'—'}</span>
+            <span class="cdc-chip"><i class=ai-cal></i> ${d.date_receive||'—'}</span>
           </div>
         </div>
-        <span class="lock-pill">🔒 نشط</span>
+        <span class="lock-pill"><i class=ai-lock></i> نشط</span>
       </div>
     `:''}
   `;
@@ -2014,7 +2052,7 @@ function buildDriverPanel(v){
   const d=v.current_driver;
   if(d){
     return `
-      <div class="alert alert-green">🔒 الملف مقفل — المركبة مُسندة للسائق ${d.name_ar||d.name_en}</div>
+      <div class="alert alert-green"><i class=ai-lock></i> الملف مقفل — المركبة مُسندة للسائق ${d.name_ar||d.name_en}</div>
       <div class="psect-title">بيانات السائق الحالي</div>
       <div class="kv-grid">
         <div class="kv"><div class="kv-l">الاسم عربي</div><div class="kv-v">${d.name_ar||'—'}</div></div>
@@ -2032,15 +2070,15 @@ function buildDriverPanel(v){
       ${d.notes?`<div class="kv"><div class="kv-l">ملاحظات</div><div class="kv-v" style="font-weight:400;white-space:pre-wrap">${d.notes}</div></div>`:''}
       <div class="psect-title">الإجراءات</div>
       <div style="display:flex;gap:8px">
-        <button class="btn btn-red" style="flex:1" onclick="openStopForm('${v.plate}')">⏸ إيقاف وقفل الملف</button>
+        <button class="btn btn-red" style="flex:1" onclick="openStopForm('${v.plate}')"><i class=ai-pause></i> إيقاف وقفل الملف</button>
         <button class="btn btn-green" style="flex:1" onclick="openReassignForm('${v.plate}')">تفويض لسائق جديد</button>
       </div>
       <div id="sub-form"></div>
     `;
   } else {
     return `
-      ${v.vehicle_status==='workshop'?`<div class="alert alert-orange">🔧 المركبة في الورشة — أخرجها أولاً لتخصيص سائق</div>`:''}
-      ${v.vehicle_status==='stopped'?`<div class="alert alert-amber">⏸ المركبة متوقفة — غيّر حالتها لـ"متاح" لتخصيص سائق</div>`:''}
+      ${v.vehicle_status==='workshop'?`<div class="alert alert-orange"><i class=ai-wrench></i> المركبة في الورشة — أخرجها أولاً لتخصيص سائق</div>`:''}
+      ${v.vehicle_status==='stopped'?`<div class="alert alert-amber"><i class=ai-pause></i> المركبة متوقفة — غيّر حالتها لـ"متاح" لتخصيص سائق</div>`:''}
       <div class="psect-title">تخصيص سائق جديد</div>
       ${buildAssignForm(v.plate)}
     `;
@@ -2058,8 +2096,8 @@ function buildStatusPanel(v){
   return `
     ${v.current_driver?`
       <div class="alert alert-amber" style="margin-bottom:12px">
-        🔒 المركبة مُسندة للسائق <strong>${v.current_driver.name_ar||v.current_driver.name_en||'—'}</strong>.
-        لتغيير حالتها، انتقل إلى تبويب <strong>👤 السائق</strong> وأوقف التفويض أولاً.
+        <i class=ai-lock></i> المركبة مُسندة للسائق <strong>${v.current_driver.name_ar||v.current_driver.name_en||'—'}</strong>.
+        لتغيير حالتها، انتقل إلى تبويب <strong><i class=ai-user></i> السائق</strong> وأوقف التفويض أولاً.
       </div>
     `:''}
     <div class="psect-title">تغيير حالة المركبة</div>
@@ -2110,7 +2148,7 @@ function buildStatusPanel(v){
 }
 
 function buildHistoryPanel(v){
-  if(!v.history.length)return`<div class="empty"><div class="empty-ic">📋</div><div>لا توجد سجلات</div></div>`;
+  if(!v.history.length)return`<div class="empty"><div class="empty-ic"><i class=ai-list></i></div><div>لا توجد سجلات</div></div>`;
   const wsEvs=eventLog.filter(e=>e.plate===v.plate&&['workshop_enter','workshop_exit','status_change'].includes(e.type));
   
   // Merge and sort all events
@@ -2129,7 +2167,7 @@ function buildHistoryPanel(v){
           const isA=h.status==='Active';
           const dur=calcDur(h.date_receive, h.date_deliver||(isA?today():''));
           return `<div class="tl-item">
-            <div class="tl-ic ${isA?'ti-active':'ti-stopped'}">👤</div>
+            <div class="tl-ic ${isA?'ti-active':'ti-stopped'}"><i class=ai-user></i></div>
             <div class="tl-info">
               <div class="tl-head">
                 ${h.name_ar||h.name_en||'سائق'}
@@ -2139,12 +2177,12 @@ function buildHistoryPanel(v){
                 <button class="fos-share fos-drv" title="مشاركة بيانات السائق" onclick="event.stopPropagation();fosShareDriver('${v.plate}',${hi})">السائق</button>
               </div>
               <div class="tl-sub">${h.name_en||''} · 📞 ${h.mobile||'—'} · 🪪 ${h.driver_id||'—'}</div>
-              <div class="tl-sub">📦 ${h.project.trim()||'—'} · 📍 ${h.area||'—'} · 🏢 ${h.branch_receive||'—'}</div>
+              <div class="tl-sub"><i class=ai-box></i> ${h.project.trim()||'—'} · 📍 ${h.area||'—'} · 🏢 ${h.branch_receive||'—'}</div>
               <span class="tl-dates">${h.date_receive||'—'} → ${h.date_deliver||(isA?'جارٍ':'—')}</span>
               ${dur?`<span class="tl-dur">${dur}</span>`:''}
               ${h.reason?`<div class="tl-reason">سبب: ${h.reason}</div>`:''}
               ${h.notes?`<div class="tl-note">ملاحظة: ${h.notes}</div>`:''}
-              ${h.id_ninja?`<div class="tl-sub" style="margin-top:3px">🪪 معرف المشروع: ${h.id_ninja} · 🏦 ${h.iban||'—'}</div>`:''}
+              ${h.id_ninja?`<div class="tl-sub" style="margin-top:3px"><i class=ai-id></i> معرف المشروع: ${h.id_ninja} · 🏦 ${h.iban||'—'}</div>`:''}
               ${(h.id_photo||h.lic_photo)?`<div class="driver-photos" style="margin-top:6px;max-width:320px">
                 ${h.id_photo?`<div class="driver-photo-box"><div class="driver-photo-label">هوية / إقامة</div><img src="${h.id_photo}" onclick="showLightbox('${h.id_photo}')" title="انقر للتكبير"></div>`:''}
                 ${h.lic_photo?`<div class="driver-photo-box"><div class="driver-photo-label">رخصة القيادة</div><img src="${h.lic_photo}" onclick="showLightbox('${h.lic_photo}')" title="انقر للتكبير"></div>`:''}
@@ -2153,7 +2191,7 @@ function buildHistoryPanel(v){
           </div>`;
         } else if(item._type==='workshop_enter'){
           return `<div class="tl-item">
-            <div class="tl-ic ti-workshop">🔧</div>
+            <div class="tl-ic ti-workshop"><i class=ai-wrench></i></div>
             <div class="tl-info">
               <div class="tl-head" style="color:var(--orange-l)">دخول الورشة</div>
               ${item.d?.notes?`<div class="tl-sub">${item.d.notes}</div>`:''}
@@ -2162,7 +2200,7 @@ function buildHistoryPanel(v){
           </div>`;
         } else if(item._type==='workshop_exit'){
           return `<div class="tl-item">
-            <div class="tl-ic ti-available">✅</div>
+            <div class="tl-ic ti-available"><i class=ai-check></i></div>
             <div class="tl-info">
               <div class="tl-head" style="color:var(--green-l)">خروج من الورشة</div>
               <span class="tl-dates">${item.date||'—'}</span>
@@ -2170,7 +2208,7 @@ function buildHistoryPanel(v){
           </div>`;
         } else {
           return `<div class="tl-item">
-            <div class="tl-ic ti-event">📌</div>
+            <div class="tl-ic ti-event"><i class=ai-pinned></i></div>
             <div class="tl-info">
               <div class="tl-head" style="color:var(--blue-l)">تغيير الحالة → ${item.d?.status||''}</div>
               <span class="tl-dates">${item.date||'—'}</span>
@@ -2215,17 +2253,17 @@ function buildAssignForm(plate){
         <div class="fl" style="margin-bottom:6px">📷 صورة الهوية / الإقامة</div>
         <div class="upload-zone" id="uz-id-wrap">
           <input type="file" accept="image/*" onchange="handleDriverPhoto(this,'af-id-photo','uz-id-wrap')">
-          <span class="uz-ico">🪪</span>
+          <span class="uz-ico"><i class=ai-id></i></span>
           <span>اضغط لرفع صورة الهوية</span>
         </div>
         <div id="af-id-photo-preview"></div>
         <input type="hidden" id="af-id-photo">
       </div>
       <div>
-        <div class="fl" style="margin-bottom:6px">🚗 صورة رخصة القيادة</div>
+        <div class="fl" style="margin-bottom:6px"><i class=ai-car></i> صورة رخصة القيادة</div>
         <div class="upload-zone" id="uz-lic-wrap">
           <input type="file" accept="image/*" onchange="handleDriverPhoto(this,'af-lic-photo','uz-lic-wrap')">
-          <span class="uz-ico">📋</span>
+          <span class="uz-ico"><i class=ai-list></i></span>
           <span>اضغط لرفع صورة الرخصة</span>
         </div>
         <div id="af-lic-photo-preview"></div>
@@ -2241,7 +2279,7 @@ function buildAssignForm(plate){
 function openStopForm(plate){
   document.getElementById('sub-form').innerHTML=`
     <div style="margin-top:14px;border:1px solid rgba(163,55,43,.2);border-radius:var(--r2);padding:14px;background:var(--red-d)">
-      <div class="psect-title" style="color:var(--red-l)">⏸ إيقاف السائق وقفل الملف</div>
+      <div class="psect-title" style="color:var(--red-l)"><i class=ai-pause></i> إيقاف السائق وقفل الملف</div>
       <div class="form-grid" style="margin-bottom:10px">
         <div class="ff"><div class="fl">تاريخ التسليم *</div><input class="fi" type="date" id="st-date" value="${today()}"></div>
         <div class="ff"><div class="fl">فرع التسليم</div><input class="fi" id="st-branch" placeholder="الفرع"></div>
@@ -2266,7 +2304,7 @@ function openStopForm(plate){
       <div class="alert alert-amber" style="margin-top:10px;font-size:12.5px">ℹ️ سبب «<b>ترك العمل</b>» يوقف المندوب في وثيق تلقائياً. بقية الأسباب تُسلّم المركبة فقط ولا تمسّ حالته.</div>
       <div class="form-actions" style="margin-top:10px">
         <button class="btn" onclick="document.getElementById('sub-form').innerHTML=''">إلغاء</button>
-        <button class="btn btn-red" onclick="confirmStop('${plate}')">⏸ تأكيد الإيقاف وقفل الملف</button>
+        <button class="btn btn-red" onclick="confirmStop('${plate}')"><i class=ai-pause></i> تأكيد الإيقاف وقفل الملف</button>
       </div>
     </div>`;
   document.getElementById('sub-form').scrollIntoView({behavior:'smooth'});
@@ -2277,7 +2315,7 @@ function openReassignForm(plate){
   document.getElementById('sub-form').innerHTML=`
     <div style="margin-top:14px;border:1px solid rgba(14,94,92,.2);border-radius:var(--r2);padding:14px;background:var(--green-d)">
       <div class="psect-title" style="color:var(--green-l)">تفويض لسائق جديد</div>
-      <div class="alert alert-amber" style="margin-bottom:12px">⚠️ سيتم قفل ملف السائق الحالي (${v?.current_driver?.name_ar||'—'}) تلقائياً قبل فتح الملف الجديد</div>
+      <div class="alert alert-amber" style="margin-bottom:12px"><i class=ai-alert></i> سيتم قفل ملف السائق الحالي (${v?.current_driver?.name_ar||'—'}) تلقائياً قبل فتح الملف الجديد</div>
       <div class="form-grid" style="margin-bottom:10px">
         <div class="ff"><div class="fl">تاريخ تسليم السائق الحالي</div><input class="fi" type="date" id="re-stop-date" value="${today()}"></div>
         <div class="ff"><div class="fl">سبب التغيير</div>
@@ -2844,13 +2882,13 @@ function renderOfficeMgr(){
           </div>
           <div class="oc-meta">
             <span class="oc-tag">${calcOfficeVehicles(o.name)} مركبة</span>
-            ${o.phone?`<span class="oc-tag">📞 ${o.phone}</span>`:''}
-            ${o.contact?`<span class="oc-tag">👤 ${o.contact}</span>`:''}
+            ${o.phone?`<span class="oc-tag"><i class=ai-phone></i> ${o.phone}</span>`:''}
+            ${o.contact?`<span class="oc-tag"><i class=ai-user></i> ${o.contact}</span>`:''}
             ${o.contractEnd?`<span class="oc-tag${isContractExpiring(o.contractEnd)?' oc-warn':''}">${isContractExpiring(o.contractEnd)?'⚠️ ':'📅 '}عقد حتى ${o.contractEnd}</span>`:''}
           </div>
           ${o.notes?`<div class="oc-notes">${o.notes}</div>`:''}
         </div>
-        <div class="oc-edit-ico">✏️</div>
+        <div class="oc-edit-ico"><i class=ai-edit></i></div>
       </div>
     `).join('')}
   `;
@@ -3102,7 +3140,7 @@ function buildDamagesPanel(v){
     </div>`:''}
     <button class="btn btn-red" style="width:100%;justify-content:center;margin-bottom:12px" onclick="openDamageForm('${v.plate}')">+ إضافة تلف جديد</button>
     <div id="damage-form-wrap"></div>
-    ${dmgs.length===0?`<div class="empty"><div class="empty-ic">🔨</div><div>لا توجد تلفيات مسجلة</div></div>`:''}
+    ${dmgs.length===0?`<div class="empty"><div class="empty-ic"><i class=ai-hammer></i></div><div>لا توجد تلفيات مسجلة</div></div>`:''}
     ${dmgs.map((d,i)=>`
       <div class="incident-card">
         <div class="incident-card-head">
@@ -3112,7 +3150,7 @@ function buildDamagesPanel(v){
           </div>
           <div style="display:flex;gap:6px">
             ${d.cost?`<span style="font-size:11px;color:var(--amber-l);font-weight:600">💰 ${d.cost} ر.س</span>`:''}
-            <button class="btn btn-red" style="padding:3px 8px;font-size:10px" onclick="deleteDamage('${v.plate}',${i})">🗑</button>
+            <button class="btn btn-red" style="padding:3px 8px;font-size:10px" onclick="deleteDamage('${v.plate}',${i})"><i class=ai-trash></i></button>
           </div>
         </div>
         <div class="incident-card-body">
@@ -3123,7 +3161,7 @@ function buildDamagesPanel(v){
           ${d.notes?`<div class="inc-row"><span class="inc-label">ملاحظات</span>${d.notes}</div>`:''}
           ${d.invoice_data?`<div class="inc-row" style="margin-top:6px"><span class="inc-label">الفاتورة</span>${
             d.invoice_type==='application/pdf'
-              ? `<div class="pdf-preview" style="margin-top:0">📄 <a href="${d.invoice_data}" download="${d.invoice_name||'invoice.pdf'}">${d.invoice_name||'الفاتورة'}</a></div>`
+              ? `<div class="pdf-preview" style="margin-top:0"><i class=ai-file></i> <a href="${d.invoice_data}" download="${d.invoice_name||'invoice.pdf'}">${d.invoice_name||'الفاتورة'}</a></div>`
               : `<div class="photo-preview" style="max-width:200px;margin-top:4px"><img src="${d.invoice_data}" onclick="showLightbox('${d.invoice_data}')" title="انقر للتكبير" style="max-width:100%;max-height:120px"></div>`
           }</div>`:''}
         </div>
@@ -3164,10 +3202,10 @@ function openDamageForm(plate){
         <div class="ff"><div class="fl">المبلّغ عن التلف</div><input class="fi" id="dmg-reporter" placeholder="الاسم"></div>
         <div class="ff" style="grid-column:1/-1"><div class="fl">ملاحظات</div><textarea class="fta" id="dmg-notes" placeholder="أي ملاحظات..."></textarea></div>
         <div class="ff" style="grid-column:1/-1">
-          <div class="fl" style="margin-bottom:6px">🧾 صورة الفاتورة (للإصلاح خارج الورشة)</div>
+          <div class="fl" style="margin-bottom:6px"><i class=ai-receipt></i> صورة الفاتورة (للإصلاح خارج الورشة)</div>
           <div class="upload-zone" id="uz-dmg-wrap">
             <input type="file" accept="image/*,.pdf" onchange="handleDamageInvoice(this)">
-            <span class="uz-ico">🧾</span>
+            <span class="uz-ico"><i class=ai-receipt></i></span>
             <span>اضغط لرفع صورة الفاتورة أو PDF</span>
           </div>
           <div id="dmg-invoice-preview"></div>
@@ -3234,19 +3272,19 @@ function buildAccidentsPanel(v){
     <div class="psect-title">سجل الحوادث</div>
     <button class="btn btn-amber" style="width:100%;justify-content:center;margin-bottom:12px" onclick="openAccidentForm('${v.plate}')">+ إضافة حادثة جديدة</button>
     <div id="accident-form-wrap"></div>
-    ${accs.length===0?`<div class="empty"><div class="empty-ic">💥</div><div>لا توجد حوادث مسجلة</div></div>`:''}
+    ${accs.length===0?`<div class="empty"><div class="empty-ic"><i class=ai-bolt></i></div><div>لا توجد حوادث مسجلة</div></div>`:''}
     ${accs.map((a,i)=>`
       <div class="incident-card">
         <div class="incident-card-head">
           <div style="display:flex;align-items:center;gap:8px">
             <span class="incident-badge incident-badge-acc ${a.status==='closed'?'incident-badge-ok':''}">${a.status==='closed'?'✅ مغلق':'💥 حادثة'}</span>
             <span style="font-size:12px;font-weight:600;color:var(--t1)">${a.date||'—'}</span>
-            ${a.location?`<span style="font-size:11px;color:var(--t3)">📍 ${a.location}</span>`:''}
+            ${a.location?`<span style="font-size:11px;color:var(--t3)"><i class=ai-pin></i> ${a.location}</span>`:''}
           </div>
           <div style="display:flex;gap:6px">
-            ${(a.fault_pct!==undefined&&a.fault_pct!=='')?`<span style="font-size:11px;color:var(--red-l);font-weight:700">⚠️ ${a.fault_pct}%</span>`:''}
+            ${(a.fault_pct!==undefined&&a.fault_pct!=='')?`<span style="font-size:11px;color:var(--red-l);font-weight:700"><i class=ai-alert></i> ${a.fault_pct}%</span>`:''}
             ${a.cost?`<span style="font-size:11px;color:var(--amber-l);font-weight:600">💰 ${a.cost} ر.س</span>`:''}
-            <button class="btn btn-red" style="padding:3px 8px;font-size:10px" onclick="deleteAccident('${v.plate}',${i})">🗑</button>
+            <button class="btn btn-red" style="padding:3px 8px;font-size:10px" onclick="deleteAccident('${v.plate}',${i})"><i class=ai-trash></i></button>
           </div>
         </div>
         <div class="incident-card-body">
@@ -3258,7 +3296,7 @@ function buildAccidentsPanel(v){
           ${a.notes?`<div class="inc-row"><span class="inc-label">ملاحظات</span>${a.notes}</div>`:''}
           ${a.attachment_data?`<div class="inc-row" style="margin-top:6px">${
             a.attachment_type==='application/pdf'
-              ? `<div class="pdf-preview">📄 <a href="${a.attachment_data}" download="${a.attachment_name||'accident.pdf'}">${a.attachment_name||'المرفق'}</a><span style="color:var(--t3);font-size:10px">PDF</span></div>`
+              ? `<div class="pdf-preview"><i class=ai-file></i> <a href="${a.attachment_data}" download="${a.attachment_name||'accident.pdf'}">${a.attachment_name||'المرفق'}</a><span style="color:var(--t3);font-size:10px">PDF</span></div>`
               : `<div class="photo-preview" style="max-width:200px"><img src="${a.attachment_data}" onclick="showLightbox('${a.attachment_data}')" title="انقر للتكبير" style="max-width:100%;max-height:120px"></div>`
           }</div>`:''}
         </div>
@@ -3294,7 +3332,7 @@ function openAccidentForm(plate){
           <div class="fl" style="margin-bottom:6px">📎 رفع ملف بلاغ الشرطة / وثيقة الحادثة (PDF أو صورة)</div>
           <div class="upload-zone" id="uz-acc-wrap">
             <input type="file" accept=".pdf,image/*" onchange="handleAccidentFile(this)">
-            <span class="uz-ico">📄</span>
+            <span class="uz-ico"><i class=ai-file></i></span>
             <span>اضغط لرفع PDF أو صورة</span>
           </div>
           <div id="acc-file-preview"></div>
@@ -3666,7 +3704,7 @@ function openDataManager(){
 
       <!-- رأس -->
       <div style="padding:14px 18px;border-bottom:1px solid var(--b1);display:flex;align-items:center;gap:10px">
-        <span style="font-size:22px">🗂️</span>
+        <span style="font-size:22px"><i class=ai-folder></i></span>
         <div style="flex:1"><div style="font-weight:800;font-size:15px">إدارة البيانات</div>
           <div style="font-size:11px;color:var(--t3)">${vcount} مركبة محفوظة في الذاكرة</div>
         </div>
@@ -3678,7 +3716,7 @@ function openDataManager(){
         <!-- الحفظ التلقائي -->
         <div style="border:1px solid ${hasHandle?'rgba(14,94,92,.3)':'rgba(149,87,15,.3)'};border-radius:12px;padding:14px;background:${hasHandle?'rgba(14,94,92,.05)':'rgba(149,87,15,.05)'}">
           <div style="font-weight:700;font-size:13px;margin-bottom:8px;display:flex;align-items:center;gap:6px">
-            ${hasHandle?'<span style="color:var(--green-l)">✅ الحفظ التلقائي مُفعَّل</span>':'<span style="color:var(--amber-l)">⚠️ الحفظ التلقائي غير مُفعَّل</span>'}
+            ${hasHandle?'<span style="color:var(--green-l)"><i class=ai-check></i> الحفظ التلقائي مُفعَّل</span>':'<span style="color:var(--amber-l)"><i class=ai-alert></i> الحفظ التلقائي غير مُفعَّل</span>'}
           </div>
           <div style="font-size:12px;color:var(--t2);margin-bottom:10px">
             ${hasHandle
@@ -3693,7 +3731,7 @@ function openDataManager(){
 
         <!-- التصدير -->
         <div style="border:1px solid var(--b1);border-radius:12px;padding:14px">
-          <div style="font-weight:700;font-size:13px;margin-bottom:10px">📤 تصدير البيانات</div>
+          <div style="font-weight:700;font-size:13px;margin-bottom:10px"><i class=ai-up></i> تصدير البيانات</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button class="btn btn-blue" onclick="dmExportJSON();document.getElementById('${mid}').remove()">
               ⬇️ JSON — كامل
@@ -3710,7 +3748,7 @@ function openDataManager(){
 
         <!-- الاستيراد -->
         <div style="border:1px solid var(--b1);border-radius:12px;padding:14px">
-          <div style="font-weight:700;font-size:13px;margin-bottom:10px">📥 استيراد البيانات</div>
+          <div style="font-weight:700;font-size:13px;margin-bottom:10px"><i class=ai-down></i> استيراد البيانات</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button class="btn btn-blue" onclick="dmImportJSON(document.getElementById('${mid}'))">
               رفع JSON
@@ -3719,7 +3757,7 @@ function openDataManager(){
               رفع Excel
             </button>
           </div>
-          <div style="font-size:10px;color:var(--t3);margin-top:8px">⚠️ الاستيراد يستبدل البيانات الحالية — تأكد من تصدير نسخة احتياطية أولاً</div>
+          <div style="font-size:10px;color:var(--t3);margin-top:8px"><i class=ai-alert></i> الاستيراد يستبدل البيانات الحالية — تأكد من تصدير نسخة احتياطية أولاً</div>
           <div id="dmImportPreview" style="margin-top:10px"></div>
         </div>
 
@@ -3765,11 +3803,11 @@ function _dmApplyJSON(text, modal){
     const prev=document.getElementById('dmImportPreview');
     if(prev) prev.innerHTML=`
       <div style="padding:10px;background:var(--blue-d);border:1px solid rgba(14,94,92,.2);border-radius:8px;font-size:12px">
-        <div style="font-weight:700;margin-bottom:6px;color:var(--blue-l)">📋 معاينة الملف</div>
-        <div>🚗 مركبات: ${data.vehicles.length}</div>
-        <div>📋 سجلات: ${(data.eventLog||[]).length}</div>
-        <div>📅 تاريخ الحفظ: ${data.saved?new Date(data.saved).toLocaleDateString('ar-SA'):'—'}</div>
-        <div>📁 مشاريع مشتركة: ${(data.acl&&Array.isArray(data.acl.projects))?data.acl.projects.length:0} · 📄 إعدادات محفوظة: ${data.wfKeys?Object.keys(data.wfKeys).length:0} · 🛠️ طلبات صيانة: ${Array.isArray(data.maint)?data.maint.length:0}</div>
+        <div style="font-weight:700;margin-bottom:6px;color:var(--blue-l)"><i class=ai-list></i> معاينة الملف</div>
+        <div><i class=ai-car></i> مركبات: ${data.vehicles.length}</div>
+        <div><i class=ai-list></i> سجلات: ${(data.eventLog||[]).length}</div>
+        <div><i class=ai-cal></i> تاريخ الحفظ: ${data.saved?new Date(data.saved).toLocaleDateString('ar-SA'):'—'}</div>
+        <div><i class=ai-folder></i> مشاريع مشتركة: ${(data.acl&&Array.isArray(data.acl.projects))?data.acl.projects.length:0} · 📄 إعدادات محفوظة: ${data.wfKeys?Object.keys(data.wfKeys).length:0} · 🛠️ طلبات صيانة: ${Array.isArray(data.maint)?data.maint.length:0}</div>
         <div style="margin-top:8px;display:flex;gap:6px">
           <button class="btn btn-blue" onclick="window._dmConfirmJSON()">تأكيد الاستيراد</button>
           <button class="btn" onclick="this.closest('[id=dmImportPreview]').innerHTML=''">إلغاء</button>
@@ -3825,7 +3863,7 @@ function _dmPreviewExcel(rows, sheets, modal){
       <div>صفوف: ${rows.length} · أعمدة: ${cols.length}</div>
       <div style="color:var(--t3);margin-top:4px;font-size:10px">الأعمدة: ${cols.slice(0,6).join(', ')}${cols.length>6?'…':''}</div>
       <div style="color:var(--amber-l);margin-top:6px;font-size:11px">
-        ⚠️ الاستيراد من Excel يضيف المركبات الجديدة فقط (بناءً على رقم اللوحة) ولا يحذف الموجودة.
+        <i class=ai-alert></i> الاستيراد من Excel يضيف المركبات الجديدة فقط (بناءً على رقم اللوحة) ولا يحذف الموجودة.
       </div>
       <div style="margin-top:8px;display:flex;gap:6px">
         <button class="btn btn-orange" onclick="window._dmConfirmExcel()">دمج المركبات الجديدة</button>
@@ -4212,7 +4250,7 @@ function openDriverPicker(plate){
   d.innerHTML=`
     <div style="background:var(--bg2);border:1px solid var(--b1);border-radius:var(--r);width:min(95vw,700px);max-height:85vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.4)">
       <div style="padding:12px 16px;border-bottom:1px solid var(--b1);display:flex;align-items:center;gap:10px">
-        <span style="font-size:18px">👤</span>
+        <span style="font-size:18px"><i class=ai-user></i></span>
         <div style="flex:1">
           <div style="font-weight:700;font-size:14px">اختر سائقاً من السجل</div>
           <div style="font-size:11px;color:var(--t3)">${db.length} سائق محفوظ في قاعدة البيانات</div>
@@ -4285,7 +4323,7 @@ function checkMissingProjIds(){
   d.innerHTML = `
     <div style="background:var(--bg2);border:1px solid var(--b1);border-radius:var(--r);width:min(95vw,580px);max-height:85vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.4)">
       <div style="padding:14px 16px;border-bottom:1px solid var(--b1);display:flex;align-items:center;justify-content:space-between;background:var(--red-d);border-radius:var(--r) var(--r) 0 0">
-        <span style="font-weight:700;font-size:14px;color:var(--red-l)">⚠️ مركبات مسندة بلا معرف مشروع — ${miss.length} مركبة</span>
+        <span style="font-weight:700;font-size:14px;color:var(--red-l)"><i class=ai-alert></i> مركبات مسندة بلا معرف مشروع — ${miss.length} مركبة</span>
         <button id="${mid}_x" style="background:none;border:none;color:var(--t2);font-size:18px;cursor:pointer;line-height:1">✕</button>
       </div>
       <p style="margin:10px 16px 6px;font-size:12px;color:var(--amber-l);padding:8px 10px;background:var(--amber-d);border-radius:8px;border:1px solid rgba(149,87,15,.2)">
@@ -4395,9 +4433,9 @@ function _showWANoConfig(plate,msg){
   box.id='waFloatMsg';
   box.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);z-index:600;background:#fff;border:1px solid var(--b2);border-radius:12px;padding:18px 22px;box-shadow:0 12px 40px rgba(0,0,0,.2);max-width:420px;width:92vw;';
   box.innerHTML=`
-    <div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--t1)">📋 رسالة السائق — ${plate}</div>
+    <div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--t1)"><i class=ai-list></i> رسالة السائق — ${plate}</div>
     <div style="font-size:10px;color:var(--amber-l);background:var(--amber-d);border-radius:6px;padding:6px 10px;margin-bottom:10px;border:1px solid rgba(149,87,15,.2)">
-      ⚠️ لم تُعدَّ مجموعة WhatsApp — تم نسخ الرسالة للحافظة
+      <i class=ai-alert></i> لم تُعدَّ مجموعة WhatsApp — تم نسخ الرسالة للحافظة
     </div>
     <pre class="wa-preview" style="font-family:inherit">${msg.replace(/\*(.*?)\*/g,'<b>$1</b>').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/&lt;b&gt;/g,'<b>').replace(/&lt;\/b&gt;/g,'</b>')}</pre>
     <div style="display:flex;gap:8px;justify-content:flex-end">
@@ -4423,7 +4461,7 @@ function _showWASendModal(plate,msg,enc,grp,phones){
     <div class="email-cfg-box" style="width:500px">
       <div class="email-cfg-title">إرسال بيانات السائق — ${plate}</div>
       <div style="font-size:11px;color:var(--green-l);background:rgba(14,94,92,.08);border-radius:8px;padding:8px 12px;margin-bottom:12px;border:1px solid rgba(14,94,92,.2)">
-        ✅ تم نسخ الرسالة تلقائياً — الصقها في المجموعة بعد فتحها
+        <i class=ai-check></i> تم نسخ الرسالة تلقائياً — الصقها في المجموعة بعد فتحها
       </div>
       <pre class="wa-preview" style="font-family:inherit">${msg.replace(/\*(.*?)\*/g,'<b>$1</b>').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/&lt;b&gt;/g,'<b>').replace(/&lt;\/b&gt;/g,'</b>')}</pre>
       ${grpRow}${phoneRows}
@@ -4464,13 +4502,13 @@ function openFuelTracker(plate){
 
       <div class="fuel-price-row">
         <div class="fpr-item ${grade==='91'?'active-grade':''}">
-          <strong>⛽ 2.18 ر.س/ل</strong>بنزين 91
+          <strong><i class=ai-fuel></i> 2.18 ر.س/ل</strong>بنزين 91
         </div>
         <div class="fpr-item ${grade==='95'?'active-grade':''}">
-          <strong>⛽ 2.33 ر.س/ل</strong>بنزين 95
+          <strong><i class=ai-fuel></i> 2.33 ر.س/ل</strong>بنزين 95
         </div>
         <div class="fpr-item ${grade==='DIESEL'?'active-grade':''}">
-          <strong>🛢 0.69 ر.س/ل</strong>ديزل
+          <strong><i class=ai-fuel></i> 0.69 ر.س/ل</strong>ديزل
         </div>
       </div>
 
@@ -4736,7 +4774,7 @@ async function handleDamageInvoice(input){
     set('dmg-invoice-data',r.dataUrl); set('dmg-invoice-name',r.name); set('dmg-invoice-type',r.type);
     const pv=document.getElementById('dmg-invoice-preview');
     if(pv) pv.innerHTML = r.type==='application/pdf'
-      ? `<div class="pdf-preview" style="margin-top:4px">📄 <a href="${r.dataUrl}" download="${r.name}">${r.name}</a></div>`
+      ? `<div class="pdf-preview" style="margin-top:4px"><i class=ai-file></i> <a href="${r.dataUrl}" download="${r.name}">${r.name}</a></div>`
       : `<div class="photo-preview" style="max-width:200px;margin-top:4px"><img src="${r.dataUrl}" onclick="showLightbox('${r.dataUrl}')" title="انقر للتكبير" style="max-width:100%;max-height:120px;border-radius:6px"></div>`;
     _upZoneDone('uz-dmg-wrap','تم رفع الفاتورة');
     showToast('🧾 تم إرفاق الفاتورة','green');
@@ -4751,7 +4789,7 @@ async function handleAccidentFile(input){
     set('acc-attachment-data',r.dataUrl); set('acc-attachment-name',r.name); set('acc-attachment-type',r.type);
     const pv=document.getElementById('acc-file-preview');
     if(pv) pv.innerHTML = r.type==='application/pdf'
-      ? `<div class="pdf-preview" style="margin-top:4px">📄 <a href="${r.dataUrl}" download="${r.name}">${r.name}</a></div>`
+      ? `<div class="pdf-preview" style="margin-top:4px"><i class=ai-file></i> <a href="${r.dataUrl}" download="${r.name}">${r.name}</a></div>`
       : `<div class="photo-preview" style="max-width:200px;margin-top:4px"><img src="${r.dataUrl}" onclick="showLightbox('${r.dataUrl}')" title="انقر للتكبير" style="max-width:100%;max-height:120px;border-radius:6px"></div>`;
     _upZoneDone('uz-acc-wrap','تم رفع الملف');
     showToast('📎 تم إرفاق ملف الحادثة','green');
@@ -4992,7 +5030,7 @@ async function handleAccidentFile(input){
       html+='<table class="wfi-tbl"><thead><tr><th>المستخدم</th><th>التطبيق</th><th>آخر ظهور</th></tr></thead><tbody>';
       list.forEach(function(p){
         var secs=Math.max(0,Math.round((Date.now()-p.ts)/1000));
-        html+='<tr><td>🟢 '+esc(p.name||p.user)+'</td><td>'+(p.app==='watheeq'?'وثيق':'الأسطول')+'</td><td>قبل '+secs+' ث</td></tr>';
+        html+='<tr><td><i class=ai-on></i> '+esc(p.name||p.user)+'</td><td>'+(p.app==='watheeq'?'وثيق':'الأسطول')+'</td><td>قبل '+secs+' ث</td></tr>';
       });
       html+='</tbody></table>';
       modalBody.innerHTML=html;
@@ -5042,12 +5080,12 @@ async function handleAccidentFile(input){
       var has=!!(c.hours||c.orders||c.days||c.bonusPerDay||c.bonusPerOrder||c.formula);
       var sum;
       if(has){
-        sum='<div>⏱ ساعات: <b>'+c.hours+'</b> · 📦 طلبات: <b>'+c.orders+'</b> · 📅 أيام: <b>'+c.days+'</b></div>'
+        sum='<div>⏱ ساعات: <b>'+c.hours+'</b> · <i class=ai-box></i> طلبات: <b>'+c.orders+'</b> · <i class=ai-cal></i> أيام: <b>'+c.days+'</b></div>'
            +'<div>💰 بونص/يوم: <b>'+c.bonusPerDay+'</b> · بونص/طلب: <b>'+c.bonusPerOrder+'</b></div>'
            +(c.formula?('<div style="font-family:monospace;direction:ltr;text-align:left;color:#0e5e5c">'+esc(c.formula)+'</div>'):'')
            +(c.at?('<div style="color:#6b7674;font-size:11px;margin-top:3px">آخر حفظ: '+esc(fmtTime(c.at))+(c.by?(' — '+esc(c.by)):'')+'</div>'):'');
       } else {
-        sum='<span style="color:#95570f">⚠️ لم تُحفظ بيانات عقد بعد</span>';
+        sum='<span style="color:#95570f"><i class=ai-alert></i> لم تُحفظ بيانات عقد بعد</span>';
       }
       return '<tr><td><b>'+esc(p)+'</b></td><td style="font-size:12px;line-height:1.8">'+sum+'</td><td style="white-space:nowrap">'
         +(canEdit?('<button class="wfi-ghost" data-cfg="'+esc(p)+'">العقد</button> <button class="wfi-ghost" data-del="'+esc(p)+'" style="color:#a3372b;border-color:#f2cdc7">حذف</button>'):'—')
@@ -5551,7 +5589,7 @@ async function handleAccidentFile(input){
     pushWatheeqActive(emp, v, today);
     // 5) إخراجه من قائمة الإيدل
     var k=normId(emp.iqama); if(acl.ackFleet.indexOf(k)<0){ acl.ackFleet.push(k); saveAcl(); }
-    var wrap=document.getElementById('wfiAssignWrap'); if(wrap) wrap.innerHTML='<div class="wfi-warn">✅ تم الإسناد والتثبيت في الأسطول، وجارٍ التحديث في وثيق…</div>';
+    var wrap=document.getElementById('wfiAssignWrap'); if(wrap) wrap.innerHTML='<div class="wfi-warn"><i class=ai-check></i> تم الإسناد والتثبيت في الأسطول، وجارٍ التحديث في وثيق…</div>';
     setTimeout(renderIdleTab, 1200);
   }
   function pushWatheeqActive(emp, v, today){
@@ -5806,7 +5844,7 @@ async function handleAccidentFile(input){
   }
   function gateCard(inner){
     return '<div style="background:#fff;color:#16211f;width:min(420px,92vw);border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.45);overflow:hidden">'
-      +'<div style="background:#0e5e5c;color:#fff;padding:16px 20px;font-weight:800;font-size:16px">🔒 '+(APP==='watheeq'?'وثيق':'Fleet OS')+' — دخول آمن</div>'
+      +'<div style="background:#0e5e5c;color:#fff;padding:16px 20px;font-weight:800;font-size:16px"><i class=ai-lock></i> '+(APP==='watheeq'?'وثيق':'Fleet OS')+' — دخول آمن</div>'
       +'<div style="padding:20px">'+inner+'</div></div>';
   }
   function showGateLogin(msg){
@@ -5853,7 +5891,7 @@ async function handleAccidentFile(input){
         if(acl.users.some(function(u){return (u.username||'').toLowerCase()===em.toLowerCase();})){ alert('هذا الإيميل مُسجّل بالفعل. حاول تسجيل الدخول أو انتظر الاعتماد.'); showGateLogin(); return; }
         acl.users.push({username:em, name:nm, project:'', role:'pending', password:pw, perms:{view:false,edit:false,finance:false,manage:false}});
         saveAcl();
-        gateEl.innerHTML=gateCard('<div style="text-align:center"><div style="font-size:40px">✅</div><div style="margin:10px 0;font-weight:700">تم إرسال طلبك</div><div style="font-size:13px;color:#4a5654">سيعتمده المالك ويحدّد صلاحياتك. عاود الدخول لاحقاً.</div><button class="wfi-prim" id="wfiR_ok" style="margin-top:14px">حسناً</button></div>');
+        gateEl.innerHTML=gateCard('<div style="text-align:center"><div style="font-size:40px"><i class=ai-check></i></div><div style="margin:10px 0;font-weight:700">تم إرسال طلبك</div><div style="font-size:13px;color:#4a5654">سيعتمده المالك ويحدّد صلاحياتك. عاود الدخول لاحقاً.</div><button class="wfi-prim" id="wfiR_ok" style="margin-top:14px">حسناً</button></div>');
         document.getElementById('wfiR_ok').onclick=function(){ showGateLogin(); };
       });
     };
@@ -5905,7 +5943,7 @@ async function handleAccidentFile(input){
     getOnline().then(function(list){
       var b=document.getElementById('wfiBtn'); if(!b) return;
       var base='⚙️ الصلاحيات والتكامل';
-      b.innerHTML=base+(list.length?(' <span style="background:#1d6b45;color:#fff;border-radius:999px;padding:1px 7px;font-size:11px">🟢 '+list.length+'</span>'):'');
+      b.innerHTML=base+(list.length?(' <span style="background:#1d6b45;color:#fff;border-radius:999px;padding:1px 7px;font-size:11px"><i class=ai-on></i> '+list.length+'</span>'):'');
     }).catch(function(){});
   }
   // نسبة التعديلات للمستخدم: تغليف persist لتسجيل من قام بالتعديل
@@ -6673,7 +6711,7 @@ async function handleAccidentFile(input){
       if(actions.querySelector('.wf-sharebtn')) return;
       var pl=card.querySelector('.vc-plate'); var plate=pl?pl.textContent.trim():''; if(!plate) return;
       var b=document.createElement('button'); b.className='ac wf-sharebtn'; b.title='مشاركة بيانات المركبة + التاريخ';
-      b.innerHTML='<span class="ac-ico">📤</span>مشاركة';
+      b.innerHTML='<span class="ac-ico"><i class=ai-up></i></span>مشاركة';
       b.addEventListener('click',function(ev){ ev.stopPropagation(); wfShareVehicle(plate); });
       actions.appendChild(b);
     });
@@ -7111,7 +7149,7 @@ async function handleAccidentFile(input){
       injectCss();
       var card=document.createElement('div'); card.id='fsSaveCard';
       card.title='الحفظ التلقائي في الملف المحدد — انقر للحفظ الآن أو لاختيار الملف';
-      card.innerHTML='<div class="fs-ic">💾</div>'+
+      card.innerHTML='<div class="fs-ic"><i class=ai-save></i></div>'+
         '<div class="fs-txt"><div id="fsSaveName">…</div><div id="fsSaveStat" class="fs-stat"></div></div>'+
         '<button id="fsPick" class="fs-pick">اختر الملف</button>';
       card.onclick=function(ev){
@@ -7529,7 +7567,7 @@ async function handleAccidentFile(input){
         + 'border-top:2px solid #a3372b;color:#a3372b;padding:12px 16px;font:13px/1.8 system-ui,sans-serif;'
         + 'direction:rtl;text-align:right;max-height:40vh;overflow:auto;box-shadow:0 -6px 18px rgba(0,0,0,.08)';
       var names = {}; try { (state.employees || []).forEach(function(e){ names[normId(e.iqama)] = e.name_ar || e.name_en || ''; }); } catch(_){}
-      bar.innerHTML = '<b>⚠️ لم تُحفظ ' + failed.length + ' حفظة في القاعدة</b>'
+      bar.innerHTML = '<b><i class=ai-alert></i> لم تُحفظ ' + failed.length + ' حفظة في القاعدة</b>'
         + (repaired ? '<div style="margin-top:5px">أُعيد الاسم/المشروع إلى نسخة القاعدة وحُفظت بقيّة تعديلاتك. '
                       + 'لتغيير الاسم أو المشروع: افتح ملف الموظف ← تبويب «المنصّة» ← «✏️ تصحيح الحقول المقفلة».</div>'
                     : '<div style="margin-top:5px">التعديل باقٍ على هذا الجهاز فقط.</div>')
@@ -7747,7 +7785,7 @@ async function handleAccidentFile(input){
         + '<table><tr><th>المرجع</th><th>الملاحظة</th><th>التاريخ</th>' + (canResolve ? '<th></th>' : '') + '</tr>'
         + rows.map(function(r){ return '<tr><td><b>' + esc(r.entity_key) + '</b></td><td>' + esc(r.message) + '</td><td style="white-space:nowrap">' + new Date(r.created_at).toLocaleDateString('ar-SA') + '</td>'
           + (canResolve ? '<td><button class="btn" data-id="' + r.id + '">تم</button></td>' : '') + '</tr>'; }).join('') + '</table>'
-        : '<div style="padding:30px;text-align:center">✅ لا توجد ملاحظات — كل البيانات متوافقة مع قواعد العمل.</div>';
+        : '<div style="padding:30px;text-align:center"><i class=ai-check></i> لا توجد ملاحظات — كل البيانات متوافقة مع قواعد العمل.</div>';
       var m = modal('📋 ملاحظات المزامنة (' + rows.length + ')', html);
       m.querySelectorAll('button[data-id]').forEach(function(b){
         b.onclick = function(){ api('PATCH', 'sync_issues?id=eq.' + b.getAttribute('data-id'), { resolved_at: nowIso() }, { Prefer: 'return=minimal' })
@@ -8206,7 +8244,7 @@ async function handleAccidentFile(input){
      ['مكتب الإيجار', String(c.v.rental_office || '').trim(), 'office']].forEach(function(f){
       if (f[1] && !matchOpt(f[1], f[2])) soft.push(f[0] + ' «' + f[1] + '»');
     });
-    if (soft.length) out += '<div class="fx-box fx-warn">⚠️ ' + esc(soft.join(' · '))
+    if (soft.length) out += '<div class="fx-box fx-warn"><i class=ai-alert></i> ' + esc(soft.join(' · '))
       + ' — ليس من خيارات نموذج الغسيل، فيصل فارغاً. اختره يدوياً، أو أضف الخيار للنموذج.</div>';
     return out;
   }
@@ -8217,7 +8255,7 @@ async function handleAccidentFile(input){
         + '<td class="' + (ok ? 'fx-ok' : 'fx-no') + '">'
         + (ok ? esc(r[1]) : ('— ' + (r[2] ? '<span style="color:var(--t3);font-weight:400">('
                 + esc(r[2]) + ')</span>' : ''))) + '</td>'
-        + '<td style="width:1%">' + (ok ? '<button class="fx-cp" data-fc="' + i + '">📋</button>' : '') + '</td></tr>';
+        + '<td style="width:1%">' + (ok ? '<button class="fx-cp" data-fc="' + i + '"><i class=ai-list></i></button>' : '') + '</td></tr>';
     }).join('') + '</tbody></table>';
   }
   function afterAssignHtml(v){
@@ -8243,7 +8281,7 @@ async function handleAccidentFile(input){
           return '<button class="fx-chip' + (r === c.note ? ' on' : '') + '" data-fr="'
             + esc(r) + '">' + esc(r ? r.split(/\s*-\s*/)[0].trim() : 'بلا') + '</button>'; }).join('')
       + '</div>';
-    if (f.old && !c.oldV) h += '<div class="fx-box fx-warn">⚠️ لا توجد مركبة سابقة لهذا المندوب في '
+    if (f.old && !c.oldV) h += '<div class="fx-box fx-warn"><i class=ai-alert></i> لا توجد مركبة سابقة لهذا المندوب في '
       + 'سجلّ الأسطول — فحقول «السيارة القديمة» تُترك لك لتكتبها في التطبيق.</div>';
     var gaps = fuelGaps(c);
     h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'
@@ -8364,7 +8402,7 @@ async function handleAccidentFile(input){
       api('GET', 'employees?select=id,approved_at,data&iqama=eq.' + encodeURIComponent(normId(e.iqama))).then(function(r){
         var row = r && r[0]; if (!row) { box.innerHTML = '<span class="muted">غير موجود في القاعدة بعد.</span>'; return; }
         if (row.approved_at){
-          box.innerHTML = '<span class="chip" style="background:#e7f3ec;color:#0e5e5c">✅ معتمد — '
+          box.innerHTML = '<span class="chip" style="background:#e7f3ec;color:#0e5e5c"><i class=ai-check></i> معتمد — '
             + esc(String(row.approved_at).slice(0, 10)) + '</span>';
           return;
         }
@@ -8595,8 +8633,8 @@ async function handleAccidentFile(input){
         var notApproved = HAS_APPROVAL && e.approved_at === null;
         var pending = window.__wfReqPending && window.__wfReqPending(e.iqama);
         var hasVeh = (e.vehicles || []).some(function(v){ return v && (v.active === true || String(v.status || '').toLowerCase() === 'active'); });
-        h += '<h4>طلب تفويض مركبة</h4><div class="row">' + (hasVeh ? '<span class="chip">🚗 لديه مركبة نشطة في الأسطول — لا يحتاج طلب</span>'
-          : pending ? '<span class="chip">✅ الطلب مُرسل للأسطول بانتظار إسناد مركبة</span>'
+        h += '<h4>طلب تفويض مركبة</h4><div class="row">' + (hasVeh ? '<span class="chip"><i class=ai-car></i> لديه مركبة نشطة في الأسطول — لا يحتاج طلب</span>'
+          : pending ? '<span class="chip"><i class=ai-check></i> الطلب مُرسل للأسطول بانتظار إسناد مركبة</span>'
           : notApproved ? '<span class="chip" style="background:#fdf8ef;color:#95570f">⏳ لا يُطلب تفويض قبل اعتماد المدير</span>'
           /* v53: المشرف يفتح الطلب، والمدير يعتمده قبل أن يصل الأسطول */
           : (canEdit && window.__wfReqSend
@@ -8794,7 +8832,7 @@ async function handleAccidentFile(input){
         });
         var T = { days: 0, hours: 0, orders: 0, auth: 0, abs: 0, gross: 0, adv: 0, veh: 0, net: 0 };
         payRows.forEach(function(x){ T.days += x.r.days; T.hours += Number(x.r.hours); T.orders += x.r.orders; T.auth += x.r.auth_days; T.abs += x.r.absence || 0; T.gross += x.gross; T.adv += x.adv; T.veh += x.veh; T.net += x.net; });
-        out.innerHTML = (noContract ? '<div class="warn" style="margin-bottom:8px">⚠️ لا يوجد عقد لمشروع ' + esc(proj) + ' بعد — الإجمالي = الراتب الأساسي فقط. عدّل «عقد المشروع» ثم احسب مرة ثانية.</div>' : '')
+        out.innerHTML = (noContract ? '<div class="warn" style="margin-bottom:8px"><i class=ai-alert></i> لا يوجد عقد لمشروع ' + esc(proj) + ' بعد — الإجمالي = الراتب الأساسي فقط. عدّل «عقد المشروع» ثم احسب مرة ثانية.</div>' : '')
           + '<div class="muted" style="margin-bottom:6px">' + payRows.length + ' موظف · العقد: بونص اليوم ' + num(c.bonusPerDay) + ' · بونص الطلب ' + num(c.bonusPerOrder) + (c.formula ? ' · المعادلة: <code>' + esc(c.formula) + '</code>' : '') + '</div>'
           + '<div class="scroll"><table><thead><tr><th>الموظف</th><th>المعرّفات</th><th>الدوام</th><th>الساعات</th><th>الطلبات</th><th>التفويض</th><th>الغياب</th><th>الأساسي</th><th>الإجمالي</th><th>سلف</th><th>حوادث/تلفيات</th><th>الصافي</th></tr></thead><tbody>'
           + payRows.map(function(x){ var r = x.r; return '<tr' + (x.e ? '' : ' style="background:#fdf8ef"') + '><td>' + esc(r.name || '—') + '<div class="muted">' + esc(r.iqama) + (r.plates ? ' · ' + esc(r.plates) : '') + '</div></td>'
@@ -9044,7 +9082,7 @@ async function handleAccidentFile(input){
         wrap.style.cssText = 'position:fixed;inset:0;background:rgba(8,25,24,.5);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
         var noId = list.filter(function(x){ return x.no_id; }).length, noPr = list.filter(function(x){ return x.no_project; }).length;
         wrap.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:760px;width:100%;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(8,25,24,.25)">'
-          + '<div style="padding:13px 16px;background:#fdf2f0;color:#a3372b;font-weight:700;display:flex;align-items:center;gap:10px">⚠️ بلا معرف — ' + list.length + ' موظف'
+          + '<div style="padding:13px 16px;background:#fdf2f0;color:#a3372b;font-weight:700;display:flex;align-items:center;gap:10px"><i class=ai-alert></i> بلا معرف — ' + list.length + ' موظف'
           + '<span style="flex:1"></span><button id="afxMissX" style="border:0;background:none;font-size:20px;cursor:pointer;color:inherit">✕</button></div>'
           + '<div class="muted" style="padding:9px 16px">بلا معرّف منصة: ' + noId + ' · بلا مشروع: ' + noPr + ' — اضغط على أي صف لفتح ملف الموظف وإضافة المعرّف مباشرة.</div>'
           + '<div class="scroll" style="max-height:62vh"><table style="width:100%"><thead><tr><th>الاسم</th><th>الإقامة</th><th>المشروع</th><th>الحالة</th><th>الناقص</th></tr></thead><tbody id="afxMissB">'
@@ -9655,12 +9693,12 @@ async function handleAccidentFile(input){
       + (files.length ? '' : '<span class="afcf-need">مطلوبة</span>') + '</div>';
   }
   function html(){
-    if (!C.ready) return C.err ? '<div class="afcf-err">⚠️ تعذّر تحميل العهدة: ' + E(C.err) + '</div>' : '<div class="afcf-fin">جارٍ تحميل العهدة…</div>';
-    var h = '<div class="afcf-step">📦 العهدة — راجعها قبل التأكيد</div>';
+    if (!C.ready) return C.err ? '<div class="afcf-err"><i class=ai-alert></i> تعذّر تحميل العهدة: ' + E(C.err) + '</div>' : '<div class="afcf-fin">جارٍ تحميل العهدة…</div>';
+    var h = '<div class="afcf-step"><i class=ai-box></i> العهدة — راجعها قبل التأكيد</div>';
     if (C.take) {
       var hf = A.holdings(C.take.iq).filter(function(u){ return inF(A.item(u.item)); });
       var ded = 0;
-      h += '<div class="afcf-sec"><div class="afcf-h"><span>📥 استلام العهدة من ' + E(C.take.name || C.take.iq) + '</span><small>أزل الاختيار عمّا يبقى معه · مخزن ' + E(A.whName(WT())) + '</small></div>'
+      h += '<div class="afcf-sec"><div class="afcf-h"><span><i class=ai-down></i> استلام العهدة من ' + E(C.take.name || C.take.iq) + '</span><small>أزل الاختيار عمّا يبقى معه · مخزن ' + E(A.whName(WT())) + '</small></div>'
         + (hf.map(function(u){ var it = A.item(u.item) || {}, r = C.ret[u.uid], d = r ? A.deduct(u.price, u.cond, r.to, r.lost) : 0; ded += d;
             return '<div class="afcf-row"><input type="checkbox" data-afr="' + E(u.uid) + '"' + (r ? ' checked' : '') + '><span>' + E(it.ic || '📦') + '</span><span class="nm">' + E(u.name) + '</span><span class="afcf-tag' + (u.cond < 100 ? ' w' : '') + '">' + A.condTxt(u.cond) + '</span>' + (r ? '' : '<span style="font-size:11.5px;color:#6b7674">تبقى معه</span>') + '</div>'
               + (r ? '<div class="afcf-x"><div class="afcf-chips">' + [100, 75, 50, 25, 0].map(function(c){ return '<button type="button" class="afcf-chip' + (!r.lost && r.to === c ? ' on' : '') + '" data-aft="' + E(u.uid) + ':' + c + '"' + (c > u.cond ? ' disabled' : '') + '>' + A.condTxt(c) + '</button>'; }).join('')
@@ -9670,7 +9708,7 @@ async function handleAccidentFile(input){
     }
     if (C.give) {
       var its = A.itemsList().filter(inF);
-      h += '<div class="afcf-sec"><div class="afcf-h"><span>📤 تسليم العهدة إلى ' + E(C.give.name || C.give.iq) + '</span><small>مخزن ' + E(A.whName(WG())) + (WG() !== C.wh ? ' (مدينة عمل السائق في وثيق · المركبة في ' + E(A.whName(C.wh)) + ')' : '') + ' · مقترحة حسب نوع المركبة</small></div>'
+      h += '<div class="afcf-sec"><div class="afcf-h"><span><i class=ai-up></i> تسليم العهدة إلى ' + E(C.give.name || C.give.iq) + '</span><small>مخزن ' + E(A.whName(WG())) + (WG() !== C.wh ? ' (مدينة عمل السائق في وثيق · المركبة في ' + E(A.whName(C.wh)) + ')' : '') + ' · مقترحة حسب نوع المركبة</small></div>'
         + (its.map(function(it){ var st = A.stock(it.id, WG()).c, tot = A.CONDS.reduce(function(a, c){ return a + (st[c] || 0); }, 0), s = C.sel[it.id];
             return '<div class="afcf-row' + (tot ? '' : ' dis') + '"><input type="checkbox" data-afs="' + E(it.id) + '"' + (s ? ' checked' : '') + (tot ? '' : ' disabled') + '><span>' + E(it.ic || '📦') + '</span><span class="nm">' + E(it.name) + '</span><span style="font-size:11.5px;color:#6b7674">سعر الموظف ' + F(it.emp) + '</span><span class="afcf-tag' + (tot ? '' : ' w') + '">' + (tot ? 'الباقي ' + tot : 'غير متوفر') + '</span></div>'
               + (s ? '<div class="afcf-x"><div class="afcf-chips">' + A.CONDS.map(function(c){ return '<button type="button" class="afcf-chip' + (s.cond === c ? ' on' : '') + '" data-afc="' + E(it.id) + ':' + c + '"' + ((st[c] || 0) ? '' : ' disabled') + '>' + A.condTxt(c) + '</button>'; }).join('') + '</div>'
@@ -9680,12 +9718,12 @@ async function handleAccidentFile(input){
             var v = veh(C.plate), sk = Object.keys(C.sel), val = 0, n = 0;
             sk.forEach(function(k){ var it = A.item(k) || {}; n += C.sel[k].qty; val += (Number(it.emp) || 0) * C.sel[k].qty * C.sel[k].cond / 100; });
             var miss = its.filter(function(it){ return kitFor(it, v) && !A.totalAvail(it.id, WG()); });
-            return (miss.length ? '<div class="afcf-row afcf-red" style="font-size:12.5px">⚠️ مقترحة لهذه المركبة وغير متوفرة في مخزن ' + E(A.whName(WG())) + ': ' + miss.map(function(it){ return E(it.name); }).join('، ') + '</div>' : '')
+            return (miss.length ? '<div class="afcf-row afcf-red" style="font-size:12.5px"><i class=ai-alert></i> مقترحة لهذه المركبة وغير متوفرة في مخزن ' + E(A.whName(WG())) + ': ' + miss.map(function(it){ return E(it.name); }).join('، ') + '</div>' : '')
               + '<div class="afcf-row" style="background:#faf7f0"><span class="nm">' + (n ? 'سيُسلَّم ' + n + ' قطعة · قيمة العهدة على السائق' : '<span class="afcf-red">لم تُختر أي عهدة — ستُسلَّم المركبة بلا عهدة</span>') + '</span>' + (n ? '<b>' + F(val) + ' ر.س</b>' : '') + '</div>';
           })() + '</div>' + finLine(C.give.iq);
     }
     var bad = invalid();
-    if (bad && C.tried) h += '<div class="afcf-err">⚠️ ' + E(bad) + '</div>';
+    if (bad && C.tried) h += '<div class="afcf-err"><i class=ai-alert></i> ' + E(bad) + '</div>';
     return h;
   }
   function invalid(){
@@ -9793,7 +9831,7 @@ async function handleAccidentFile(input){
     var v = veh(plate); if (!v || !v.current_driver) return msg('لا يوجد سائق على هذه المركبة', 'amber');
     var d = v.current_driver, who = { iq: nid(d.driver_id), name: d.name_ar || d.name_en || '' }, wh = A.normCity(v.city || v.area) || 'RIYADH';
     var o = ov(), bx = o.firstChild;
-    bx.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><b style="font-size:16px">📦 عهدة السائق — ' + E(plate) + '</b>'
+    bx.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><b style="font-size:16px"><i class=ai-box></i> عهدة السائق — ' + E(plate) + '</b>'
       + '<span><button class="btn" id="afcfM1">تسليم</button> <button class="btn" id="afcfM2">استلام</button></span></div><div id="afcfBody"></div>'
       + '<div style="display:flex;justify-content:space-between;gap:8px;margin-top:12px"><button class="btn" id="afcfC">إغلاق</button><button class="btn btn-green" id="afcfS">اعتماد</button></div>';
     o.classList.add('on');
@@ -9832,6 +9870,6 @@ async function handleAccidentFile(input){
 })();
 </script>
 
-<script src="motion.js?v=20261231183000" defer></script>
+<script src="motion.js?v=20261231190000" defer></script>
 </body>
 </html>

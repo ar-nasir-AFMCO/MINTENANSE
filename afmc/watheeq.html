@@ -561,6 +561,41 @@ section.view.on{display:block}
 .dlg .acts{display:flex;gap:10px;justify-content:flex-end}
 .hidden-file{display:none}
 @media print{header.top,.toolbar,nav.tabs,.iconbtn,.return{display:none!important}.card{break-inside:avoid}}
+/* ═══ أيقونات مرسومة بدل الإيموجي ═══ */
+[class^="ai-"],[class*=" ai-"]{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;background:currentColor;-webkit-mask:var(--ai) center/contain no-repeat;mask:var(--ai) center/contain no-repeat}
+.ai-car{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 17v-4l2-5h12l2 5v4M4 13h16M5 17h14'/%3E%3Ccircle cx='7.5' cy='17' r='1.5'/%3E%3Ccircle cx='16.5' cy='17' r='1.5'/%3E%3C/svg%3E")}
+.ai-moto{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='16' r='3'/%3E%3Ccircle cx='18' cy='16' r='3'/%3E%3Cpath d='M6 16l4-6h5l3 6M13 10l-1-3h-2'/%3E%3C/svg%3E")}
+.ai-search{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E")}
+.ai-id{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Ccircle cx='9' cy='11' r='2'/%3E%3Cpath d='M6 16c.6-1.6 5.4-1.6 6 0M15 10h3M15 14h3'/%3E%3C/svg%3E")}
+.ai-phone{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='7' y='3' width='10' height='18' rx='2'/%3E%3Cpath d='M11 18h2'/%3E%3C/svg%3E")}
+.ai-cal{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='5' width='16' height='15' rx='2'/%3E%3Cpath d='M4 10h16M9 3v4M15 3v4'/%3E%3C/svg%3E")}
+.ai-box{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8'/%3E%3C/svg%3E")}
+.ai-bldg{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='3' width='14' height='18' rx='1'/%3E%3Cpath d='M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4'/%3E%3C/svg%3E")}
+.ai-pin{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-6-5.2-6-10a6 6 0 0112 0c0 4.8-6 10-6 10z'/%3E%3Ccircle cx='12' cy='11' r='2'/%3E%3C/svg%3E")}
+.ai-fuel{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 20V6a2 2 0 012-2h5a2 2 0 012 2v14M4 20h11M14 10h2a2 2 0 012 2v4a1.5 1.5 0 003 0V9l-2.5-2.5M7 8h5'/%3E%3C/svg%3E")}
+.ai-wrench{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 4a5 5 0 00-4.6 6.9L4 17.3 6.7 20l6.4-6.4A5 5 0 0020 9l-3 3-3-3 3-3a5 5 0 00-2-2z'/%3E%3C/svg%3E")}
+.ai-alert{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4l9 16H3zM12 10v4M12 17v.5'/%3E%3C/svg%3E")}
+.ai-hammer{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4l6 6-3 3-6-6zM12.5 8.5L4 17l3 3 8.5-8.5'/%3E%3C/svg%3E")}
+.ai-bolt{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 3l-2 6h5l-6 12 2-8H7z'/%3E%3C/svg%3E")}
+.ai-lock{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 018 0v3'/%3E%3C/svg%3E")}
+.ai-unlock{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 017.5-2'/%3E%3C/svg%3E")}
+.ai-key{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='15' r='4'/%3E%3Cpath d='M11 12l9-9M16 7l3 3M14 9l2 2'/%3E%3C/svg%3E")}
+.ai-pause{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6v12M15 6v12'/%3E%3C/svg%3E")}
+.ai-swap{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9h14l-3-3M20 15H6l3 3'/%3E%3C/svg%3E")}
+.ai-check{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.ai-circle{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='7'/%3E%3C/svg%3E")}
+.ai-list{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='4' width='12' height='17' rx='2'/%3E%3Cpath d='M9 9h6M9 13h6M9 17h4'/%3E%3C/svg%3E")}
+.ai-user{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 20c1.5-4 14.5-4 16 0'/%3E%3C/svg%3E")}
+.ai-edit{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3'/%3E%3C/svg%3E")}
+.ai-trash{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v6M14 11v6'/%3E%3C/svg%3E")}
+.ai-save{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6'/%3E%3C/svg%3E")}
+.ai-file{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5'/%3E%3C/svg%3E")}
+.ai-folder{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7a1 1 0 011-1h5l2 2h9a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1z'/%3E%3C/svg%3E")}
+.ai-up{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V5M7 10l5-5 5 5M5 20h14'/%3E%3C/svg%3E")}
+.ai-down{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 10l5 5 5-5M5 20h14'/%3E%3C/svg%3E")}
+.ai-pinned{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4h6l-1 6 3 3H7l3-3zM12 13v7'/%3E%3C/svg%3E")}
+.ai-receipt{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6'/%3E%3C/svg%3E")}
+.ai-on,.ai-off{width:.55em;height:.55em;border-radius:50%;-webkit-mask:none;mask:none;vertical-align:.05em;background:#1d6b45}.ai-off{background:#b7bfbd}
 </style>
 </head>
 <body>
@@ -769,7 +804,7 @@ function renderEmp(){
     return `<button class="card" onclick="openModal(${idx})">
       <div class="top-line"><div class="avatar">${esc(initials(e.name_ar||e.name_en))}</div>
         <div><div class="nm">${esc(e.name_ar||e.name_en||'—')}</div><div class="sub">${esc(e.iqama)}${e.mobile?' · '+esc(e.mobile):''}</div></div></div>
-      <div class="meta">${statusChip(e)}${e.project?'<span class="chip sand">'+esc(e.project)+'</span>':''}${e.area?'<span class="chip">📍 '+esc(e.area)+'</span>':''}${catChip}${e.finance?'<span class="chip">كرت مالي</span>':''}${acc}</div>
+      <div class="meta">${statusChip(e)}${e.project?'<span class="chip sand">'+esc(e.project)+'</span>':''}${e.area?'<span class="chip"><i class=ai-pin></i> '+esc(e.area)+'</span>':''}${catChip}${e.finance?'<span class="chip">كرت مالي</span>':''}${acc}</div>
     </button>`;}).join('');
 }
 function syncControls(){$('#q').value=state.filter.q||'';$('#fStatus').value=state.filter.status||'';$('#fProject').value=state.filter.project||'';$('#fCat').value=state.filter.cat||'';}
@@ -797,7 +832,7 @@ function openModal(idx,tab){
 
   // vehicles timeline
   const vts=(e.vehicles||[]).map(v=>`<div class="node ${v.active?'active':''}">
-    <div class="vc"><div class="hd">🚗 ${esc(v.plate)} <span style="font-weight:400;color:var(--muted)">${esc(v.vehicle_type)}</span>
+    <div class="vc"><div class="hd"><i class=ai-car></i> ${esc(v.plate)} <span style="font-weight:400;color:var(--muted)">${esc(v.vehicle_type)}</span>
       ${v.active?'<span class="chip ok">حالية / نشطة</span>':'<span class="chip line">منتهية</span>'}</div>
       <div class="rows">
         ${v.project?'<span class="chip sand">'+esc(v.project)+'</span>':''}
@@ -1214,7 +1249,7 @@ boot();
         +'<div class="adv-add"><input type="number" id="advAmt" placeholder="المبلغ"><input id="advNote" placeholder="ملاحظة (اختياري)">'
         +'<button class="btn sm" onclick="addAdvance('+idx+')">+ إضافة سلفة</button></div></div>';
     }
-    var head='<div class="fin-p-h"><span class="per">📅 '+esc2(p.period||'—')+'</span>'
+    var head='<div class="fin-p-h"><span class="per"><i class=ai-cal></i> '+esc2(p.period||'—')+'</span>'
       +(p._imported?'<span class="chip ok">مستورد</span>':'<span class="chip sand">أرشيف / يدوي</span>')
       +(p._dup?'<span class="chip warn">مكرر</span>':'')
       +'<span class="net">'+FMT(p.net)+' ريال</span>'
@@ -1383,7 +1418,7 @@ boot();
         return '<div'+(acc?' class="acc"':'')+'>'+(acc?'⚠️ ':'📝 ')+esc2(n.text)+'</div>';}).join('')+'</div>'):'';
       var extra=v.notes&&!vn.some(function(n){return n.text===v.notes;})?('<div class="vnotes">📝 '+esc2(v.notes)+'</div>'):'';
       return '<div class="node '+(v.active?'active':'')+'">'
-        +'<div class="vc"><div class="hd">🚗 '+esc2(v.plate||'—')
+        +'<div class="vc"><div class="hd"><i class=ai-car></i> '+esc2(v.plate||'—')
         +' <span style="font-weight:400;color:var(--muted)">'+esc2(v.vehicle_type||'')+'</span> '
         +(v.active?'<span class="chip ok">نشطة / تفويض ساري</span>':'<span class="chip line">منتهية</span>')
         +(v.project?'<span class="chip sand">'+esc2(v.project)+'</span>':'')
@@ -1422,7 +1457,7 @@ boot();
     if(!e.has_iqama_doc) miss.push('الإقامة/الهوية');
     if(e.category!=='salary_only'&&!e.has_license_doc&&e.category) miss.push('الرخصة');
     if(!e.has_contract) miss.push('العقد');
-    if(miss.length) out+='<div class="emp-alert warn">📄 نقص مستندات: '+miss.join(' · ')+'</div>';
+    if(miss.length) out+='<div class="emp-alert warn"><i class=ai-file></i> نقص مستندات: '+miss.join(' · ')+'</div>';
     return out;
   }
 
@@ -1927,7 +1962,7 @@ boot();
       html+='<table class="wfi-tbl"><thead><tr><th>المستخدم</th><th>التطبيق</th><th>آخر ظهور</th></tr></thead><tbody>';
       list.forEach(function(p){
         var secs=Math.max(0,Math.round((Date.now()-p.ts)/1000));
-        html+='<tr><td>🟢 '+esc(p.name||p.user)+'</td><td>'+(p.app==='watheeq'?'وثيق':'الأسطول')+'</td><td>قبل '+secs+' ث</td></tr>';
+        html+='<tr><td><i class=ai-on></i> '+esc(p.name||p.user)+'</td><td>'+(p.app==='watheeq'?'وثيق':'الأسطول')+'</td><td>قبل '+secs+' ث</td></tr>';
       });
       html+='</tbody></table>';
       modalBody.innerHTML=html;
@@ -2439,7 +2474,7 @@ boot();
     pushWatheeqActive(emp, v, today);
     // 5) إخراجه من قائمة الإيدل
     var k=normId(emp.iqama); if(acl.ackFleet.indexOf(k)<0){ acl.ackFleet.push(k); saveAcl(); }
-    var wrap=document.getElementById('wfiAssignWrap'); if(wrap) wrap.innerHTML='<div class="wfi-warn">✅ تم الإسناد والتثبيت في الأسطول، وجارٍ التحديث في وثيق…</div>';
+    var wrap=document.getElementById('wfiAssignWrap'); if(wrap) wrap.innerHTML='<div class="wfi-warn"><i class=ai-check></i> تم الإسناد والتثبيت في الأسطول، وجارٍ التحديث في وثيق…</div>';
     setTimeout(renderIdleTab, 1200);
   }
   function pushWatheeqActive(emp, v, today){
@@ -2715,7 +2750,7 @@ boot();
   }
   function gateCard(inner){
     return '<div style="background:#fff;color:#16211f;width:min(420px,92vw);border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.45);overflow:hidden">'
-      +'<div style="background:#0e5e5c;color:#fff;padding:16px 20px;font-weight:800;font-size:16px">🔒 '+(APP==='watheeq'?'وثيق':'Fleet OS')+' — دخول آمن</div>'
+      +'<div style="background:#0e5e5c;color:#fff;padding:16px 20px;font-weight:800;font-size:16px"><i class=ai-lock></i> '+(APP==='watheeq'?'وثيق':'Fleet OS')+' — دخول آمن</div>'
       +'<div style="padding:20px">'+inner+'</div></div>';
   }
   function showGateLogin(msg){
@@ -2762,7 +2797,7 @@ boot();
         if(acl.users.some(function(u){return (u.username||'').toLowerCase()===em.toLowerCase();})){ alert('هذا الإيميل مُسجّل بالفعل. حاول تسجيل الدخول أو انتظر الاعتماد.'); showGateLogin(); return; }
         acl.users.push({username:em, name:nm, project:'', role:'pending', password:pw, perms:{view:false,edit:false,finance:false,manage:false}});
         saveAcl();
-        gateEl.innerHTML=gateCard('<div style="text-align:center"><div style="font-size:40px">✅</div><div style="margin:10px 0;font-weight:700">تم إرسال طلبك</div><div style="font-size:13px;color:#4a5654">سيعتمده المالك ويحدّد صلاحياتك. عاود الدخول لاحقاً.</div><button class="wfi-prim" id="wfiR_ok" style="margin-top:14px">حسناً</button></div>');
+        gateEl.innerHTML=gateCard('<div style="text-align:center"><div style="font-size:40px"><i class=ai-check></i></div><div style="margin:10px 0;font-weight:700">تم إرسال طلبك</div><div style="font-size:13px;color:#4a5654">سيعتمده المالك ويحدّد صلاحياتك. عاود الدخول لاحقاً.</div><button class="wfi-prim" id="wfiR_ok" style="margin-top:14px">حسناً</button></div>');
         document.getElementById('wfiR_ok').onclick=function(){ showGateLogin(); };
       });
     };
@@ -2814,7 +2849,7 @@ boot();
     getOnline().then(function(list){
       var b=document.getElementById('wfiBtn'); if(!b) return;
       var base='⚙️ الصلاحيات والتكامل';
-      b.innerHTML=base+(list.length?(' <span style="background:#1d6b45;color:#fff;border-radius:999px;padding:1px 7px;font-size:11px">🟢 '+list.length+'</span>'):'');
+      b.innerHTML=base+(list.length?(' <span style="background:#1d6b45;color:#fff;border-radius:999px;padding:1px 7px;font-size:11px"><i class=ai-on></i> '+list.length+'</span>'):'');
     }).catch(function(){});
   }
   // نسبة التعديلات للمستخدم: تغليف persist لتسجيل من قام بالتعديل
@@ -3686,7 +3721,7 @@ boot();
       if(actions.querySelector('.wf-sharebtn')) return;
       var pl=card.querySelector('.vc-plate'); var plate=pl?pl.textContent.trim():''; if(!plate) return;
       var b=document.createElement('button'); b.className='ac wf-sharebtn'; b.title='مشاركة بيانات المركبة + التاريخ';
-      b.innerHTML='<span class="ac-ico">📤</span>مشاركة';
+      b.innerHTML='<span class="ac-ico"><i class=ai-up></i></span>مشاركة';
       b.addEventListener('click',function(ev){ ev.stopPropagation(); wfShareVehicle(plate); });
       actions.appendChild(b);
     });
@@ -4313,7 +4348,7 @@ boot();
       +(sub?'<div class="k" style="margin-top:2px">'+E(sub)+'</div>':'')+'</div>';
   }
   function hint(span, n){
-    return '<div class="wx3-hint">📦 التاريخ المالي يُحفظ بالكامل بلا حد زمني'
+    return '<div class="wx3-hint"><i class=ai-box></i> التاريخ المالي يُحفظ بالكامل بلا حد زمني'
       +(span?(' — المدى الحالي: <b>'+E(span)+'</b> ('+n+' فترة)'):'')
       +'. عند استيراد ملف رواتب جديد يُؤرشَف الكرت السابق تلقائياً بدل استبداله. يُنصح بتصدير نسخة احتياطية شهرياً.</div>';
   }
@@ -4599,14 +4634,14 @@ boot();
       }
       var card='<div class="node '+(v.active?'active':'')+'">'
         +'<div class="vc">'
-        +'<div class="hd">🚗 '+E(v.plate||'—')+' <span style="font-weight:400;color:var(--muted)">'+E(v.vehicle_type||'')+'</span> '
+        +'<div class="hd"><i class=ai-car></i> '+E(v.plate||'—')+' <span style="font-weight:400;color:var(--muted)">'+E(v.vehicle_type||'')+'</span> '
         +(v.active?'<span class="chip ok">نشطة — '+(d!=null?d+' يوم حتى الآن':'')+'</span>':'<span class="chip line">منتهية</span>')
         +'</div>'
         +'<div class="rows">'
         +(v.project?'<span class="chip sand">'+E(v.project)+'</span>':'')
         +(v.area?'<span class="chip">'+E(v.area)+'</span>':'')
         +(v.sheet?'<span class="chip">'+(v.sheet==='MOTORCYCLE'?'دراجة':'سيارة')+'</span>':'')
-        +(v.rental_office?'<span class="chip line">🏢 '+E(v.rental_office)+'</span>':'')
+        +(v.rental_office?'<span class="chip line"><i class=ai-bldg></i> '+E(v.rental_office)+'</span>':'')
         +(v.status?'<span class="chip line">'+E(v.status)+'</span>':'')
         +(v.reason?'<span class="chip warn">'+E(v.reason)+'</span>':'')
         +'</div>'
@@ -5298,7 +5333,7 @@ boot();
     if(!isAdmin()){ T('رفع ملفات المركبات متاح للموظف الاداري فقط'); return; }
     _files=[]; _parsed=null;
     openWx4('🚗 رفع ملفات المركبات (JSON)',
-      '<div class="wx4-drop" id="wx4Drop"><div class="ic">📁</div>'
+      '<div class="wx4-drop" id="wx4Drop"><div class="ic"><i class=ai-folder></i></div>'
       +'<div class="t">اسحب ملفات المركبات هنا أو اضغط للاختيار</div>'
       +'<div class="s">يقبل ملف Fleet OS (JSON) أو ملف سجلات تفويض — ويمكن اختيار عدة ملفات معاً</div></div>'
       +'<div class="wx4-files" id="wx4List"></div>'
@@ -5371,7 +5406,7 @@ boot();
       +'<div class="d">يُحفظ الملف كمرجع للأسطول على هذا الجهاز، ويُطبَّق «لا مركبة = متوقف عن العمل» تلقائياً.</div></div></label>'
       +'<label class="wx4-opt"><input type="checkbox" id="wx4o-replace"><div><b>استبدال سجل المركبات بالكامل</b>'
       +'<div class="d">بدل الدمج — يمسح السجل القديم للموظف ويضع سجل الملف فقط. (غير مُستحسن)</div></div></label>'
-      +(a.absentActive?('<div class="wx4-warn">⚠️ يوجد <b>'+a.absentActive+'</b> موظف «على رأس العمل» في وثيق لا يظهر في هذا الملف. '
+      +(a.absentActive?('<div class="wx4-warn"><i class=ai-alert></i> يوجد <b>'+a.absentActive+'</b> موظف «على رأس العمل» في وثيق لا يظهر في هذا الملف. '
         +'مع تفعيل المزامنة التلقائية سيُحوَّلون إلى «متوقف عن العمل» خلال دقيقة. '
         +'أزل علامة «المزامنة التلقائية» إن كان الملف جزئياً.</div>'):'')
       +'<div class="wf-sec">عيّنة ('+Math.min(40,a.sample.length)+' من '+a.drivers+')</div>'
@@ -5423,7 +5458,7 @@ boot();
       +'<div><b>'+rep.stopped+'</b><span>صار متوقفاً عن العمل</span></div>'
       +'<div><b>'+rep.closed+'</b><span>تفويض قديم أُغلق</span></div>'
       +'</div>'
-      +'<div class="wx4-hint">💾 حُفِظت التغييرات محلياً على هذا الجهاز فوراً'
+      +'<div class="wx4-hint"><i class=ai-save></i> حُفِظت التغييرات محلياً على هذا الجهاز فوراً'
       +'. يمكنك تصدير تقرير مفصّل بكل الموظفين المتأثرين.</div>',
       '<button class="btn ghost" onclick="wx4ExportReport()">⬇️ تصدير التقرير</button>'
       +'<button class="btn" onclick="closeWx4()">تم</button>');
@@ -5873,7 +5908,7 @@ boot();
 
     var al=document.getElementById('wx5Alert');
     if(al) al.innerHTML = dueN
-      ? '<div class="wx5-alert">⚠️ يوجد <b>'+dueN+'</b> عهدة لدى موظفين <b>متوقفين عن العمل</b> ولم تُرجَع — القيمة المستحقة <b>'+F(dueV)+' ريال</b>.'
+      ? '<div class="wx5-alert"><i class=ai-alert></i> يوجد <b>'+dueN+'</b> عهدة لدى موظفين <b>متوقفين عن العمل</b> ولم تُرجَع — القيمة المستحقة <b>'+F(dueV)+' ريال</b>.'
         +(isAdmin()?'<button class="btn" onclick="wx5DeductAll()">خصم الكل من الرواتب</button>':'')+'</div>'
       : '';
 
@@ -6029,7 +6064,7 @@ boot();
 
     /* صندوق العهد */
     var cs=cList(e);
-    var cHTML='<div class="wx5-box"><div class="hd">📦 العهد'
+    var cHTML='<div class="wx5-box"><div class="hd"><i class=ai-box></i> العهد'
       +(cs.length?(' <span class="chip line">'+cs.length+'</span>'):'')
       +(adm?'<button class="btn sm" onclick="wx5AddCustody('+idx+')">تسليم عهدة</button>':'')+'</div>'
       +(cs.length ? cs.map(function(c){
@@ -6044,7 +6079,7 @@ boot();
         : '<div class="wx5-none">لا توجد عهد مسلّمة لهذا الموظف.</div>')
       +(due ? ('<div class="wx5-due"><span>⛔ خصم عهد: '+F(due)+' ريال</span>'
               +'<span>'+(net>0 ? ('الصافي بعد خصم العهد: '+F(net-due)+' ريال') : 'يُخصم من أول راتب مستحق')+'</span></div>') : '')
-      +(pend ? ('<div class="wx5-hint">⚠️ الموظف متوقف عن العمل ولم يُرجع عهدة بقيمة <b>'+F(pend)+'</b> ريال — '
+      +(pend ? ('<div class="wx5-hint"><i class=ai-alert></i> الموظف متوقف عن العمل ولم يُرجع عهدة بقيمة <b>'+F(pend)+'</b> ريال — '
               +'تُخصم تلقائياً من راتبه'+(adm?'، واضغط «⛔ خصم» لتثبيتها نهائياً.':'.')+'</div>') : '')
       +'</div>';
 
@@ -6558,11 +6593,11 @@ boot();
       +(neg.length ? '<div class="wx6-flag bad">⛔ <b>'+neg.length+'</b> كابتن صافيه بالسالب.</div>':'')
       +(lose.length ? '<div class="wx6-flag bad">⛔ <b>'+lose.length+'</b> كابتن راتبه حسب العقد <b>أعلى من صافي الملف</b> (هامش سالب) — راجع شروط العقد.</div>':'')
       +(proj && !CT ? '<div class="wx6-flag warn">📜 لا يوجد عقد لمشروع «'+E(proj)+'» — سيُحتسب راتب كل كابتن من صافي الملف كما هو. أنشئ عقداً لربط آلية الحساب.</div>':'')
-      +(d.dupShift ? '<div class="wx6-flag warn">⚠️ <b>'+d.dupShift+'</b> صف بوردية مكررة (نفس shift_id للكابتن) — تم جمعها كما هي.</div>':'')
-      +(fuzz.length ? '<div class="wx6-flag warn">⚠️ <b>'+fuzz.length+'</b> كابتن طوبق بالاسم تقريبياً — تأكّد منهم قبل التعميد.</div>':'')
-      +(um.length ? '<div class="wx6-flag warn">⚠️ <b>'+um.length+'</b> كابتن غير مرتبط بأي كرت موظف — اربطهم يدوياً أو أنشئ لهم كروتاً، وإلا سيتم تجاهلهم.</div>':'')
+      +(d.dupShift ? '<div class="wx6-flag warn"><i class=ai-alert></i> <b>'+d.dupShift+'</b> صف بوردية مكررة (نفس shift_id للكابتن) — تم جمعها كما هي.</div>':'')
+      +(fuzz.length ? '<div class="wx6-flag warn"><i class=ai-alert></i> <b>'+fuzz.length+'</b> كابتن طوبق بالاسم تقريبياً — تأكّد منهم قبل التعميد.</div>':'')
+      +(um.length ? '<div class="wx6-flag warn"><i class=ai-alert></i> <b>'+um.length+'</b> كابتن غير مرتبط بأي كرت موظف — اربطهم يدوياً أو أنشئ لهم كروتاً، وإلا سيتم تجاهلهم.</div>':'')
       +(missing.length ? '<div class="wx6-flag warn">ℹ️ <b>'+missing.length+'</b> موظف في مشروع «'+E(proj||'—')+'» لا يوجد له راتب في هذا الملف.</div>':'')
-      +(!chk.length&&!neg.length&&!um.length ? '<div class="wx6-flag ok">✅ كل الكباتن مطابقون وحساباتهم سليمة — جاهز للتعميد.</div>':'')
+      +(!chk.length&&!neg.length&&!um.length ? '<div class="wx6-flag ok"><i class=ai-check></i> كل الكباتن مطابقون وحساباتهم سليمة — جاهز للتعميد.</div>':'')
       +'</div>'
 
       +'<div class="wx6-set">'
@@ -6792,7 +6827,7 @@ boot();
       +'<div><b>'+F(rep.cus)+'</b><span>خصم عهد وتلفيات</span></div>'
       +'<div><b>'+F(rep.pay)+'</b><span>الصافي للصرف</span></div>'
       +'</div>'
-      +'<div class="wx6-mut">💾 حُفِظت الكروت محلياً. عند صرف الرواتب فعلياً اضغط «تسوية السلف والعهد والتلفيات» لإيقاف خصمها في الشهور القادمة.</div>',
+      +'<div class="wx6-mut"><i class=ai-save></i> حُفِظت الكروت محلياً. عند صرف الرواتب فعلياً اضغط «تسوية السلف والعهد والتلفيات» لإيقاف خصمها في الشهور القادمة.</div>',
       '<button class="btn ghost" onclick="wx6ExportApplied()">⬇️ تصدير كشف الصرف</button>'
       +(rep.adv||rep.cus ? '<button class="btn ghost" onclick="wx6Settle(\''+per+'\')">تسوية السلف والعهد والتلفيات</button>' : '')
       +'<button class="btn" onclick="wx6CloseW();wx6Cancel()">تم</button>');
@@ -6886,7 +6921,7 @@ boot();
       +'<div class="c"><div class="k">ضريبة ١٥٪</div><div class="v">'+F(f.vat)+'</div></div>'
       +'<div class="c"><div class="k">إجمالي المستحق</div><div class="v">'+F(f.total_dues)+'</div></div>'
       +'</div>'
-      +(f.contract_note ? ('<div class="wx6-mut" style="margin-top:9px">🧾 <b>احتساب الراتب:</b> '+E(f.contract_note)
+      +(f.contract_note ? ('<div class="wx6-mut" style="margin-top:9px"><i class=ai-receipt></i> <b>احتساب الراتب:</b> '+E(f.contract_note)
           +(N(f.order_bonus)?('<br>🎁 <b>'+F(f.extra_orders)+'</b> طلب زائد عن الهدف → بونص <b>'+F(f.order_bonus)+'</b> ريال'):'')
           +(N(f.order_penalty)?('<br>⛔ <b>'+F(f.short_orders)+'</b> طلب ناقص عن الهدف → خصم <b>'+F(f.order_penalty)+'</b> ريال'):'')
           +'</div>') : '')
@@ -6897,7 +6932,7 @@ boot();
           +(N(f.cap_cut)?('<br>تخفيض السقف الأعلى: −'+F(f.cap_cut)):'')+'</div>') : '')
       +'<div class="wx6-pay"><span>💰 الصافي للصرف = '+F(f.net)+' − سلف '+F(advS)+' − عهد وتلفيات '+F(cusS)+'</span>'
       +'<span>'+F(payable)+' ريال</span></div>'
-      +(f.approved_by?('<div class="wx6-mut" style="margin-top:6px">✅ مُعتمد بواسطة <b>'+E(f.approved_by)+'</b>'
+      +(f.approved_by?('<div class="wx6-mut" style="margin-top:6px"><i class=ai-check></i> مُعتمد بواسطة <b>'+E(f.approved_by)+'</b>'
         +(f.approved_at?(' — '+E(String(f.approved_at).slice(0,10))):'')+'</div>'):'');
     var anchor=document.getElementById('wx5Fin');
     if(anchor && anchor.nextSibling) pane.insertBefore(d, anchor.nextSibling);
@@ -7339,7 +7374,7 @@ boot();
       +'<input id="ps-b" type="number" value="'+s.bonus+'" placeholder="حوافز الملف">'
       +'<input id="ps-a" type="number" value="'+s.adj+'" placeholder="تعديلات">'
       +'</div>'
-      +(c.note?('<div style="font-size:11px;opacity:.9;margin-bottom:7px">🧾 '+E(c.note)+'</div>'):'')
+      +(c.note?('<div style="font-size:11px;opacity:.9;margin-bottom:7px"><i class=ai-receipt></i> '+E(c.note)+'</div>'):'')
       +'<div class="out">'
       +'<div><div class="k">الاستحقاق</div><div class="v">'+F(c.earn)+'</div></div>'
       +(c.mode==='monthly'?('<div><div class="k">أيام الدوام</div><div class="v">'+F(c.workDays)+'</div></div>'):'')
@@ -7926,7 +7961,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
     var bp={}; try{ bp=state.stats.byProject||{}; }catch(e){}
     var cur=''; try{ cur=state.filter.project||''; }catch(e){}
     var total=(state.employees||[]).length;
-    var html='<div class="wx-ps-hd">🗂️ تجميع بالمشاريع</div>'
+    var html='<div class="wx-ps-hd"><i class=ai-folder></i> تجميع بالمشاريع</div>'
       +'<div class="wx-ps-item'+(!cur?' on':'')+'" data-p="">📊 كل المشاريع <span>'+total+'</span></div>';
     Object.keys(bp).sort(function(a,b){ return bp[b]-bp[a]; }).forEach(function(p){
       html+='<div class="wx-ps-item'+(cur===p?' on':'')+'" data-p="'+E(p)+'">'+E(p)+' <span>'+bp[p]+'</span></div>';
@@ -8585,7 +8620,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
         + 'border-top:2px solid #a3372b;color:#a3372b;padding:12px 16px;font:13px/1.8 system-ui,sans-serif;'
         + 'direction:rtl;text-align:right;max-height:40vh;overflow:auto;box-shadow:0 -6px 18px rgba(0,0,0,.08)';
       var names = {}; try { (state.employees || []).forEach(function(e){ names[normId(e.iqama)] = e.name_ar || e.name_en || ''; }); } catch(_){}
-      bar.innerHTML = '<b>⚠️ لم تُحفظ ' + failed.length + ' حفظة في القاعدة</b>'
+      bar.innerHTML = '<b><i class=ai-alert></i> لم تُحفظ ' + failed.length + ' حفظة في القاعدة</b>'
         + (repaired ? '<div style="margin-top:5px">أُعيد الاسم/المشروع إلى نسخة القاعدة وحُفظت بقيّة تعديلاتك. '
                       + 'لتغيير الاسم أو المشروع: افتح ملف الموظف ← تبويب «المنصّة» ← «✏️ تصحيح الحقول المقفلة».</div>'
                     : '<div style="margin-top:5px">التعديل باقٍ على هذا الجهاز فقط.</div>')
@@ -8803,7 +8838,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
         + '<table><tr><th>المرجع</th><th>الملاحظة</th><th>التاريخ</th>' + (canResolve ? '<th></th>' : '') + '</tr>'
         + rows.map(function(r){ return '<tr><td><b>' + esc(r.entity_key) + '</b></td><td>' + esc(r.message) + '</td><td style="white-space:nowrap">' + new Date(r.created_at).toLocaleDateString('ar-SA') + '</td>'
           + (canResolve ? '<td><button class="btn" data-id="' + r.id + '">تم</button></td>' : '') + '</tr>'; }).join('') + '</table>'
-        : '<div style="padding:30px;text-align:center">✅ لا توجد ملاحظات — كل البيانات متوافقة مع قواعد العمل.</div>';
+        : '<div style="padding:30px;text-align:center"><i class=ai-check></i> لا توجد ملاحظات — كل البيانات متوافقة مع قواعد العمل.</div>';
       var m = modal('📋 ملاحظات المزامنة (' + rows.length + ')', html);
       m.querySelectorAll('button[data-id]').forEach(function(b){
         b.onclick = function(){ api('PATCH', 'sync_issues?id=eq.' + b.getAttribute('data-id'), { resolved_at: nowIso() }, { Prefer: 'return=minimal' })
@@ -9262,7 +9297,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
      ['مكتب الإيجار', String(c.v.rental_office || '').trim(), 'office']].forEach(function(f){
       if (f[1] && !matchOpt(f[1], f[2])) soft.push(f[0] + ' «' + f[1] + '»');
     });
-    if (soft.length) out += '<div class="fx-box fx-warn">⚠️ ' + esc(soft.join(' · '))
+    if (soft.length) out += '<div class="fx-box fx-warn"><i class=ai-alert></i> ' + esc(soft.join(' · '))
       + ' — ليس من خيارات نموذج الغسيل، فيصل فارغاً. اختره يدوياً، أو أضف الخيار للنموذج.</div>';
     return out;
   }
@@ -9273,7 +9308,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
         + '<td class="' + (ok ? 'fx-ok' : 'fx-no') + '">'
         + (ok ? esc(r[1]) : ('— ' + (r[2] ? '<span style="color:var(--t3);font-weight:400">('
                 + esc(r[2]) + ')</span>' : ''))) + '</td>'
-        + '<td style="width:1%">' + (ok ? '<button class="fx-cp" data-fc="' + i + '">📋</button>' : '') + '</td></tr>';
+        + '<td style="width:1%">' + (ok ? '<button class="fx-cp" data-fc="' + i + '"><i class=ai-list></i></button>' : '') + '</td></tr>';
     }).join('') + '</tbody></table>';
   }
   function afterAssignHtml(v){
@@ -9299,7 +9334,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
           return '<button class="fx-chip' + (r === c.note ? ' on' : '') + '" data-fr="'
             + esc(r) + '">' + esc(r ? r.split(/\s*-\s*/)[0].trim() : 'بلا') + '</button>'; }).join('')
       + '</div>';
-    if (f.old && !c.oldV) h += '<div class="fx-box fx-warn">⚠️ لا توجد مركبة سابقة لهذا المندوب في '
+    if (f.old && !c.oldV) h += '<div class="fx-box fx-warn"><i class=ai-alert></i> لا توجد مركبة سابقة لهذا المندوب في '
       + 'سجلّ الأسطول — فحقول «السيارة القديمة» تُترك لك لتكتبها في التطبيق.</div>';
     var gaps = fuelGaps(c);
     h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'
@@ -9420,7 +9455,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
       api('GET', 'employees?select=id,approved_at,data&iqama=eq.' + encodeURIComponent(normId(e.iqama))).then(function(r){
         var row = r && r[0]; if (!row) { box.innerHTML = '<span class="muted">غير موجود في القاعدة بعد.</span>'; return; }
         if (row.approved_at){
-          box.innerHTML = '<span class="chip" style="background:#e7f3ec;color:#0e5e5c">✅ معتمد — '
+          box.innerHTML = '<span class="chip" style="background:#e7f3ec;color:#0e5e5c"><i class=ai-check></i> معتمد — '
             + esc(String(row.approved_at).slice(0, 10)) + '</span>';
           return;
         }
@@ -9651,8 +9686,8 @@ body.wx-card-open #wx4Pill{ display:none !important; }
         var notApproved = HAS_APPROVAL && e.approved_at === null;
         var pending = window.__wfReqPending && window.__wfReqPending(e.iqama);
         var hasVeh = (e.vehicles || []).some(function(v){ return v && (v.active === true || String(v.status || '').toLowerCase() === 'active'); });
-        h += '<h4>طلب تفويض مركبة</h4><div class="row">' + (hasVeh ? '<span class="chip">🚗 لديه مركبة نشطة في الأسطول — لا يحتاج طلب</span>'
-          : pending ? '<span class="chip">✅ الطلب مُرسل للأسطول بانتظار إسناد مركبة</span>'
+        h += '<h4>طلب تفويض مركبة</h4><div class="row">' + (hasVeh ? '<span class="chip"><i class=ai-car></i> لديه مركبة نشطة في الأسطول — لا يحتاج طلب</span>'
+          : pending ? '<span class="chip"><i class=ai-check></i> الطلب مُرسل للأسطول بانتظار إسناد مركبة</span>'
           : notApproved ? '<span class="chip" style="background:#fdf8ef;color:#95570f">⏳ لا يُطلب تفويض قبل اعتماد المدير</span>'
           /* v53: المشرف يفتح الطلب، والمدير يعتمده قبل أن يصل الأسطول */
           : (canEdit && window.__wfReqSend
@@ -9850,7 +9885,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
         });
         var T = { days: 0, hours: 0, orders: 0, auth: 0, abs: 0, gross: 0, adv: 0, veh: 0, net: 0 };
         payRows.forEach(function(x){ T.days += x.r.days; T.hours += Number(x.r.hours); T.orders += x.r.orders; T.auth += x.r.auth_days; T.abs += x.r.absence || 0; T.gross += x.gross; T.adv += x.adv; T.veh += x.veh; T.net += x.net; });
-        out.innerHTML = (noContract ? '<div class="warn" style="margin-bottom:8px">⚠️ لا يوجد عقد لمشروع ' + esc(proj) + ' بعد — الإجمالي = الراتب الأساسي فقط. عدّل «عقد المشروع» ثم احسب مرة ثانية.</div>' : '')
+        out.innerHTML = (noContract ? '<div class="warn" style="margin-bottom:8px"><i class=ai-alert></i> لا يوجد عقد لمشروع ' + esc(proj) + ' بعد — الإجمالي = الراتب الأساسي فقط. عدّل «عقد المشروع» ثم احسب مرة ثانية.</div>' : '')
           + '<div class="muted" style="margin-bottom:6px">' + payRows.length + ' موظف · العقد: بونص اليوم ' + num(c.bonusPerDay) + ' · بونص الطلب ' + num(c.bonusPerOrder) + (c.formula ? ' · المعادلة: <code>' + esc(c.formula) + '</code>' : '') + '</div>'
           + '<div class="scroll"><table><thead><tr><th>الموظف</th><th>المعرّفات</th><th>الدوام</th><th>الساعات</th><th>الطلبات</th><th>التفويض</th><th>الغياب</th><th>الأساسي</th><th>الإجمالي</th><th>سلف</th><th>حوادث/تلفيات</th><th>الصافي</th></tr></thead><tbody>'
           + payRows.map(function(x){ var r = x.r; return '<tr' + (x.e ? '' : ' style="background:#fdf8ef"') + '><td>' + esc(r.name || '—') + '<div class="muted">' + esc(r.iqama) + (r.plates ? ' · ' + esc(r.plates) : '') + '</div></td>'
@@ -10108,7 +10143,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
         wrap.style.cssText = 'position:fixed;inset:0;background:rgba(8,25,24,.5);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
         var noId = list.filter(function(x){ return x.no_id; }).length, noPr = list.filter(function(x){ return x.no_project; }).length;
         wrap.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:760px;width:100%;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(8,25,24,.25)">'
-          + '<div style="padding:13px 16px;background:#fdf2f0;color:#a3372b;font-weight:700;display:flex;align-items:center;gap:10px">⚠️ بلا معرف — ' + list.length + ' موظف'
+          + '<div style="padding:13px 16px;background:#fdf2f0;color:#a3372b;font-weight:700;display:flex;align-items:center;gap:10px"><i class=ai-alert></i> بلا معرف — ' + list.length + ' موظف'
           + '<span style="flex:1"></span><button id="afxMissX" style="border:0;background:none;font-size:20px;cursor:pointer;color:inherit">✕</button></div>'
           + '<div class="muted" style="padding:9px 16px">بلا معرّف منصة: ' + noId + ' · بلا مشروع: ' + noPr + ' — اضغط على أي صف لفتح ملف الموظف وإضافة المعرّف مباشرة.</div>'
           + '<div class="scroll" style="max-height:62vh"><table style="width:100%"><thead><tr><th>الاسم</th><th>الإقامة</th><th>المشروع</th><th>الحالة</th><th>الناقص</th></tr></thead><tbody id="afxMissB">'
@@ -11366,8 +11401,8 @@ body.wx-card-open #wx4Pill{ display:none !important; }
     emps().forEach(function(e){ (e && e.custody_archive || []).forEach(function(c){ C.push({ e: e, c: c }); }); });
     if (!I.length && !C.length) return '';
     return '<div class="afc-card"><div class="afc-ch"><div><h3>أرشيف المحذوفات</h3><p>المحذوف يخرج من سجل العمل ويبقى هنا كاملاً.</p></div></div><div class="afc-tw" style="max-height:300px"><table class="afc-tbl"><thead><tr><th>السجل</th><th>التاريخ</th><th>القيمة</th><th>حذفه</th><th>السبب</th></tr></thead><tbody>'
-      + I.map(function(i){ return '<tr><td>🧾 فاتورة <b>' + E(i.no) + '</b> — ' + E(i.supplier) + ' <span class="afc-tag afc-mute">' + E(i.status) + '</span></td><td class="afc-num">' + E(i.date) + '</td><td class="afc-num">' + F(invTotal(i)) + '</td><td class="afc-sm">' + E(i.deleted_by || i.reversed_by || '') + '<div class="afc-muted afc-num">' + E(String(i.deleted_at || i.reversed_at || '').slice(0, 10)) + '</div></td><td class="afc-sm">' + E(i.delete_reason || '') + '</td></tr>'; }).join('')
-      + C.map(function(x){ return '<tr><td>📦 عهدة قديمة <b>' + E(x.c.item) + '</b> — ' + E(empName(x.e)) + '</td><td class="afc-num">' + E(x.c.date_out || '') + '</td><td class="afc-num">' + F(x.c.value) + '</td><td class="afc-sm">' + E(x.c.deleted_by || '') + '<div class="afc-muted afc-num">' + E(String(x.c.deleted_at || '').slice(0, 10)) + '</div></td><td class="afc-sm">' + E(x.c.delete_reason || '') + '</td></tr>'; }).join('')
+      + I.map(function(i){ return '<tr><td><i class=ai-receipt></i> فاتورة <b>' + E(i.no) + '</b> — ' + E(i.supplier) + ' <span class="afc-tag afc-mute">' + E(i.status) + '</span></td><td class="afc-num">' + E(i.date) + '</td><td class="afc-num">' + F(invTotal(i)) + '</td><td class="afc-sm">' + E(i.deleted_by || i.reversed_by || '') + '<div class="afc-muted afc-num">' + E(String(i.deleted_at || i.reversed_at || '').slice(0, 10)) + '</div></td><td class="afc-sm">' + E(i.delete_reason || '') + '</td></tr>'; }).join('')
+      + C.map(function(x){ return '<tr><td><i class=ai-box></i> عهدة قديمة <b>' + E(x.c.item) + '</b> — ' + E(empName(x.e)) + '</td><td class="afc-num">' + E(x.c.date_out || '') + '</td><td class="afc-num">' + F(x.c.value) + '</td><td class="afc-sm">' + E(x.c.deleted_by || '') + '<div class="afc-muted afc-num">' + E(String(x.c.deleted_at || '').slice(0, 10)) + '</div></td><td class="afc-sm">' + E(x.c.delete_reason || '') + '</td></tr>'; }).join('')
       + '</tbody></table></div></div>';
   }
   var MVL = { 'in': ['وارد فاتورة', 'afc-ok'], rev: ['عكس فاتورة', 'afc-mute'], out: ['تسليم', 'afc-info'], ret: ['استلام', 'afc-gold'], lost: ['فقد', 'afc-bad'], cancel: ['إلغاء تسليم', 'afc-mute'], adj: ['تصحيح حالة', 'afc-warn'], xfer: ['نقل عهدة', 'afc-info'], unret: ['إلغاء استلام', 'afc-mute'], wx: ['نقل بين المخازن', 'afc-info'], open: ['رصيد افتتاحي', 'afc-ok'] };
@@ -11806,7 +11841,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
     var R = rowsAll(), W = R.filter(function(x){ return waiting(x.a); }), D = R.filter(function(x){ return window.wxAdvDue(x.a); }), V = voids();
     return '<div class="wx3-kpis"><div class="wx3-kpi"><div class="k">معلّقة — معتمدة لم تُصرف</div><div class="v">' + F(sum(W)) + ' <small>ريال</small></div><div class="k">' + W.length + ' سلفة · لا تُخصم</div></div>'
       + '<div class="wx3-kpi"><div class="k">مصروفة لم تُخصم بعد</div><div class="v">' + F(sum(D)) + ' <small>ريال</small></div><div class="k">' + D.length + ' سلفة · تُخصم من أول راتب يُعمّد</div></div></div>'
-      + (lastErr ? '<div class="wx5-hint">⚠️ تعذّر تحديث سلف «صوت» الآن: ' + E(lastErr) + '</div>' : '')
+      + (lastErr ? '<div class="wx5-hint"><i class=ai-alert></i> تعذّر تحديث سلف «صوت» الآن: ' + E(lastErr) + '</div>' : '')
       + '<div style="font-weight:700;margin:10px 0 6px">⏳ معلّقة — بانتظار الصرف</div>' + tbl(W, 'wait')
       + '<div style="font-weight:700;margin:10px 0 6px">💵 مصروفة — تُخصم من أول راتب يُعمّد (لا تُرحّل)</div>' + tbl(D, 'paid')
       + (V.length ? '<div style="font-weight:700;margin:10px 0 6px">🚫 ملغاة (محفوظة)</div>' + tbl(V, 'void') : '') + (window.wxDedHTML ? window.wxDedHTML() : '');
@@ -12250,7 +12285,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
     setTimeout(kick, 0);
     if (!L.length) return '';
     var due = L.filter(function(x){ return x.st === 'due'; }).reduce(function(s, x){ return s + rem(x); }, 0);
-    return '<div class="wx5-box"><div class="hd">🚗 التلفيات والحوادث (من الأسطول)'
+    return '<div class="wx5-box"><div class="hd"><i class=ai-car></i> التلفيات والحوادث (من الأسطول)'
       + (due ? ' <span class="chip warn">تُخصم: ' + F(due) + ' ريال</span>' : '') + '</div>'
       + L.map(function(x){
           return '<div class="wx5-row"><span class="amt">' + F(x.amount) + ' ريال</span><span class="chip line">' + kindAr(x.kind) + ' · ' + E(x.plate || '') + '</span>' + chip(x)
@@ -12282,9 +12317,9 @@ body.wx-card-open #wx4Pill{ display:none !important; }
     return '<div class="wx3-kpis">' + k('تُخصم بحسب التاريخ', D, 'من راتب شهر الحادث/التلف') + k('سابقة — تحتاج قرارك', H, 'لا تُخصم تلقائياً') + k('مخصومة / معفاة', Z, 'محفوظة') + '</div>'
       + (lastErr ? '<div class="wx5-hint">تعذّر التحديث من الأسطول الآن: ' + E(lastErr) + '</div>' : '')
       + '<div style="font-weight:700;margin:10px 0 6px">⏳ تُخصم — بحسب تاريخها</div>' + tbl(D)
-      + '<div style="font-weight:700;margin:10px 0 6px">🗂 سابقة (قبل الربط) — تحتاج قرار</div>' + tbl(H)
+      + '<div style="font-weight:700;margin:10px 0 6px"><i class=ai-folder></i> سابقة (قبل الربط) — تحتاج قرار</div>' + tbl(H)
       + (W.length ? '<div style="font-weight:700;margin:10px 0 6px">بلا تكلفة — بانتظار إدخالها في الأسطول (' + W.length + ')</div>' + tbl(W) : '')
-      + '<div style="font-weight:700;margin:10px 0 6px">✅ مخصومة / معفاة</div>' + tbl(Z);
+      + '<div style="font-weight:700;margin:10px 0 6px"><i class=ai-check></i> مخصومة / معفاة</div>' + tbl(Z);
   }
   function scrim(){
     var s = document.getElementById('wx15Scrim');
@@ -12297,7 +12332,7 @@ body.wx-card-open #wx4Pill{ display:none !important; }
   function isOpen(){ var s = document.getElementById('wx15Scrim'); return !!s && s.classList.contains('on'); }
   function paint(){
     var m = document.getElementById('wx15Modal'); if (!m) return;
-    m.innerHTML = '<div class="wf-head"><div class="nm">🚗 التلفيات والحوادث — من الأسطول</div><div class="x" id="wx15X">✕</div></div>'
+    m.innerHTML = '<div class="wf-head"><div class="nm"><i class=ai-car></i> التلفيات والحوادث — من الأسطول</div><div class="x" id="wx15X">✕</div></div>'
       + '<div class="wf-body">' + listHTML() + '</div>'
       + '<div class="wf-foot"><button class="btn ghost" id="wx15Rf">تحديث من الأسطول</button><button class="btn ghost" onclick="wxIncExport()">تصدير</button><button class="btn" id="wx15Ok">تم</button></div>';
     m.querySelector('#wx15X').onclick = close; m.querySelector('#wx15Ok').onclick = close;
@@ -12394,6 +12429,6 @@ body.wx-card-open #wx4Pill{ display:none !important; }
   patch(); setInterval(patch, 3000);
 })();
 </script>
-<script src="motion.js?v=20261231183000" defer></script>
+<script src="motion.js?v=20261231190000" defer></script>
 </body>
 </html>
