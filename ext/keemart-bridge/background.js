@@ -95,7 +95,7 @@ async function kmBoardInPage(today, days, firstWait, cities, strict) {
     var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     var ins = function () { return Array.prototype.slice.call(document.querySelectorAll('.ant-picker-range input')); };
     var match = function (key) { return function (c) { try { var b = JSON.parse(c.b).customParams; return b.dateType === 'day' && b.referenceDatekey[0] === key && b.referenceDatekey[1] === key; } catch (e) { return false; } }; };
-    var t0 = Date.now();
+    var t0 = Date.now(), lastEntry = null;
     var settle = async function (key, n0, maxMs) {       /* آخر ردّ لليوم بعد أن تهدأ الصفحة 3 ثوان — بالوقت الفعلي لا بعدد المحاولات */
       var end = Date.now() + maxMs, last = null, since = 0;
       while (Date.now() < end) {
@@ -103,6 +103,7 @@ async function kmBoardInPage(today, days, firstWait, cities, strict) {
         var c = cap.slice(n0).filter(match(key)).filter(function (z) { return body(z) !== null; }), cu = c.length ? c[c.length - 1] : null;
         if (cu !== last) { last = cu; since = Date.now(); } else if (cu && Date.now() - since >= 3000) break;
       }
+      lastEntry = last || lastEntry;
       return last ? body(last) : null;
     };
     /* صفوف الردّ، أو null للردّ الفاشل. البوابة ترجع خطأ (code -1) حين تكون قائمة المناديب فارغة —
@@ -168,12 +169,29 @@ async function kmBoardInPage(today, days, firstWait, cities, strict) {
       c.comp.onChange({ cityIds: [String(n.id)], poiIds: ['-1'] });
       return 'ok';
     };
+    /* بعد تبديل المدينة ترسل الصفحة طلبين: الأول بقائمة مناديب المدينة السابقة (يرجع فارغاً)، ثم الطلب الصحيح بمناديب المدينة الجديدة.
+       لو كانت البوابة بطيئة نكتفي خطأً بالأول الفارغ — لذلك نتجاهل أي ردّ قائمة مناديبه هي قائمة المدينة السابقة نفسها. */
+    var sig = function (z) { try { return (JSON.parse(z.b).customParams.rider_id_list || []).join(','); } catch (e) { return '?'; } };
+    var settleCity = async function (key, n0, stale, maxMs) {
+      var end = Date.now() + maxMs, last = null, since = 0, started = Date.now();
+      while (Date.now() < end) {
+        await wait(400);
+        var c = cap.slice(n0).filter(match(key)).filter(function (z) { return body(z) !== null; });
+        var fresh = c.filter(function (z) { return sig(z) !== stale; });
+        /* قائمتان متطابقتان (مدينتان فارغتان متتاليتان): نقبل بعد وصول الردّين، أو بعد ١٢ ثانية بلا ردّ ثانٍ */
+        var cu = fresh.length ? fresh[fresh.length - 1] : (c.length >= 2 || (c.length === 1 && Date.now() - started >= 12000)) ? c[c.length - 1] : null;
+        if (cu !== last) { last = cu; since = Date.now(); } else if (cu && Date.now() - since >= 3000) break;
+      }
+      return last;
+    };
     var allCities = async function (key, rows0) {      /* rows0 = ردّ المدينة المعروضة الآن */
       var all = (rows0 || []).slice(), miss = [], start = curCity();
       for (var ci = 0; ci < CITIES.length; ci++) {
         var city = CITIES[ci]; if (city === start) continue;
+        if (Date.now() - t0 > 230000) { miss.push(city); dbg.push(key.slice(4) + ' ' + city + ' out-of-time'); continue; }
         var n0 = cap.length, t1 = Date.now(), why = await pick(city), rr = null;
-        if (why === 'ok') { rr = await settle(key, n0, 20000); if (!rr) why = 'no-reply'; }
+        if (why === 'ok') { var en = await settleCity(key, n0, lastEntry ? sig(lastEntry) : null, 45000);
+          if (en) { rr = body(en); lastEntry = en; } else why = 'no-reply'; }
         dbg.push(key.slice(4) + ' ' + city + ' ' + why + (rr ? ' ' + rr.length : '') + ' ' + Math.round((Date.now() - t1) / 1000) + 's');
         if (rr) all = all.concat(rr);
         else { miss.push(city); if (strict) return { rows: all, miss: miss, stop: true }; }   /* التبويب المخفي لم يستجب: نعيد في نافذة ظاهرة */
@@ -189,8 +207,8 @@ async function kmBoardInPage(today, days, firstWait, cities, strict) {
     if (days.indexOf(today) >= 0) {
       var g0 = await allCities(tKey, first);
       if (g0.stop) return { cityFail: true, dbg: dbg };
-      out.days[today] = map(today, g0.rows);
-      if (g0.miss.length) out.errors[today] = 'مدن لم تُسحب: ' + g0.miss.join(', ');
+      if (g0.miss.length) out.errors[today] = 'مدن لم تُسحب: ' + g0.miss.join(', ');      /* يوم ناقص لا يُرجَع: المنصة تعيد طلبه بدل أن تعدّه مكتملاً */
+      else out.days[today] = map(today, g0.rows);
     }
     /* الأيام الأقدم: تنازلياً، باختيار اليوم مرتين من تقويم الصفحة (بداية ثم نهاية) */
     for (var i = 0; i < days.length; i++) {
@@ -216,8 +234,8 @@ async function kmBoardInPage(today, days, firstWait, cities, strict) {
         if (rows) {
           var g = await allCities(key, rows);
           if (g.stop) return { cityFail: true, dbg: dbg };
-          out.days[day] = map(day, g.rows);
           if (g.miss.length) out.errors[day] = 'مدن لم تُسحب: ' + g.miss.join(', ');
+          else out.days[day] = map(day, g.rows);
         } else out.errors[day] = 'لم يصل ردّ';
       } catch (e) { out.errors[day] = String((e && e.message) || e); }
     }
