@@ -697,6 +697,29 @@ select.role{padding:7px 9px;border:1px solid var(--line);border-radius:9px;backg
 #njMask .tabs2 button.on{color:var(--brand);border-bottom-color:var(--brand);font-weight:600}
 #njSec .ava{width:42px;height:42px;border-radius:12px;background:var(--brand-soft);color:var(--brand);
   display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:0 0 42px}
+/* ═══ الرئيسية: رأس تشغيلي — التاريخ عنوان، المؤشرات شريط واحد، وما يحتاج انتباهك أولاً ═══ */
+#home{display:flex;flex-direction:column}
+#home>*{flex:none}
+#home .hello{margin-bottom:16px}
+#home .hello>div{display:flex;flex-direction:column}
+#home .hello h2{font-size:14px;font-weight:500;color:var(--muted)}
+#home .hello p{margin:2px 0 0;font-size:27px;font-weight:700;line-height:1.3;color:var(--ink)}
+#home .pulse{gap:0;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:0}
+#home .pt{border:0;border-radius:0;background:none;padding:18px 20px 16px;box-shadow:-1px 0 0 var(--line-2),0 -1px 0 var(--line-2)}
+#home .pt .k{font-size:13px;font-weight:500;color:var(--ink-2)}
+#home .pt .v{font-size:38px;font-weight:700;line-height:1.1;margin-top:8px}
+#home .pt .v small{font-size:14px}
+#home .pt .d{font-size:12.5px;line-height:1.5;margin-top:6px}
+#home .pt .bar{height:3px;border-radius:0;margin-top:12px}
+#home .pt .bar i{border-radius:0}
+#home #attn{order:2;margin-top:24px}
+#home #attn .lbl{font-size:16px;font-weight:600;color:var(--ink);margin-bottom:2px}
+#home #penSec{order:3}
+#home #stopsSec{order:4}
+#home #homeCards{order:5;margin-top:28px}
+#home .sysc{box-shadow:none}
+#home .sysc:hover{transform:none;box-shadow:none;border-color:var(--brand)}
+#home #penSec,#home #stopsSec{margin-top:30px}
 </style>
 </head>
 <body>
@@ -1341,7 +1364,7 @@ select.role{padding:7px 9px;border:1px solid var(--line);border-radius:9px;backg
 <script>
 (function(){
   'use strict';
-  var BUILD = "20261231174000";
+  var BUILD = "20261231180000";
   var SB_URL = 'https://coueubvyaokyycqpmirs.supabase.co';
   var SB_KEY = 'sb_publishable_OmxwJmaYvjGhC5S-VcjwHQ_atz1gleF';
   var SKEY = 'wfsb_session';
@@ -1493,7 +1516,7 @@ function api(method, path, body, headers){
       var nm = String(me.name || '').trim();
       if (!nm || nm.indexOf('@') >= 0) nm = '';                       /* اسم فارغ أو بريد ⇐ لا نعرضه كاسم */
       $('hi').textContent = nm ? ('أهلاً ' + nm.split(/\s+/)[0]) : 'أهلاً';
-      try { $('hiSub').textContent = 'ملخّص العمليات · ' + new Date().toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { weekday:'long', day:'numeric', month:'long', year:'numeric' }); } catch(e){}
+      try { $('hiSub').textContent = new Date().toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { weekday:'long', day:'numeric', month:'long', year:'numeric' }); } catch(e){}
       document.querySelectorAll('#tabs button').forEach(function(b){ var n = b.getAttribute('data-need'); b.classList.toggle('hide', !!n && !can(n)); });
       buildSystems(); gsWire();
       var h = location.hash;
@@ -1934,6 +1957,8 @@ function api(method, path, body, headers){
     $('subhead').classList.toggle('hide', current !== 'couriers');
     if (!current) $('frames').querySelectorAll('iframe').forEach(function(x){ x.classList.add('hide'); });
     if (!current) $('attp').classList.add('hide');
+    /* الرئيسية: نخفي لوحات المناديب المحلية أيضاً حتى لا تبقى فوق الصفحة الرئيسية */
+    if (!current) localPanels().forEach(function(pid){ var el = $(pid); if (el) el.classList.add('hide'); });
   }
   function localPanels(){ var out=[]; for (var k in SUBS) if (SUBS[k].panel) out.push(SUBS[k].panel); return out; }
   function openSys(id, which){
@@ -5314,6 +5339,6 @@ function go(t){TAB=t; NJROOT.querySelector('.filters').style.display=(t==='lnk'?
 };
 
 </script>
-<script src="motion.js?v=20261231174000" defer></script>
+<script src="motion.js?v=20261231180000" defer></script>
 </body>
 </html>
