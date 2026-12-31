@@ -58,7 +58,7 @@
   }), true);
 
   /* ---------- 4) Tab pill glide ---------- */
-  var TABSETS = '.seg,.seg2,.tabs,.tabs2,.tabbar,.nav-tabs,.navtabs';
+  var TABSETS = '.seg,.seg2,.tabs,.tabs2,.itabs,.nav,.tabbar,.nav-tabs,.navtabs';
   var ACTIVE = '.on,.active,[aria-selected="true"]';
   function tabset(item) {
     if (!item) return null;
@@ -66,7 +66,10 @@
     if (!p) return null;
     if (p.matches(TABSETS)) return p;
     if (item.matches('.nav-tab,.tab')) return p;
-    return null;
+    /* أي مجموعة أزرار متجاورة فيها زر واحد مفعّل (القائمة الجانبية، تبويبات الصندوق…) */
+    var kids = p.children, n = 0;
+    for (var i = 0; i < kids.length; i++) if (kids[i].tagName === 'BUTTON' || kids[i].tagName === 'A') n++;
+    return (n >= 2 && n >= kids.length - 1) ? p : null;
   }
   function activeIn(set) {
     var kids = set.children;
